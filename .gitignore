@@ -1,6 +1,8 @@
 # ===== 実行結果 =====
 # 生データは管理外。生成したレポート(docs/reports/)はコミットする
 /results/
+# just wingopt-wheel が作る wingopt の wheel(コミットしない)
+/wheels/
 /site/
 /slides/
 

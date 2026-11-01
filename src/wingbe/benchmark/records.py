@@ -20,7 +20,25 @@ from wingbe.benchmark.experiment import Run
 from wingbe.optimization.usecases.solve_usecase import SolveResult
 
 ROOT = Path(__file__).resolve().parents[3]
-PACKAGES = ["wingopt-bench", "pulp", "cbcbox", "pyscipopt", "ortools", "wingopt"]
+# just wingopt-wheel が書く、固定した wingopt のビルドの情報
+WINGOPT_BUILD = ROOT / "wheels" / "wingopt-build.json"
+PACKAGES = [
+    "wingopt-bench", "pulp", "cbcbox", "pyscipopt", "ortools", "highspy", "swiglpk", "wingopt",
+]  # fmt: skip
+
+
+class WingoptBuild(BaseModel):
+    """測った wingopt のビルド(just wingopt-wheel が wheels/wingopt-build.json に書く)。"""
+
+    commit: str
+    dirty: bool
+    profile: str
+    built_at: str
+    wheel: str
+
+    @property
+    def label(self) -> str:
+        return f"{self.commit}{'+dirty' if self.dirty else ''}({self.profile})"
 
 
 class Environment(BaseModel):
@@ -29,8 +47,10 @@ class Environment(BaseModel):
     cpu_count: int | None
     python: str
     packages: dict[str, str | None]
-    # リポジトリ名 → commit(変更が残っていれば末尾に +dirty)
+    # リポジトリ名 → commit(変更が残っていれば末尾に +dirty)。wingopt は wheel を作ったときのもの
     commits: dict[str, str | None]
+    # 測った wingopt のビルド(古い記録には無い)
+    wingopt_build: WingoptBuild | None = None
 
 
 class RunRecord(BaseModel):
@@ -48,14 +68,26 @@ def now() -> str:
     return datetime.now(UTC).isoformat(timespec="seconds")
 
 
+def wingopt_build(path: Path | None = None) -> WingoptBuild:
+    """固定した wingopt のビルドの情報。無ければエラー(黙って ../wingopt の HEAD に戻さない)。"""
+    path = path or WINGOPT_BUILD
+    if not path.exists():
+        raise FileNotFoundError(
+            f"{path} がありません。先に just wingopt-wheel で wingopt の wheel を作ってください"
+        )
+    return WingoptBuild.model_validate_json(path.read_text(encoding="utf-8"))
+
+
 def environment() -> Environment:
+    build = wingopt_build()
     return Environment(
         platform=platform.platform(),
         processor=platform.processor(),
         cpu_count=os.cpu_count(),
         python=platform.python_version(),
         packages={name: _version(name) for name in PACKAGES},
-        commits={"wingopt-bench": _commit(ROOT), "wingopt": _commit(ROOT.parent / "wingopt")},
+        commits={"wingopt-bench": _commit(ROOT), "wingopt": build.label},
+        wingopt_build=build,
     )
 
 

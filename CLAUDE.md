@@ -6,7 +6,7 @@ wingopt(../wingopt)と、ライセンスの要らない他のソルバー(CBC・
 ## 完了の定義
 
 - just check が通ること(ruff format・ruff check・ty・pytest)。
-- 環境構築は mise install のあと just sync。Rust は wingopt を maturin でビルドするために要る。
+- 環境構築は mise install → just wingopt-wheel → just sync。Rust は wingopt を maturin でビルドするために要る。
 - Windows では just のレシピは pwsh で動く。長いコマンドは標準入力を閉じて(< /dev/null)実行する。
 
 ## 規則
@@ -23,6 +23,11 @@ wingopt(../wingopt)と、ライセンスの要らない他のソルバー(CBC・
 - 新しい定式化は、Validator を通る小さなインスタンスのテストを必ず付ける。
 - 目的は常に最小化。最大化したい項は負の重みで表す(基底クラスが向きを揃える)。
 - レポートとスライド(docs/reports/)は生成物。手で編集しない。
+- wingopt は just wingopt-wheel で作ったリリースビルドの wheel(wheels/)だけを使う。editable install に
+  戻さない(editable は ../wingopt の just py-dev が作るデバッグビルドを読み、10〜20 倍遅く測ってしまう。
+  ベンチの子プロセスが _core を開いたままにして wingopt 側のビルドも失敗させる)。
+- 結果を比べるときは、記録された wingopt の commit・dirty・profile(wheels/wingopt-build.json)が
+  同じものどうしで比べる。wingopt を作り直す(just wingopt-wheel)のは、ベンチが動いていないときだけ。
 - 外部のソルバーのコードを wingopt へ持ち込まない(wingopt の方針。ベンチは比べるだけ)。
 - wingopt の不具合や不足(例:ノード数が取れない)は、wingopt 側の課題として記録し、ベンチ側で回避しない。
 - 全ソースファイルの先頭に、役割・主な内容・関連ファイルを 2〜4 行で書く。

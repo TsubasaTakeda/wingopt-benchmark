@@ -324,6 +324,9 @@ def environment_summary(records: list[RunRecord]) -> dict[str, Any]:
         "python": env.python,
         "packages": {k: v for k, v in env.packages.items() if v},
         "commits": env.commits,
+        "wingopt_build": env.wingopt_build.label
+        if env.wingopt_build
+        else "記録なし(editable install)",
     }
 
 

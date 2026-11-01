@@ -1378,16 +1378,9 @@ wheels = [
 [[package]]
 name = "wingopt"
 version = "0.0.0"
-source = { editable = "../wingopt/bindings/python" }
-
-[package.metadata]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "maturin", specifier = "==1.16.0" },
-    { name = "mypy", specifier = "==2.4.1" },
-    { name = "pytest", specifier = "==9.2.0" },
-    { name = "ruff", specifier = "==0.17.3" },
+source = { path = "wheels/wingopt-0.0.0-cp310-abi3-win_amd64.whl" }
+wheels = [
+    { filename = "wingopt-0.0.0-cp310-abi3-win_amd64.whl", hash = "sha256:cc890db4a9baf37a737e1792fbcd974eb612ebe0b45ab497fb38cfba46e0fe44" },
 ]
 
 [[package]]
@@ -1446,7 +1439,7 @@ requires-dist = [
     { name = "pyscipopt", marker = "extra == 'scip'", specifier = ">=6.3.0" },
     { name = "pyyaml", specifier = ">=6.0.3" },
     { name = "swiglpk", marker = "extra == 'glpk'", specifier = ">=5.0.13" },
-    { name = "wingopt", marker = "extra == 'wingopt'", editable = "../wingopt/bindings/python" },
+    { name = "wingopt", marker = "extra == 'wingopt'", path = "wheels/wingopt-0.0.0-cp310-abi3-win_amd64.whl" },
 ]
 provides-extras = ["cbc", "scip", "cpsat", "wingopt", "highs", "glpk", "report"]
 

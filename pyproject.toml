@@ -77,4 +77,5 @@ error-on-warning = true
 testpaths = ["tests"]
 
 [tool.uv.sources]
-wingopt = { path = "../wingopt/bindings/python", editable = true }
+# just wingopt-wheel が作るリリースビルドの wheel(editable install はデバッグビルドを読むため使わない)
+wingopt = { path = "wheels/wingopt-0.0.0-cp310-abi3-win_amd64.whl" }

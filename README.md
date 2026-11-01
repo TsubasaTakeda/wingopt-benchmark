@@ -16,6 +16,7 @@ flowchart LR
 
 ```sh
 mise install        # Rust・just・uv・node を固定の版で入れる
+just wingopt-wheel  # ../wingopt をリリースビルドの wheel にして wheels/ に置く(wingopt を更新したときも)
 just sync           # Python の依存(全ソルバー)を揃える
 just check          # lint・型・テスト
 just bench          # configs/ から実験を選んで実行する(--rerun で解き直し)
@@ -35,6 +36,7 @@ just slides transportation_lp   # レポートをスライド(slides/)にする
 | `justfile` | コマンドの入口 |
 | `mkdocs.yml` | サイト(MkDocs Material)の設定 |
 | `package.json` | サイトとスライドの npm の依存(Marp CLI・KaTeX・Mermaid) |
+| `tools/wingopt_wheel.py` | wingopt をリリースビルドの wheel にして入れ直す(`just wingopt-wheel`) |
 | `tools/vendor.mjs` | KaTeX と Mermaid を docs/assets/vendor/ に写す(外部の CDN を使わない) |
 | `CLAUDE.md` | 規則と、AI が間違えやすい点 |
 | `configs/` | 実験の YAML |

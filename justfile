@@ -8,9 +8,17 @@ set windows-shell := ["pwsh.exe", "-NoLogo", "-NoProfile", "-Command", "[Console
 default:
     @just --list --unsorted
 
-# 依存を揃える(全ソルバーの extras を含む。wingopt は ../wingopt から maturin でビルドされる)
+# wingopt の wheel(just wingopt-wheel が作る)
+wingopt_wheel := "wheels/wingopt-0.0.0-cp310-abi3-win_amd64.whl"
+
+# 依存を揃える(全ソルバーの extras を含む。wingopt は wheels/ のリリースビルドの wheel)
 sync:
+    @{{ if path_exists(wingopt_wheel) == "true" { "echo wingopt: " + wingopt_wheel } else { error("wheels/ に wingopt の wheel がありません。先に just wingopt-wheel を実行してください") } }}
     uv sync --locked --all-extras
+
+# wingopt(../wingopt)をリリースビルドの wheel にして wheels/ に置き、入れ直す。ベンチの実行中は止まる
+wingopt-wheel:
+    uv run --no-sync python tools/wingopt_wheel.py
 
 # コードを整形する
 fmt: sync

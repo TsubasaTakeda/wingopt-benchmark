@@ -18,6 +18,7 @@ flowchart LR
 
 | 順 | コマンド | 作るもの |
 | --- | --- | --- |
+| 0 | `just wingopt-wheel` | `wheels/` の wingopt のリリースビルドの wheel と、その commit を書いた `wingopt-build.json`(wingopt を更新したときだけ) |
 | 1 | `just bench --config configs/<実験>.yaml` | `results/<実験>/runs/*.json`(1 回 = 1 ファイル。途中から再開できる) |
 | 2 | `just report <実験>` | `docs/reports/<実験>.md` と `docs/reports/<実験>/*.svg` |
 | 3 | `just docs`(手元で見るなら `just docs-serve`) | `site/`(閲覧用のサイト) |

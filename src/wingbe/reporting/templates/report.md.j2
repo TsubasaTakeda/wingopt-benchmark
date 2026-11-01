@@ -146,4 +146,5 @@ style: |
 | CPU | {{ d.environment.processor }}({{ d.environment.cpu_count }} 論理コア) |
 | Python | {{ d.environment.python }} |
 | パッケージ | {% for k, v in d.environment.packages.items() %}{{ k }} {{ v }}{% if not loop.last %}・{% endif %}{% endfor %} |
+| 測った wingopt | {{ d.environment.wingopt_build }}(`just wingopt-wheel` で作った wheel) |
 | commit | {% for k, v in d.environment.commits.items() %}{{ k }} `{{ v }}`{% if not loop.last %}・{% endif %}{% endfor %} |
