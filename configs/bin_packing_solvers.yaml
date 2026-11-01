@@ -17,9 +17,9 @@ defaults:
     - { max_load: 1 }
 
 instances:
-  - { loader: random, params: { num_items: 6, capacity: 50, min_size: 5, max_size: 30 } }
-  - { loader: random, params: { num_items: 10, capacity: 50, min_size: 5, max_size: 30 } }
-  - { loader: random, params: { num_items: 14, capacity: 50, min_size: 5, max_size: 30 } }
+  - { name: items6, loader: random, params: { num_items: 6, capacity: 50, min_size: 5, max_size: 30 } }
+  - { name: items10, loader: random, params: { num_items: 10, capacity: 50, min_size: 5, max_size: 30 } }
+  - { name: items14, loader: random, params: { num_items: 14, capacity: 50, min_size: 5, max_size: 30 } }
 
 variants:
   - { name: wingopt, formulation: assignment/wingopt, solver: wingopt.mip,

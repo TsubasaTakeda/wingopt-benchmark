@@ -197,7 +197,9 @@ def heatmap(frame: pl.DataFrame, path: Path) -> Path:
     bounds = [10 ** (low + (high - low) * k / steps) for k in range(steps + 1)]
     cmap = ListedColormap(style.SEQUENTIAL).with_extremes(bad=style.MISSING)
     norm = BoundaryNorm(bounds, cmap.N)
-    fig, ax = plt.subplots(figsize=(1.6 + 1.25 * len(instances), 0.9 + 0.42 * len(variants)))
+    # インスタンスが少なくても題と色の目盛りの見出しが切れない幅にする
+    width = max(8.0, 1.6 + 1.25 * len(instances))
+    fig, ax = plt.subplots(figsize=(width, 0.9 + 0.42 * len(variants)))
     image = ax.imshow(values, cmap=cmap, norm=norm, aspect="auto")
     ax.grid(False)
     ax.set_xticks(range(len(instances)), [label for _, label in instances])
@@ -362,34 +364,40 @@ def iterations(frame: pl.DataFrame, path: Path) -> Path:
     )
 
 
+# 収束の図の縦軸の上限(最良値との差 [%])。最初の粗い解で目盛りが潰れないよう、ここで切る
+CONVERGENCE_MAX_GAP_PCT = 20.0
+
+
 def convergence(
     series: dict[str, list[tuple[float, float]]], frame: pl.DataFrame, path: Path
 ) -> Path:
-    """時間 × 暫定値(方式ごとの探索の途中経過)。series は 方式 → [(時刻, 値)]。"""
+    """時間 × 暫定値の最良値との差 [%](方式ごとの探索の途中経過)。series は 方式 → [(時刻, 値)]。
+
+    差 = (暫定値 − 全方式の最良値) / |最良値| × 100。最初の粗い解は差が大きく、そのままでは方式の
+    違いが見えないので、縦軸は CONVERGENCE_MAX_GAP_PCT で切る(切った区間は上端に張り付く)。
+    """
+    best = min(value for points in series.values() for _, value in points)
+    scale = max(abs(best), 1e-9)
 
     def draw(ax: Axes, variant: str, s: dict[str, Any]) -> bool:
         points = series.get(variant)
         if not points:
             return False
-        xs, ys = zip(*points, strict=True)
-        ax.step(
-            xs,
-            ys,
-            where="post",
-            label=variant,
-            color=s["color"],
-            linestyle=s["linestyle"],
-            linewidth=2,
-        )
+        xs = [t for t, _ in points]
+        ys = [min(100 * (v - best) / scale, CONVERGENCE_MAX_GAP_PCT) for _, v in points]
+        ax.step(xs, ys, where="post", label=variant, color=s["color"],
+                linestyle=s["linestyle"], linewidth=2)  # fmt: skip
+        ax.set_ylim(-0.02 * CONVERGENCE_MAX_GAP_PCT, CONVERGENCE_MAX_GAP_PCT * 1.05)
         return True
 
     return _small_multiples(
         frame,
         path,
-        "暫定値の収束(最も大きいインスタンス・最初の seed)",
+        "暫定値の収束(最も大きいインスタンス・最初の seed。"
+        f"{CONVERGENCE_MAX_GAP_PCT:.0f}% より上は上端で切る)",
         draw,
         "時間 [秒]",
-        "暫定値(最優先のレベル)",
+        "最良値との差 [%]",
         log_y=False,
     )
 

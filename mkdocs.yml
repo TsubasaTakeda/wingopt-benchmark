@@ -31,6 +31,8 @@ nav:
   - レポート:
       - レポートの作り方: reports/README.md
       - 輸送問題(LP): reports/transportation_lp.md
+      - 箱詰め問題(MIP): reports/bin_packing_solvers.md
+      - 施設配置問題(MIP): reports/facility_location_mip.md
   - 設計: design.md
 
 markdown_extensions:

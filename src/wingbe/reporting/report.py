@@ -140,13 +140,12 @@ def conclusion(summaries: list[VariantSummary], frame: pl.DataFrame) -> list[str
         lines.append(f"wingopt の {best.name} が最も良い方式。")
     else:
         w = wingopt[0]
-        w_time, best_time = w.time_solved, best.time_solved
-        ratio = (
-            "" if not (w_time and best_time) else f"、{best.name} の {w_time / best_time:.1f} 倍"
-        )
+        # 倍率は順位と同じ指標(シフト付き幾何平均。解けなかった回は時間制限の値)で比べる。
+        # 解けた回だけの時間で比べると、易しい回だけを解いた方式が速く見えてしまうため
+        ratio = w.time_penalized / best.time_penalized
         lines.append(
-            f"wingopt で最も良いのは {w.name}"
-            f"(解けた数 {w.solved}/{w.runs}、{_sec(w_time)}{ratio})。"
+            f"wingopt で最も良いのは {w.name}(解けた数 {w.solved}/{w.runs}、"
+            f"シフト付きの時間で {best.name} の {ratio:.1f} 倍)。"
         )
     largest = frame["instance_index"].max()
     big = frame.filter(pl.col("instance_index") == largest, pl.col("solved"))
