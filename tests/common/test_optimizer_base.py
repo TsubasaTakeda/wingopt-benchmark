@@ -69,6 +69,8 @@ def test_total_scope_skips_levels_after_time_runs_out() -> None:
     # 1 レベル目の解は実行可能なので、全体は FEASIBLE で解も残る
     assert log.status == St.FEASIBLE
     assert output is not None
+    # 解いていない 2 レベル目の項(delay)は申告しない
+    assert log.objective_terms == {"cost": 10.0}
 
 
 def test_per_priority_gives_each_level_full_time() -> None:

@@ -57,6 +57,8 @@ strict = true
 python_version = "3.14"
 files = ["src", "tests"]
 plugins = ["pydantic.mypy"]
+# PuLP の COIN_CMD などは型注釈が無い。呼び出しの検査だけを外す(他は strict のまま)
+untyped_calls_exclude = ["pulp"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

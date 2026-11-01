@@ -115,7 +115,7 @@ class OptimizerBase[In: BaseModel, Out: BaseModel](ABC):
         level = self.config.objective[0]
         stage = self._run_stage(0, level, self._weighted_sum(terms, level), self.config.timelimit)
         stage.build_time_sec = build_time
-        output, values = self._collect(terms) if stage.status.has_solution else (None, {})
+        output, values = self._collect(terms, 0) if stage.status.has_solution else (None, {})
         return output, self._log([stage], values)
 
     def _build(self) -> dict[str, Expr]:
@@ -150,9 +150,15 @@ class OptimizerBase[In: BaseModel, Out: BaseModel](ABC):
             rows=outcome.rows,
         )
 
-    def _collect(self, terms: Mapping[str, Expr]) -> tuple[Out, dict[str, float]]:
-        """出力と、ソルバーの解で評価した目的項の値。"""
-        return self._extract(), {name: self._evaluate(expr) for name, expr in terms.items()}
+    def _collect(self, terms: Mapping[str, Expr], priority: int) -> tuple[Out, dict[str, float]]:
+        """出力と、ソルバーの解で評価した目的項の値。
+
+        値は 0〜priority のレベルの目的項だけ(まだ最小化していない項は、補助変数が緩くて実際の値と
+        ずれることがあるため)。
+        """
+        names = {name for level in self.config.objective[: priority + 1] for name in level}
+        values = {name: self._evaluate(terms[name]) for name in sorted(names)}
+        return self._extract(), values
 
     def _log(self, stages: list[StageLog], terms: dict[str, float]) -> SolveLog:
         num_vars, num_constraints = self._size()
@@ -211,7 +217,7 @@ class StagedOptimizerBase[In: BaseModel, Out: BaseModel](OptimizerBase[In, Out])
             if not stage.status.has_solution or stage.value is None:
                 stages += self._skipped_stages(priority + 1)
                 break
-            output, values = self._collect(terms)
+            output, values = self._collect(terms, priority)
             if priority + 1 < len(levels):
                 upper = self._upper_bound(stage.value)
                 self._fix_objective(objective, upper)
