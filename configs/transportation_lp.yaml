@@ -1,0 +1,31 @@
+# 輸送問題(LP)で、wingopt.lp の単体法・内点法を CBC(Clp)・SCIP(SoPlex)と大きさごとに比べる。
+# wingopt の LP の高速化の効果を測るための基本の実験。
+name: transportation_lp
+description: 輸送問題(LP)で、wingopt.lp の単体法・内点法と CBC・SCIP の速さを大きさごとに比べる
+problem: transportation
+
+run:
+  timelimit: 60
+  timelimit_scope: total
+  threads: 1
+  seeds: [0, 1, 2]
+  repeat: 1
+
+defaults:
+  constraints: [supply, demand]
+  objective:
+    - { transport_cost: 1 }
+
+instances:
+  - { name: 50x50, loader: random, params: { num_sources: 50, num_sinks: 50 } }
+  - { name: 100x100, loader: random, params: { num_sources: 100, num_sinks: 100 } }
+  - { name: 200x200, loader: random, params: { num_sources: 200, num_sinks: 200 } }
+  - { name: 300x300, loader: random, params: { num_sources: 300, num_sinks: 300 } }
+
+variants:
+  - { name: cbc, formulation: route/pulp, solver: cbc }
+  - { name: scip, formulation: route/pyscipopt, solver: scip }
+  - { name: wingopt-simplex, formulation: route/wingopt, solver: wingopt.lp,
+      solver_params: { lp.algorithm: simplex } }
+  - { name: wingopt-ipm, formulation: route/wingopt, solver: wingopt.lp,
+      solver_params: { lp.algorithm: ipm } }

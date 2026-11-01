@@ -169,8 +169,8 @@ variants:
 | --- | --- |
 | `OptimizerBase._weighted_sum` | 抽象メソッドにせず、既定の実装(`sum(w * t)`)を持たせる。遅いモデラー(gurobipy の `quicksum` など)だけ上書きする |
 | `OptimizerBase.solve` | 構築の時間と求解の時間を分けて `SolveLog` に記録する(`build_time_sec`、`solve_time_sec`)。公平な比較のため、時間制限は求解の時間だけに掛ける |
-| `StagedOptimizerBase` | `_fix_objective(objective, upper_bound)` に許容誤差を渡す(`best + max(abs_tol, rel_tol·|best|)`)。最大化の向きは基底クラスで最小化に揃える |
-| `timelimit_scope` | `total`:全レベルで共有(残り時間を次のレベルへ)、`per_priority`:レベルごとに同じ時間。どちらも打ち切ったレベルは `_skipped_stages` で `NOT_FOUND` として残す |
+| `StagedOptimizerBase` | `_add_objective_upper_bound(objective, upper_bound)` に許容誤差を渡す(`best + max(abs_tol, rel_tol·|best|)`)。最大化の向きは基底クラスで最小化に揃える |
+| `timelimit_scope` | `total`:全レベルで共有(残り時間を次のレベルへ)、`per_priority`:レベルごとに同じ時間。どちらも打ち切ったレベルは `_skipped_levels` で `NOT_FOUND` として残す |
 | `LogInfo` → `SolveLog` | 名前をそろえる。保存は `to_json` / `from_json`。Excel は `reporting` 側の出力にする |
 | `OptimizationStatus` | `UNKNOWN` は使わない(どの状態にも当てはまらないときは `ERROR` + 理由)。代わりに `UNAVAILABLE`(ソルバーが入っていない)を足し、その方式を飛ばして他の方式は続ける |
 | `LogRow` | `node` と `iteration` は取れないソルバーがあるので `None` を許す(現状どおり)。`source: "callback" | "log_file"` を足して、値の出どころを残す |

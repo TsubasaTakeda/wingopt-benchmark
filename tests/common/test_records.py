@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping
-
 import pytest
 from pydantic import ValidationError
 
@@ -53,11 +51,11 @@ def test_config_rejects_empty_level_and_unknown_key() -> None:
 
 
 class StageValidator(ValidatorBase[FakeInput, FakeOutput]):
-    def _checkers(self) -> Mapping[str, Callable[[FakeInput, FakeOutput], list[str]]]:
-        return {"positive": lambda d, o: [] if o.stage > 0 else ["stage は正"]}
+    def _check_positive_constraint(self, data: FakeInput, output: FakeOutput) -> list[str]:
+        return [] if output.stage > 0 else ["stage は正"]
 
-    def _terms(self) -> Mapping[str, Callable[[FakeInput, FakeOutput], float]]:
-        return {"x": lambda d, o: float(o.stage)}
+    def _compute_x_objective(self, data: FakeInput, output: FakeOutput) -> float:
+        return float(output.stage)
 
 
 def test_validator_detects_violation_and_objective_mismatch() -> None:

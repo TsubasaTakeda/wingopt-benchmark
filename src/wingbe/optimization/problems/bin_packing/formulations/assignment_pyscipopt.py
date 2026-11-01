@@ -5,9 +5,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping
-
-from pyscipopt import quicksum
+from pyscipopt import Variable, quicksum
 
 from wingbe.optimization.common.modelers.pyscipopt_optimizer import PyscipoptOptimizer
 from wingbe.optimization.common.optimizer_base import Expr
@@ -15,47 +13,68 @@ from wingbe.optimization.problems.bin_packing.dtos import BinPackingInput, BinPa
 
 
 class AssignmentPyscipopt(PyscipoptOptimizer[BinPackingInput, BinPackingOutput]):
+    # ===== 変数 =====
+
     def _add_variables(self) -> None:
         d, m = self.data, self.model
-        self.items, self.bins = range(d.num_items), range(d.max_bins)
-        self.x = {(i, b): m.addVar(f"x_{i}_{b}", vtype="B") for i in self.items for b in self.bins}
-        self.y = [m.addVar(f"y_{b}", vtype="B") for b in self.bins]
+        # 品物の添字 i = 0..num_items-1、箱の添字 b = 0..max_bins-1
+        self.items = range(d.num_items)
+        self.bins = range(d.max_bins)
+        # x[i, b] ∈ {0, 1}:品物 i を箱 b に入れるなら 1
+        self.x: dict[tuple[int, int], Variable] = {
+            (i, b): m.addVar(f"x_{i}_{b}", vtype="B") for i in self.items for b in self.bins
+        }
+        # y[b] ∈ {0, 1}:箱 b を使うなら 1
+        self.y: list[Variable] = [m.addVar(f"y_{b}", vtype="B") for b in self.bins]
+
+    def _add_model_structure(self) -> None:
+        """y[b] を「箱 b を使う」の意味に保ち、同じ解の並べ替え(箱の番号の入れ替え)を除く。"""
+        m = self.model
         for b in self.bins:
+            # 品物を入れた箱は使う:x[i,b] <= y[b]
             for i in self.items:
                 m.addCons(self.x[i, b] <= self.y[b], name=f"link_{i}_{b}")
+            # 空の箱は使わない:y[b] <= Σ_i x[i,b]
             m.addCons(self.y[b] <= quicksum(self.x[i, b] for i in self.items), name=f"used_{b}")
-            if b + 1 < d.max_bins:
+            # 使う箱は番号の小さい順に詰める:y[b] >= y[b+1]
+            if b + 1 < self.data.max_bins:
                 m.addCons(self.y[b] >= self.y[b + 1], name=f"symmetry_{b}")
 
     def _load(self, b: int) -> Expr:
+        """箱 b の積載量 Σ_i s_i x[i,b]。"""
         return quicksum(self.data.sizes[i] * self.x[i, b] for i in self.items)
 
-    def _constraints(self) -> Mapping[str, Callable[[], None]]:
-        return {"item_is_assigned": self._item_is_assigned, "capacity": self._capacity}
+    # ===== 制約 =====
 
-    def _item_is_assigned(self) -> None:
+    def _add_item_is_assigned_constraint(self) -> None:
+        """どの品物も、ちょうど 1 つの箱に入れる:Σ_b x[i,b] = 1。"""
         for i in self.items:
             self.model.addCons(quicksum(self.x[i, b] for b in self.bins) == 1, name=f"assign_{i}")
 
-    def _capacity(self) -> None:
+    def _add_capacity_constraint(self) -> None:
+        """使う箱の積載量は容量以下:Σ_i s_i x[i,b] <= C y[b]。"""
         for b in self.bins:
             self.model.addCons(
                 self._load(b) <= self.data.capacity * self.y[b], name=f"capacity_{b}"
             )
 
-    def _objective_terms(self) -> Mapping[str, Callable[[], Expr]]:
-        return {"num_bins": self._num_bins, "max_load": self._max_load}
+    # ===== 目的項 =====
 
-    def _num_bins(self) -> Expr:
+    def _add_num_bins_objective(self) -> Expr:
+        """使った箱の数 Σ_b y[b]。"""
         return quicksum(self.y)
 
-    def _max_load(self) -> Expr:
-        top = self.model.addVar("max_load", lb=0)
+    def _add_max_load_objective(self) -> Expr:
+        """最も重い箱の積載量 L(L >= 各箱の積載量)。"""
+        # L >= 0:最も重い箱の積載量(この目的項を使うときだけ作る)
+        max_load = self.model.addVar("max_load", lb=0)
         for b in self.bins:
-            self.model.addCons(top >= self._load(b), name=f"max_load_{b}")
-        return quicksum([top])
+            self.model.addCons(max_load >= self._load(b), name=f"max_load_{b}")
+        return quicksum([max_load])
 
-    def _extract(self) -> BinPackingOutput:
+    # ===== 解の取り出し =====
+
+    def _extract_output(self) -> BinPackingOutput:
         def bin_of(i: int) -> int:
             return next((b for b in self.bins if self.model.getVal(self.x[i, b]) > 0.5), -1)
 

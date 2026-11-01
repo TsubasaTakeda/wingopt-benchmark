@@ -45,6 +45,69 @@ def test_every_config_is_valid(path: Path) -> None:
         ({"variants": variant(objective=[{"nope": 1}])}, "未知の目的項"),
         ({"variants": variant() + variant()}, "重複"),
         ({"instances": [{"loader": "random", "params": {"num_items": 0}}]}, "num_items"),
+        # 指定できない設定は実行前にエラーにする
+        ({"variants": variant(solver_params={"nope": 1})}, "COIN_CMD"),
+        ({"variants": variant(solver_params={"timeLimit": 5})}, "COIN_CMD"),
+        (
+            {
+                "run": {"timelimit": 5, "threads": 2},
+                "variants": variant(formulation="assignment/pyscipopt", solver="scip"),
+            },
+            "threads",
+        ),
+        (
+            {
+                "run": {"timelimit": 5, "threads": 2},
+                "variants": variant(formulation="assignment/wingopt", solver="wingopt.mip"),
+            },
+            "threads",
+        ),
+        (
+            {
+                "variants": variant(
+                    formulation="assignment/pyscipopt",
+                    solver="scip",
+                    solver_params={"limits/nope": 1},
+                )
+            },
+            "SCIP のパラメータではありません",
+        ),
+        (
+            {
+                "variants": variant(
+                    formulation="assignment/pyscipopt",
+                    solver="scip",
+                    solver_params={"limits/time": 1},
+                )
+            },
+            "run: の設定",
+        ),
+        (
+            {
+                "variants": variant(
+                    formulation="assignment/cpsat", solver="cpsat", solver_params={"num_workers": 8}
+                )
+            },
+            "run: の設定",
+        ),
+        (
+            {
+                "variants": variant(
+                    formulation="assignment/cpsat", solver="cpsat", solver_params={"nope": 1}
+                )
+            },
+            "SatParameters",
+        ),
+        (
+            {
+                "variants": variant(
+                    formulation="assignment/wingopt",
+                    solver="wingopt.mip",
+                    solver_params={"mip.node_selection": "nope"},
+                )
+            },
+            "solver_params が不正",
+        ),
     ],
 )
 def test_invalid_experiment_is_rejected_before_running(

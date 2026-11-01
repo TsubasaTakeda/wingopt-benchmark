@@ -6,8 +6,8 @@
 
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
-from collections.abc import Callable, Mapping
+import re
+from collections.abc import Mapping
 
 from pydantic import BaseModel, Field
 
@@ -41,20 +41,18 @@ class ValidationResult(BaseModel):
         return self.feasible and not self.objective_mismatches
 
 
-class ValidatorBase[In: BaseModel, Out: BaseModel](ABC):
-    @abstractmethod
-    def _checkers(self) -> Mapping[str, Callable[[In, Out], list[str]]]:
-        """制約名 → 違反の説明の列を返す関数(違反が無ければ空)。"""
+class ValidatorBase[In: BaseModel, Out: BaseModel]:
+    """出力の検証。制約と目的項は、名前の決まったメソッドとして定義する。
 
-    @abstractmethod
-    def _terms(self) -> Mapping[str, Callable[[In, Out], float]]:
-        """目的項名 → 出力からその値を計算する関数。"""
+    - 制約:`def _check_<名前>_constraint(self, data, output) -> list[str]`(違反の説明。無ければ空)
+    - 目的項:`def _compute_<名前>_objective(self, data, output) -> float`(出力から求めた値)
+    """
 
     def constraint_names(self) -> set[str]:
-        return set(self._checkers())
+        return _method_names(self, _CHECK_METHOD)
 
     def term_names(self) -> set[str]:
-        return set(self._terms())
+        return _method_names(self, _COMPUTE_METHOD)
 
     def validate(
         self,
@@ -63,14 +61,15 @@ class ValidatorBase[In: BaseModel, Out: BaseModel](ABC):
         constraints: tuple[str, ...],
         reported: Mapping[str, float],
     ) -> ValidationResult:
-        checkers = self._checkers()
+        """constraints に挙げた制約を確かめ、reported(ソルバーの申告)の目的項を出力から求め直す。"""
         violations = [
             Violation(constraint=name, message=message)
             for name in constraints
-            for message in checkers[name](data, output)
+            for message in getattr(self, f"_check_{name}_constraint")(data, output)
         ]
-        terms = self._terms()
-        recomputed = {name: terms[name](data, output) for name in reported}
+        recomputed: dict[str, float] = {
+            name: getattr(self, f"_compute_{name}_objective")(data, output) for name in reported
+        }
         mismatches = [
             ObjectiveMismatch(term=name, reported=value, recomputed=recomputed[name])
             for name, value in reported.items()
@@ -79,3 +78,11 @@ class ValidatorBase[In: BaseModel, Out: BaseModel](ABC):
         return ValidationResult(
             violations=violations, objective_terms=recomputed, objective_mismatches=mismatches
         )
+
+
+_CHECK_METHOD = re.compile(r"^_check_(\w+?)_constraint$")
+_COMPUTE_METHOD = re.compile(r"^_compute_(\w+?)_objective$")
+
+
+def _method_names(obj: object, pattern: re.Pattern[str]) -> set[str]:
+    return {m.group(1) for name in dir(obj) if (m := pattern.match(name))}

@@ -106,6 +106,9 @@ def _row(record: RunRecord, best: dict[tuple[int, int], float]) -> dict[str, obj
         "build_time_sec": log.build_time_sec,
         "solve_time_sec": log.solve_time_sec,
         "time_sec": log.solve_time_sec if solved else config.timelimit,
+        # ソルバー自身が報告した時間の合計(モデルの受け渡しを含まない。取れなければ None)
+        "solver_time_sec": _total(s.solver_time_sec for s in log.stages),
+        "iterations": _total(s.iterations for s in log.stages),
         "wall_time_sec": record.wall_time_sec,
         "timelimit_sec": config.timelimit,
         "num_vars": log.num_vars,
@@ -114,6 +117,13 @@ def _row(record: RunRecord, best: dict[tuple[int, int], float]) -> dict[str, obj
         "metrics": json.dumps(result.metrics, ensure_ascii=False),
         "reason": log.reason,
     }
+
+
+def _total(values: Iterable[float | None]) -> float | None:
+    """全て分かっていれば合計、1 つでも分からなければ(または空なら)None。"""
+    data = list(values)
+    known = [v for v in data if v is not None]
+    return sum(known) if data and len(known) == len(data) else None
 
 
 def shifted_geomean(values: Iterable[float], shift: float = TIME_SHIFT_SEC) -> float:
@@ -161,6 +171,11 @@ def summary(frame: pl.DataFrame) -> pl.DataFrame:
                 "runs": part.height,
                 "solved": int(part["solved"].sum()),
                 "time_sgm_sec": shifted_geomean(part["time_sec"].to_list()),
+                # 解けたものだけの、ソルバーが報告した時間(LP の速さの比較に使う)
+                "solver_time_sgm_sec": shifted_geomean(
+                    part.filter(pl.col("solved"))["solver_time_sec"].drop_nulls().to_list()
+                ),
+                "mean_iterations": part["iterations"].drop_nulls().mean(),
                 "mean_gap": part["gap"].drop_nulls().mean(),
                 "violations": int(part["num_violations"].fill_null(0).sum()),
                 "mismatches": int(part["num_mismatches"].fill_null(0).sum()),

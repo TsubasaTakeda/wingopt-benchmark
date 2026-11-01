@@ -15,7 +15,6 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from wingbe.optimization.common.config import (
-    ModelerName,
     ObjectiveLevel,
     OptimizationConfig,
     ParamValue,
@@ -160,8 +159,31 @@ def _check_variant(experiment: Experiment, spec: ProblemSpec, variant: VariantSp
     unknown = {name for level in objective for name in level} - spec.validator.term_names()
     if unknown:
         raise ValueError(f"{where}: 未知の目的項 {sorted(unknown)}")
-    if formulation.modeler == ModelerName.WINGOPT and experiment.run.threads != 1:
-        raise ValueError(f"{where}: wingopt は単一スレッドです(threads: 1 にする)")
+    # スレッド数・solver_params など、このソルバーで指定できない設定は実行前にエラーにする
+    try:
+        optimizer = formulation.load_optimizer()
+    except ImportError:
+        # ソルバーが入っていなければ、実行時に UNAVAILABLE として飛ばす
+        return
+    try:
+        optimizer.check_config(_config(experiment, variant, seed=0))
+    except ValueError as error:
+        raise ValueError(f"{where}: {error}") from error
+
+
+def _config(experiment: Experiment, variant: VariantSpec, seed: int) -> OptimizationConfig:
+    """Variant の 1 回の求解の設定(既定の制約・目的で埋める)。"""
+    settings = experiment.run
+    return OptimizationConfig(
+        solver=variant.solver,
+        timelimit=settings.timelimit,
+        timelimit_scope=settings.timelimit_scope,
+        threads=settings.threads,
+        seed=seed,
+        constraints=experiment.constraints_of(variant),
+        objective=experiment.objective_of(variant),
+        solver_params=variant.solver_params,
+    )
 
 
 def load_experiment(path: Path) -> Experiment:
@@ -176,16 +198,7 @@ def expand(experiment: Experiment) -> list[Run]:
     for index, instance in enumerate(experiment.instances):
         for seed in settings.seeds:
             for variant in experiment.variants:
-                config = OptimizationConfig(
-                    solver=variant.solver,
-                    timelimit=settings.timelimit,
-                    timelimit_scope=settings.timelimit_scope,
-                    threads=settings.threads,
-                    seed=seed,
-                    constraints=experiment.constraints_of(variant),
-                    objective=experiment.objective_of(variant),
-                    solver_params=variant.solver_params,
-                )
+                config = _config(experiment, variant, seed)
                 request = SolveRequest(
                     problem=experiment.problem,
                     formulation=variant.formulation,

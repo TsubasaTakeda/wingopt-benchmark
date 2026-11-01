@@ -55,6 +55,10 @@ class StageLog(BaseModel):
     build_time_sec: float = 0.0
     solve_time_sec: float = 0.0
     timelimit_sec: float = 0.0
+    # 単体法・内点法の反復回数の合計(取れなければ None)
+    iterations: int | None = None
+    # ソルバー自身が報告した求解の時間。solve_time_sec(壁時計)はモデルの受け渡しも含む
+    solver_time_sec: float | None = None
     # 時間を使い切って解かなかったレベル
     skipped: bool = False
     rows: list[LogRow] = Field(default_factory=list)

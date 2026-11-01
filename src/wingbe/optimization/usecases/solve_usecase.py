@@ -56,6 +56,10 @@ def solve(request: SolveRequest) -> SolveResult:
     if not available:
         return SolveResult(size=size, log=SolveLog.failed(OptimizationStatus.UNAVAILABLE, reason))
     try:
+        optimizer_cls.check_config(config)
+    except ValueError as error:
+        return SolveResult(size=size, log=SolveLog.failed(OptimizationStatus.ERROR, str(error)))
+    try:
         output, log = optimizer_cls(data, config).solve()
     except Exception as error:
         detail = "".join(traceback.format_exception(error)[-3:])

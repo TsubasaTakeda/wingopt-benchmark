@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from wingbe.optimization.common.log_parsers.cbc import parse_cbc_log
+from wingbe.optimization.common.log_parsers.cbc import parse_cbc_iterations, parse_cbc_log
 
 # 実際の CBC の出力の抜粋(1 行が長いため、行ごとの文字列で持つ)
 TIME_LIMITED = [
@@ -30,6 +30,12 @@ def test_time_limited_log() -> None:
     ]
     assert rows[-1].iteration == 421
     assert all(r.source == "log_file" for r in rows)
+
+
+def test_iterations_from_mip_summary_and_lp_line() -> None:
+    assert parse_cbc_iterations("Enumerated nodes: 0\nTotal iterations:               17\n") == 17
+    assert parse_cbc_iterations("Optimal objective 4 - 2 iterations time 0.002") == 2
+    assert parse_cbc_iterations("no numbers here") is None
 
 
 def test_completed_search_closes_the_bound() -> None:

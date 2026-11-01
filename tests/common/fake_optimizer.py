@@ -5,9 +5,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
-from functools import partial
 
 from pydantic import BaseModel
 
@@ -61,10 +59,13 @@ class FakeStaged(StagedOptimizerBase[FakeInput, FakeOutput]):
         self, data: FakeInput, config: OptimizationConfig, steps: list[Step], build_time: float = 0
     ) -> None:
         super().__init__(data, config)
+        # 台本(レベルごとの結果と経過時間)
         self.steps = list(steps)
+        # モデルを作るのにかかる時間(偽の時計を進める)
         self.build_time = build_time
         self.fake_clock = FakeClock()
         self.clock = self.fake_clock
+        # 基底クラスから受け取ったもの
         self.record = Record()
 
     def _create_model(self) -> None:
@@ -73,26 +74,32 @@ class FakeStaged(StagedOptimizerBase[FakeInput, FakeOutput]):
     def _add_variables(self) -> None:
         pass
 
-    def _constraints(self) -> Mapping[str, Callable[[], None]]:
-        return {name: partial(self.record.constraints.append, name) for name in "ab"}
+    def _add_a_constraint(self) -> None:
+        self.record.constraints.append("a")
 
-    def _objective_terms(self) -> Mapping[str, Callable[[], Expr]]:
-        return {name: partial(float, value) for name, value in self.data.terms.items()}
+    def _add_b_constraint(self) -> None:
+        self.record.constraints.append("b")
 
-    def _solve_objective(self, objective: Expr, timelimit: float) -> StageOutcome:
+    def _add_cost_objective(self) -> Expr:
+        return self.data.terms["cost"]
+
+    def _add_delay_objective(self) -> Expr:
+        return self.data.terms["delay"]
+
+    def _minimize(self, objective: Expr, timelimit: float) -> StageOutcome:
         step = self.steps.pop(0)
         self.record.timelimits.append(timelimit)
         self.fake_clock.now += min(step.duration, timelimit)
         self.record.stages += 1
         return step.outcome
 
-    def _evaluate(self, expr: Expr) -> float:
+    def _value_of(self, expr: Expr) -> float:
         return float(expr)
 
-    def _extract(self) -> FakeOutput:
+    def _extract_output(self) -> FakeOutput:
         return FakeOutput(stage=self.record.stages)
 
-    def _fix_objective(self, objective: Expr, upper_bound: float) -> None:
+    def _add_objective_upper_bound(self, objective: Expr, upper_bound: float) -> None:
         self.record.fixes.append((float(objective), upper_bound))
 
 
@@ -107,17 +114,17 @@ class FakeSingle(OptimizerBase[FakeInput, FakeOutput]):
     def _add_variables(self) -> None:
         pass
 
-    def _constraints(self) -> Mapping[str, Callable[[], None]]:
-        return {}
+    def _add_cost_objective(self) -> Expr:
+        return self.data.terms["cost"]
 
-    def _objective_terms(self) -> Mapping[str, Callable[[], Expr]]:
-        return {name: partial(float, value) for name, value in self.data.terms.items()}
+    def _add_delay_objective(self) -> Expr:
+        return self.data.terms["delay"]
 
-    def _solve_objective(self, objective: Expr, timelimit: float) -> StageOutcome:
+    def _minimize(self, objective: Expr, timelimit: float) -> StageOutcome:
         raise AssertionError("呼ばれないはず")
 
-    def _evaluate(self, expr: Expr) -> float:
+    def _value_of(self, expr: Expr) -> float:
         return float(expr)
 
-    def _extract(self) -> FakeOutput:
+    def _extract_output(self) -> FakeOutput:
         return FakeOutput(stage=0)

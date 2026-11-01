@@ -23,6 +23,9 @@ _FINAL = re.compile(
     rf"Cbc000[15]I .*?best objective {_NUM}(?: \(best possible {_NUM}\))?, "
     rf"took (\d+) iterations and (\d+) nodes \({_NUM} seconds\)"
 )
+_TOTAL_ITERATIONS = re.compile(r"^Total iterations:\s+(\d+)", re.M)
+_LP_ITERATIONS = re.compile(r"objective \S+ - (\d+) iterations")
+_TOTAL_TIME = re.compile(rf"^Total time \(Wallclock seconds\):\s+{_NUM}", re.M)
 # CBC が「無い」を表す値
 _INFINITE = 1e49
 
@@ -50,6 +53,21 @@ def parse_cbc_log(text: str) -> list[LogRow]:
             bound = objective if best_possible is None else _finite(best_possible)
             rows.append(_row(secs, objective, bound, nodes, iterations))
     return rows
+
+
+def parse_cbc_iterations(text: str) -> int | None:
+    """反復回数の合計。MIP は終わりの要約(Total iterations)、LP は Clp の終了行(- N iterations)。"""
+    for pattern in (_TOTAL_ITERATIONS, _LP_ITERATIONS):
+        found = pattern.findall(text)
+        if found:
+            return int(found[-1])
+    return None
+
+
+def parse_cbc_time(text: str) -> float | None:
+    """CBC が報告した全体の時間(MPS ファイルの読み込みを含む。書き出しと起動は含まない)。"""
+    found = _TOTAL_TIME.findall(text)
+    return float(found[-1]) if found else None
 
 
 def _row(

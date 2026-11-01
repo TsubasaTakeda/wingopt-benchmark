@@ -1,7 +1,8 @@
 """wingopt のモデラー基底 WingoptOptimizer。wingopt.lp / wingopt.mip を NativeBackend で解く。
 
 Model.build() の後は変更できないため、辞書式目的はレベルごとにモデルを作り直し、固定した目的を
-制約として足す(_begin_stage)。探索の途中経過は Log の events(incumbent・bound_update)から作る。
+制約として足す(_prepare_next_level)。
+探索の途中経過は Log の events(incumbent・bound_update)から作る。
 work は LP の反復回数なので iteration に入れる(ノード数は今は取れない)。
 関連:optimizer_base.py、docs/design.md 3.5。
 """
@@ -13,9 +14,9 @@ import json
 from pathlib import Path
 from typing import Any
 
-from wingopt import Config, Model, NativeBackend
+from wingopt import Config, ConfigError, Model, NativeBackend
 
-from wingbe.optimization.common.config import ModelerName, ObjectiveLevel
+from wingbe.optimization.common.config import ModelerName, ObjectiveLevel, OptimizationConfig
 from wingbe.optimization.common.optimizer_base import Expr, StagedOptimizerBase, StageOutcome
 from wingbe.optimization.common.solve_log import LogRow, OptimizationStatus
 
@@ -35,30 +36,41 @@ _FIXED_GROUP = "fixed_objective"
 
 class WingoptOptimizer[In: Any, Out: Any](StagedOptimizerBase[In, Out]):
     modeler = ModelerName.WINGOPT
+    # wingopt のエンジンは単一スレッド
+    max_threads = 1
+
+    @classmethod
+    def _check_solver_params(cls, config: OptimizationConfig) -> None:
+        """solver_params はエンジンのパラメータの登録簿(例 lp.algorithm)で確かめる。"""
+        try:
+            NativeBackend(config.solver.value).validate(Config(params=config.solver_params))
+        except ConfigError as error:
+            raise ValueError(f"solver_params が不正: {error}") from error
 
     @classmethod
     def is_available(cls) -> bool:
         return importlib.util.find_spec("wingopt") is not None
 
     def _create_model(self) -> None:
-        if self.config.threads != 1:
-            raise ValueError(f"wingopt は単一スレッドです(threads={self.config.threads})")
+        # wingopt のモデル。定式化はここに変数(add_vars)と制約(add_constraint)を足す
         self.model = Model()
+        # 直前に解いた解の値(変数 ID の順)。式の値はこれで求める
         self.values: list[float] = []
 
-    def _begin_stage(
+    def _prepare_next_level(
         self, terms: dict[str, Expr], fixed: list[tuple[ObjectiveLevel, float]]
     ) -> dict[str, Expr]:
         """モデルを作り直し、それまでに固定したレベルを制約として足す。"""
-        terms = self._build()
+        terms = self.build_model()
         for level, upper in fixed:
             self.model.add_constraint(self._weighted_sum(terms, level) <= upper, group=_FIXED_GROUP)
         return terms
 
-    def _solve_objective(self, objective: Expr, timelimit: float) -> StageOutcome:
+    def _minimize(self, objective: Expr, timelimit: float) -> StageOutcome:
         self.model.add_term(_OBJECTIVE, objective)
         self.model.add_level({_OBJECTIVE: 1.0})
         self.model.set_sense("minimize")
+        # 組み立てたモデル(IR)。build の後はモデルを変更できない
         self.ir = self.model.build()
         config = Config(
             threads=1,
@@ -71,17 +83,23 @@ class WingoptOptimizer[In: Any, Out: Any](StagedOptimizerBase[In, Out]):
         rows = [_row(event) for event in raw.get("events", []) if event["kind"].get("levels")]
         status = _STATUS[raw["status"]]
         solution = raw.get("solution")
+        # work は LP の反復回数(単体法のピボット・内点法の反復)
+        iterations = raw.get("work")
+        solver_time = raw["run_info"]["solve_secs"]
         if not status.has_solution or solution is None:
-            return StageOutcome(status, rows=rows)
+            return StageOutcome(
+                status, rows=rows, iterations=iterations, solver_time_sec=solver_time
+            )
         self.values = list(solution["values"])
         level = (raw.get("levels") or [{}])[0]
-        return StageOutcome(status, level.get("value"), level.get("bound"), rows)
+        value, bound = level.get("value"), level.get("bound")
+        return StageOutcome(status, value, bound, rows, iterations, solver_time)
 
-    def _fix_objective(self, objective: Expr, upper_bound: float) -> None:
-        # 作り直したモデルに _begin_stage で足す(このモデルは build 済みで変更できない)
+    def _add_objective_upper_bound(self, objective: Expr, upper_bound: float) -> None:
+        # 作り直したモデルに _prepare_next_level で足す(このモデルは build 済みで変更できない)
         pass
 
-    def _evaluate(self, expr: Expr) -> float:
+    def _value_of(self, expr: Expr) -> float:
         return float(expr.core.evaluate(self.values)[0])
 
     def evaluate_array(self, expr: Expr) -> list[float]:
@@ -89,7 +107,7 @@ class WingoptOptimizer[In: Any, Out: Any](StagedOptimizerBase[In, Out]):
         values: list[float] = expr.core.evaluate(self.values)
         return values
 
-    def _size(self) -> tuple[int | None, int | None]:
+    def _model_size(self) -> tuple[int | None, int | None]:
         return self.ir.num_vars, self.ir.num_constraints
 
     def _append_log(self, raw: dict[str, Any]) -> None:

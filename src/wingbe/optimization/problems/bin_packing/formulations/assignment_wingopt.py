@@ -6,63 +6,77 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping
-
 from wingbe.optimization.common.modelers.wingopt_optimizer import WingoptOptimizer
 from wingbe.optimization.common.optimizer_base import Expr
 from wingbe.optimization.problems.bin_packing.dtos import BinPackingInput, BinPackingOutput
 
 
 class AssignmentWingopt(WingoptOptimizer[BinPackingInput, BinPackingOutput]):
+    # ===== 変数 =====
+
     def _add_variables(self) -> None:
         d, m = self.data, self.model
-        n, nb = d.num_items, d.max_bins
-        # x[i,b]:品物 i を箱 b に入れる、y[b]:箱 b を使う
-        self.x = m.add_vars("x", (n, nb), kind="binary", ub=1)
-        self.y = m.add_vars("y", nb, kind="binary", ub=1)
-        for b in range(nb):
-            for i in range(n):
+        # 品物の数 n(添字 i)、箱の数 nb(添字 b)
+        self.n, self.nb = d.num_items, d.max_bins
+        # x[i, b] ∈ {0, 1}:品物 i を箱 b に入れるなら 1(形 (n, nb) の配列)
+        self.x = m.add_vars("x", (self.n, self.nb), kind="binary", ub=1)
+        # y[b] ∈ {0, 1}:箱 b を使うなら 1(長さ nb の配列)
+        self.y = m.add_vars("y", self.nb, kind="binary", ub=1)
+
+    def _add_model_structure(self) -> None:
+        """y[b] を「箱 b を使う」の意味に保ち、同じ解の並べ替え(箱の番号の入れ替え)を除く。"""
+        m = self.model
+        for b in range(self.nb):
+            # 品物を入れた箱は使う:x[i,b] <= y[b]
+            for i in range(self.n):
                 m.add_constraint(self.x[i, b] <= self.y[b], group="link")
+            # 空の箱は使わない:y[b] <= Σ_i x[i,b]
             m.add_constraint(self.y[b] <= self.x[:, b].sum(), group="used")
-            if b + 1 < nb:
+            # 使う箱は番号の小さい順に詰める:y[b] >= y[b+1]
+            if b + 1 < self.nb:
                 m.add_constraint(self.y[b] >= self.y[b + 1], group="symmetry")
 
     def _loads(self) -> Expr:
-        """箱ごとの積載量 Σ_i s_i x[i,b](長さ max_bins の配列)。"""
+        """箱ごとの積載量 s^T x(形 (1, nb)。要素 [0, b] が箱 b の Σ_i s_i x[i,b])。"""
         return [self.data.sizes] @ self.x
 
-    def _constraints(self) -> Mapping[str, Callable[[], None]]:
-        return {"item_is_assigned": self._item_is_assigned, "capacity": self._capacity}
+    # ===== 制約 =====
 
-    def _item_is_assigned(self) -> None:
-        ones = [[1.0]] * self.data.max_bins
+    def _add_item_is_assigned_constraint(self) -> None:
+        """どの品物も、ちょうど 1 つの箱に入れる:x 1 = 1(行ごとの和が 1)。"""
+        ones = [[1.0]] * self.nb
         self.model.add_constraint(self.x @ ones == 1, group="item_is_assigned")
 
-    def _capacity(self) -> None:
+    def _add_capacity_constraint(self) -> None:
+        """使う箱の積載量は容量以下:Σ_i s_i x[i,b] <= C y[b]。"""
         loads = self._loads()
-        for b in range(self.data.max_bins):
+        for b in range(self.nb):
             self.model.add_constraint(
                 loads[0, b] <= self.data.capacity * self.y[b], group="capacity"
             )
 
-    def _objective_terms(self) -> Mapping[str, Callable[[], Expr]]:
-        return {"num_bins": self._num_bins, "max_load": self._max_load}
+    # ===== 目的項 =====
 
-    def _num_bins(self) -> Expr:
+    def _add_num_bins_objective(self) -> Expr:
+        """使った箱の数 Σ_b y[b]。"""
         return self.y.sum()
 
-    def _max_load(self) -> Expr:
-        top = self.model.add_var("max_load")
+    def _add_max_load_objective(self) -> Expr:
+        """最も重い箱の積載量 L(L >= 各箱の積載量)。"""
+        # L >= 0:最も重い箱の積載量(この目的項を使うときだけ作る)
+        max_load = self.model.add_var("max_load")
         loads = self._loads()
-        for b in range(self.data.max_bins):
-            self.model.add_constraint(top >= loads[0, b], group="max_load")
-        return top
+        for b in range(self.nb):
+            self.model.add_constraint(max_load >= loads[0, b], group="max_load")
+        return max_load
 
-    def _extract(self) -> BinPackingOutput:
-        n, nb = self.data.num_items, self.data.max_bins
+    # ===== 解の取り出し =====
+
+    def _extract_output(self) -> BinPackingOutput:
+        # x の値(行優先:x[i, b] は i * nb + b 番目)
         x = self.evaluate_array(self.x)
 
         def bin_of(i: int) -> int:
-            return next((b for b in range(nb) if x[i * nb + b] > 0.5), -1)
+            return next((b for b in range(self.nb) if x[i * self.nb + b] > 0.5), -1)
 
-        return BinPackingOutput(bin_of_item=[bin_of(i) for i in range(n)])
+        return BinPackingOutput(bin_of_item=[bin_of(i) for i in range(self.n)])
