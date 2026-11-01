@@ -24,6 +24,12 @@ _STATUS = {
     pulp.LpSolveStatus.Unbounded: OptimizationStatus.UNBOUNDED,
     pulp.LpSolveStatus.NumericalError: OptimizationStatus.ERROR,
 }
+# 値と限界がこの相対差以内なら、ギャップは閉じている(最適)
+_CLOSED_RTOL = 1e-9
+
+
+def _closed(value: float, bound: float | None) -> bool:
+    return bound is not None and abs(value - bound) <= _CLOSED_RTOL * max(1.0, abs(value))
 
 
 class PulpOptimizer[In: Any, Out: Any](StagedOptimizerBase[In, Out]):
@@ -61,6 +67,9 @@ class PulpOptimizer[In: Any, Out: Any](StagedOptimizerBase[In, Out]):
             return StageOutcome(status, rows=parse_cbc_log(text))
         value = self._evaluate(objective)
         bound = value if status == OptimizationStatus.OPTIMAL else stats.best_bound
+        # CBC はギャップの許容で止まると GapLimit を返す。値と限界が一致していれば最適と証明済み
+        if stats.status == pulp.LpSolveStatus.GapLimit and _closed(value, bound):
+            status = OptimizationStatus.OPTIMAL
         return StageOutcome(status, value, bound, parse_cbc_log(text))
 
     def _fix_objective(self, objective: Expr, upper_bound: float) -> None:

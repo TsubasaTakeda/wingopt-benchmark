@@ -1,0 +1,23 @@
+# 箱詰め問題の動作確認用の小さな実験(数十秒で終わる)。
+name: bin_packing_smoke
+description: 箱詰め問題の小さなインスタンスで、各方式が解けて検証を通るかを確かめる
+problem: bin_packing
+
+run:
+  timelimit: 10
+  timelimit_scope: total
+  threads: 1
+  seeds: [0, 1]
+  repeat: 1
+
+defaults:
+  constraints: [item_is_assigned, capacity]
+  objective:
+    - { num_bins: 1 }
+
+instances:
+  - { loader: random, params: { num_items: 8 } }
+  - { loader: random, params: { num_items: 12 } }
+
+variants:
+  - { name: pulp/cbc, formulation: assignment/pulp, solver: cbc }

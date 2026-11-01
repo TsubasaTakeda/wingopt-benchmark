@@ -1,0 +1,73 @@
+"""実験の YAML の検証と展開のテスト。"""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+import pytest
+from pydantic import ValidationError
+
+from wingbe.benchmark.experiment import Experiment, expand, load_experiment
+
+CONFIGS = Path(__file__).resolve().parents[2] / "configs"
+
+
+def experiment(**override: Any) -> dict[str, Any]:
+    raw: dict[str, Any] = {
+        "name": "t",
+        "problem": "bin_packing",
+        "run": {"timelimit": 5, "seeds": [0, 1], "repeat": 2},
+        "instances": [{"loader": "random", "params": {"num_items": 4}}],
+        "variants": [{"name": "a", "formulation": "assignment/pulp", "solver": "cbc"}],
+    }
+    raw.update(override)
+    return raw
+
+
+def variant(**override: Any) -> list[dict[str, Any]]:
+    return [{"name": "a", "formulation": "assignment/pulp", "solver": "cbc", **override}]
+
+
+@pytest.mark.parametrize("path", sorted(CONFIGS.glob("*.yaml")), ids=lambda p: p.stem)
+def test_every_config_is_valid(path: Path) -> None:
+    assert expand(load_experiment(path))
+
+
+@pytest.mark.parametrize(
+    ("override", "message"),
+    [
+        ({"typo": 1}, "typo"),
+        ({"problem": "nope"}, "未知の問題"),
+        ({"variants": variant(formulation="nope/pulp")}, "未知の定式化"),
+        ({"variants": variant(solver="scip")}, "非対応"),
+        ({"variants": variant(constraints=["nope"])}, "未知の制約"),
+        ({"variants": variant(objective=[{"nope": 1}])}, "未知の目的項"),
+        ({"variants": variant() + variant()}, "重複"),
+        ({"instances": [{"loader": "random", "params": {"num_items": 0}}]}, "num_items"),
+    ],
+)
+def test_invalid_experiment_is_rejected_before_running(
+    override: dict[str, Any], message: str
+) -> None:
+    with pytest.raises(ValidationError, match=message):
+        Experiment.model_validate(experiment(**override))
+
+
+def test_expand_is_the_product_of_instances_seeds_variants_and_repeats() -> None:
+    raw = experiment(
+        variants=[*variant(), {**variant()[0], "name": "b", "objective": [{"max_load": 1}]}]
+    )
+    runs = expand(Experiment.model_validate(raw))
+    assert len(runs) == 1 * 2 * 2 * 2
+    assert len({run.key() for run in runs}) == len(runs)
+    # 既定の制約・目的は問題の既定から埋まる
+    assert runs[0].request.config.constraints == ("item_is_assigned", "capacity")
+
+
+def test_key_ignores_display_names() -> None:
+    first = expand(Experiment.model_validate(experiment()))[0]
+    renamed = expand(
+        Experiment.model_validate(experiment(variants=[{**variant()[0], "name": "z"}]))
+    )[0]
+    assert first.key() == renamed.key()
