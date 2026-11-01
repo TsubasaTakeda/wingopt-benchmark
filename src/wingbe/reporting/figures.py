@@ -84,28 +84,50 @@ def variant_styles(frame: pl.DataFrame) -> dict[str, dict[str, Any]]:
     return styles
 
 
-def panels(styles: dict[str, dict[str, Any]]) -> list[tuple[str, list[str]]]:
-    """小さな図の分け方:系統ごとに 1 枚。各図に wingopt の方式を重ねる(比べる相手として)。
+# 他の系統の図に重ねる wingopt の方式の数(wingopt の方式が多いときは、良い順にこの数だけ)
+WINGOPT_REFERENCES = 2
 
-    wingopt と合わせて 6 本を超える系統は、6 本以内に収まるよう複数の図に分ける(例 Google 1/2)。
+
+def panels(
+    styles: dict[str, dict[str, Any]], ranking: list[str] | None = None
+) -> list[tuple[str, list[str]]]:
+    """小さな図の分け方。1 枚の系列は MAX_SERIES 本まで。
+
+    - wingopt の方式が多い(他の系統を重ねる余地が無い)ときは、wingopt だけの図を先に作り、
+      他の系統の図には ranking(良い順)の上位 WINGOPT_REFERENCES 本だけを重ねる
+    - それ以外は、系統ごとに 1 枚(多ければ複数に分ける)で、各図に wingopt の全方式を重ねる
     """
     by_family: dict[str, list[str]] = {}
     for variant, s in styles.items():
         by_family.setdefault(s["family"], []).append(variant)
     wingopt = by_family.pop("wingopt", [])
     if not by_family:
-        return [("wingopt", wingopt)]
-    room = MAX_SERIES - len(wingopt)
-    if room < 1:
-        raise FigureError(f"wingopt の方式が {len(wingopt)} 本で、他の系統を重ねる余地が無い")
-    result = []
+        return _chunked("wingopt", [], wingopt, MAX_SERIES)
+    result: list[tuple[str, list[str]]] = []
+    reference = wingopt
+    if MAX_SERIES - len(wingopt) < 2:
+        order = [v for v in (ranking or []) if v in wingopt] + [
+            v for v in wingopt if v not in (ranking or [])
+        ]
+        reference = order[:WINGOPT_REFERENCES]
+        result += _chunked("wingopt", [], order, MAX_SERIES)
     for fam in style.FAMILY_COLORS:
-        variants = by_family.get(fam, [])
-        chunks = [variants[k : k + room] for k in range(0, len(variants), room)]
-        for k, chunk in enumerate(chunks, start=1):
-            part = f"({k}/{len(chunks)})" if len(chunks) > 1 else ""
-            result.append((f"{fam}{part} と wingopt", wingopt + chunk))
+        if fam in by_family:
+            result += _chunked(fam, reference, by_family[fam], MAX_SERIES - len(reference))
     return result
+
+
+def _chunked(
+    family: str, reference: list[str], variants: list[str], room: int
+) -> list[tuple[str, list[str]]]:
+    """variants を room 本ずつに分け、各図の先頭に reference を重ねる。"""
+    chunks = [variants[k : k + room] for k in range(0, len(variants), room)]
+    named = []
+    for k, chunk in enumerate(chunks, start=1):
+        part = f"({k}/{len(chunks)})" if len(chunks) > 1 else ""
+        title = f"{family}{part}" + (" と wingopt" if reference else "")
+        named.append((title, reference + chunk))
+    return named
 
 
 def _small_multiples(
@@ -119,7 +141,7 @@ def _small_multiples(
 ) -> Path:
     """系統ごとの小さな図を並べ、各図で draw(ax, 方式, 見た目) を呼ぶ。1 本も描けなければエラー。"""
     styles = variant_styles(frame)
-    groups = panels(styles)
+    groups = panels(styles, ranking(frame))
     cols = min(3, len(groups))
     rows = math.ceil(len(groups) / cols)
     fig, axes = plt.subplots(
@@ -144,6 +166,17 @@ def _small_multiples(
         plt.close(fig)
         raise FigureError(f"{title}:描ける値が 1 つも無い")
     return _save(fig, path)
+
+
+def ranking(frame: pl.DataFrame) -> list[str]:
+    """方式を良い順に並べる(解けた数の多い順 → 時間の幾何平均の小さい順。未解決は時間制限の値)。"""
+    if "t_or_limit" not in frame.columns:
+        return list(frame["variant"].unique(maintain_order=True))
+    scores = frame.group_by("variant").agg(
+        pl.col("solved").sum().alias("solved"),
+        (pl.col("t_or_limit") + 1e-3).log().mean().alias("log_t"),
+    )
+    return scores.sort(["solved", "log_t"], descending=[True, False])["variant"].to_list()
 
 
 def _save(fig: Any, path: Path) -> Path:

@@ -99,3 +99,14 @@ def test_panels_split_a_family_that_would_exceed_six_series() -> None:
     ]
     assert all(len(series) <= figures.MAX_SERIES for _, series in result)
     assert result[1][1] == ["w1", "w2", "w3", "g1", "g2", "g3"]
+
+
+def test_many_wingopt_variants_get_their_own_panels() -> None:
+    names = [f"w{k}" for k in range(8)]
+    styles = {name: {"family": "wingopt"} for name in names}
+    styles |= {"h1": {"family": "HiGHS"}, "h2": {"family": "HiGHS"}}
+    result = figures.panels(styles, ranking=["w5", "h1", "w2", "w0"])
+    assert [name for name, _ in result] == ["wingopt(1/2)", "wingopt(2/2)", "HiGHS と wingopt"]
+    # 他の系統の図には、良い順の上位 2 本だけを重ねる
+    assert result[-1][1] == ["w5", "w2", "h1", "h2"]
+    assert all(len(series) <= figures.MAX_SERIES for _, series in result)

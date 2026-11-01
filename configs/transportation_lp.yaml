@@ -1,7 +1,7 @@
-# 輸送問題(LP)で、全ソルバーの速さを大きさごとに比べる。wingopt の LP の高速化の効果を測る基本の実験。
+# 輸送問題(LP)で、全ソルバーと wingopt の LP の工夫ごとの速さを、大きさごとに比べる。
 # 向き不向きに関わらず全ソルバーを並べる(CP-SAT は整数変数で、データが整数なので同じ最適値になる)。
 name: transportation_lp
-description: 輸送問題(LP)で、wingopt.lp の単体法・内点法と、他の全ソルバーの速さを大きさごとに比べる
+description: 輸送問題(LP)で、wingopt.lp の工夫(単体法・内点法・pricing・尺度の調整・presolve)ごとの速さを、他の全ソルバーと大きさごとに比べる
 problem: transportation
 
 run:
@@ -23,12 +23,35 @@ instances:
   - { name: 300x300, loader: random, params: { num_sources: 300, num_sinks: 300 } }
 
 variants:
-  # wingopt(比べたい本体)
-  - { name: wingopt-simplex, formulation: route/wingopt, solver: wingopt.lp,
-      solver_params: { lp.algorithm: simplex } }
+  # wingopt(比べたい本体)。工夫を 1 つずつ既定(auto)から切り替えて効果を比べる。
+  # 工夫と既定は ../wingopt の docs/book/src/techniques/lp/algorithms.md と reference/parameters.md
+  # 既定(auto):双対単体法・部分 pricing・被約費用の再計算・幾何平均の尺度の調整・presolve あり
+  - { name: wingopt, formulation: route/wingopt, solver: wingopt.lp }
+  # 単体法の種類と、主単体法の入る変数の選び方(pricing)・被約費用の求め方
+  - { name: wingopt-primal, formulation: route/wingopt, solver: wingopt.lp,
+      solver_params: { lp.algorithm: simplex, lp.simplex.method: primal } }
+  - { name: wingopt-primal-dantzig, formulation: route/wingopt, solver: wingopt.lp,
+      solver_params: { lp.algorithm: simplex, lp.simplex.method: primal, lp.simplex.pricing: dantzig } }
+  - { name: wingopt-primal-devex, formulation: route/wingopt, solver: wingopt.lp,
+      solver_params: { lp.algorithm: simplex, lp.simplex.method: primal, lp.simplex.pricing: devex } }
+  - { name: wingopt-primal-update, formulation: route/wingopt, solver: wingopt.lp,
+      solver_params: { lp.algorithm: simplex, lp.simplex.method: primal, lp.simplex.reduced_costs: update } }
+  # 尺度の調整と presolve(既定の双対単体法のまま切り替える)
+  - { name: wingopt-noscale, formulation: route/wingopt, solver: wingopt.lp,
+      solver_params: { lp.scaling: "off" } }
+  - { name: wingopt-equilibration, formulation: route/wingopt, solver: wingopt.lp,
+      solver_params: { lp.scaling: equilibration } }
+  - { name: wingopt-nopresolve, formulation: route/wingopt, solver: wingopt.lp,
+      solver_params: { lp.presolve: false } }
+  # 内点法の方式と初期点
   - { name: wingopt-ipm, formulation: route/wingopt, solver: wingopt.lp,
       solver_params: { lp.algorithm: ipm } }
-  - { name: wingopt-mip, formulation: route/wingopt, solver: wingopt.mip }
+  - { name: wingopt-ipm-path, formulation: route/wingopt, solver: wingopt.lp,
+      solver_params: { lp.algorithm: ipm, lp.ipm.method: path_following } }
+  - { name: wingopt-ipm-affine, formulation: route/wingopt, solver: wingopt.lp,
+      solver_params: { lp.algorithm: ipm, lp.ipm.method: affine_scaling } }
+  - { name: wingopt-ipm-ones, formulation: route/wingopt, solver: wingopt.lp,
+      solver_params: { lp.algorithm: ipm, lp.ipm.starting_point: ones } }
   # 単体法
   - { name: cbc, formulation: route/pulp, solver: cbc }
   - { name: clp, formulation: route/ortools, solver: clp }

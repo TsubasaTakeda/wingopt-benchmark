@@ -40,8 +40,11 @@ FAMILY_OF: dict[SolverName, str] = {
     SolverName.GLPK: "GLPK",
 }
 # 同じ系統の中で方式を分ける線の形と印(系統の中での登場順に割り当てる)
-LINESTYLES = ["-", "--", ":", "-."]
-MARKERS = ["o", "s", "^", "D"]
+# (1 枚の図の系列は 6 本までなので、6 通りあれば同じ系統の中で重ならない)
+LINESTYLES: list[str | tuple[int, tuple[int, ...]]] = [
+    "-", "--", ":", "-.", (0, (5, 1, 1, 1, 1, 1)), (0, (1, 3)),
+]  # fmt: skip
+MARKERS = ["o", "s", "^", "D", "v", "P"]
 
 # 時間などの大きさを表す一色の濃淡(青。薄い → 濃い)
 SEQUENTIAL = [
