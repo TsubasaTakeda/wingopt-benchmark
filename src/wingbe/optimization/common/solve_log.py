@@ -25,6 +25,8 @@ class OptimizationStatus(StrEnum):
     ERROR = "error"
     # ソルバーが入っていない(その方式を飛ばして他は続ける)
     UNAVAILABLE = "unavailable"
+    # ソルバーがこの種類のモデルを扱えない(例:LP 専用のソルバーに整数変数)。結果の 1 つとして残す
+    UNSUPPORTED = "unsupported"
 
     @property
     def has_solution(self) -> bool:

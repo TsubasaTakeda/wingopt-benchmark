@@ -330,7 +330,7 @@ flowchart LR
 | 用途 | パッケージ |
 | --- | --- |
 | 本体 | pydantic、pyyaml、polars、jinja2 |
-| ソルバー | pulp[cbc](PuLP 4 は CBC を同梱しない。cbcbox を COIN_CMD で使う)、pyscipopt、ortools(CP-SAT)、wingopt(ローカルのパス) |
+| ソルバー | `pulp[cbc]`(PuLP 4 は CBC を同梱しない。cbcbox を COIN_CMD で使う)、pyscipopt、ortools(CP-SAT)、wingopt(ローカルのパス) |
 | 図・報告 | matplotlib、plotly、kaleido(静的画像)、mkdocs-material、Marp CLI(npm) |
 | ダッシュボード | streamlit |
 

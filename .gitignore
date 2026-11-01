@@ -30,3 +30,7 @@ CLAUDE.local.md
 *~
 .DS_Store
 Thumbs.db
+
+# ===== サイト・スライドの生成物 =====
+# npm から写した KaTeX と Mermaid(just vendor で作り直せる)
+/docs/assets/vendor/

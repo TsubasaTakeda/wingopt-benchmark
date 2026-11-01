@@ -1,0 +1,57 @@
+# MkDocs(閲覧用のサイト)の設定。原稿は docs/。数式(KaTeX)と Mermaid は手元に置いたもの
+# (docs/assets/vendor/、just vendor で npm から写す)を使い、外部の CDN からは読み込まない。
+site_name: wingopt-bench
+site_description: wingopt と他の無償ソルバーを、同じ問題・同じ条件で比べるベンチマーク
+docs_dir: docs
+site_dir: site
+strict: true
+
+theme:
+  name: material
+  language: ja
+  font: false
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle: { icon: material/brightness-7, name: 暗い表示にする }
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle: { icon: material/brightness-4, name: 明るい表示にする }
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+
+nav:
+  - はじめに: index.md
+  - 問題:
+      - 箱詰め問題: problems/bin_packing.md
+      - 輸送問題(LP): problems/transportation.md
+      - 施設配置問題: problems/facility_location.md
+  - レポート:
+      - レポートの作り方: reports/README.md
+      - 輸送問題(LP): reports/transportation_lp.md
+  - 設計: design.md
+
+markdown_extensions:
+  - tables
+  - attr_list
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+extra_css:
+  - assets/vendor/katex/katex.min.css
+  - assets/site.css
+extra_javascript:
+  - assets/vendor/katex/katex.min.js
+  - assets/vendor/katex/contrib/auto-render.min.js
+  - assets/vendor/mermaid/mermaid.min.js
+  - assets/site.js
+
+not_in_nav: |
+  /assets/**

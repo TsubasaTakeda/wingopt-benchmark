@@ -36,6 +36,10 @@ SPEC = register(
                 _route(ModelerName.PULP, "route_pulp", "RoutePulp"),
                 _route(ModelerName.PYSCIPOPT, "route_pyscipopt", "RoutePyscipopt"),
                 _route(ModelerName.WINGOPT, "route_wingopt", "RouteWingopt"),
+                _route(ModelerName.CPSAT, "route_cpsat", "RouteCpsat"),
+                _route(ModelerName.HIGHSPY, "route_highspy", "RouteHighspy"),
+                _route(ModelerName.ORTOOLS, "route_ortools", "RouteOrtools"),
+                _route(ModelerName.GLPK, "route_glpk", "RouteGlpk"),
             ]
         },
         validator=TransportationValidator(),

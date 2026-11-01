@@ -1,7 +1,7 @@
-# 輸送問題(LP)で、wingopt.lp の単体法・内点法を CBC(Clp)・SCIP(SoPlex)と大きさごとに比べる。
-# wingopt の LP の高速化の効果を測るための基本の実験。
+# 輸送問題(LP)で、全ソルバーの速さを大きさごとに比べる。wingopt の LP の高速化の効果を測る基本の実験。
+# 向き不向きに関わらず全ソルバーを並べる(CP-SAT は整数変数で、データが整数なので同じ最適値になる)。
 name: transportation_lp
-description: 輸送問題(LP)で、wingopt.lp の単体法・内点法と CBC・SCIP の速さを大きさごとに比べる
+description: 輸送問題(LP)で、wingopt.lp の単体法・内点法と、他の全ソルバーの速さを大きさごとに比べる
 problem: transportation
 
 run:
@@ -23,9 +23,22 @@ instances:
   - { name: 300x300, loader: random, params: { num_sources: 300, num_sinks: 300 } }
 
 variants:
-  - { name: cbc, formulation: route/pulp, solver: cbc }
-  - { name: scip, formulation: route/pyscipopt, solver: scip }
+  # wingopt(比べたい本体)
   - { name: wingopt-simplex, formulation: route/wingopt, solver: wingopt.lp,
       solver_params: { lp.algorithm: simplex } }
   - { name: wingopt-ipm, formulation: route/wingopt, solver: wingopt.lp,
       solver_params: { lp.algorithm: ipm } }
+  - { name: wingopt-mip, formulation: route/wingopt, solver: wingopt.mip }
+  # 単体法
+  - { name: cbc, formulation: route/pulp, solver: cbc }
+  - { name: clp, formulation: route/ortools, solver: clp }
+  - { name: glop, formulation: route/ortools, solver: glop }
+  - { name: highs, formulation: route/highspy, solver: highs }
+  - { name: glpk, formulation: route/glpk, solver: glpk }
+  - { name: scip, formulation: route/pyscipopt, solver: scip }
+  # 内点法・一次法
+  - { name: highs-ipm, formulation: route/highspy, solver: highs, solver_params: { solver: ipm } }
+  - { name: glpk-ipm, formulation: route/glpk, solver: glpk, solver_params: { method: interior } }
+  - { name: pdlp, formulation: route/ortools, solver: pdlp }
+  # 制約プログラミング(整数変数)
+  - { name: cpsat, formulation: route/cpsat, solver: cpsat }

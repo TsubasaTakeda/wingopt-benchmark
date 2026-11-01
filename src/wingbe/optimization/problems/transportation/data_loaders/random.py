@@ -1,6 +1,7 @@
 """輸送問題の乱数ローダー。工場と店を平面上に置き、輸送費をその距離にする。
 
-供給量の合計は需要量の合計の supply_ratio 倍(1 以上なら必ず実行可能)。関連:dtos.py、spec.py。
+供給量の合計は需要量の合計の supply_ratio 倍(1 以上なら必ず実行可能)。データは全て整数。
+関連:dtos.py、spec.py。
 """
 
 from __future__ import annotations
@@ -38,11 +39,13 @@ class RandomLoader(DataLoaderBase[RandomParams, TransportationInput]):
             float(rng.randint(params.min_demand, params.max_demand))
             for _ in range(params.num_sinks)
         ]
-        # 供給量:乱数の重みで、合計が需要量の合計 × supply_ratio になるように配る
+        # 供給量:乱数の重みで、合計が需要量の合計 × supply_ratio になるように配る(整数に切り捨て)
         weights = [rng.uniform(0.5, 1.5) for _ in range(params.num_sources)]
         total = sum(demands) * params.supply_ratio
-        supplies = [round(total * w / sum(weights), 3) for w in weights]
-        # 端数の丸めで合計が足りなくならないよう、最後の工場で調整する
+        supplies = [float(math.floor(total * w / sum(weights))) for w in weights]
+        # 切り捨てで合計が需要量に足りなくならないよう、最後の工場で調整する
         supplies[-1] += max(0.0, sum(demands) - sum(supplies))
-        costs = [[round(math.dist(s, t), 2) for t in sinks] for s in sources]
+        # 輸送費は距離を整数に丸めたもの。データを全て整数にすると、輸送問題は完全単模なので LP の
+        # 最適解も整数になり、整数変数しか持たない CP-SAT でも同じ問題を厳密に解ける
+        costs = [[float(round(math.dist(s, t))) for t in sinks] for s in sources]
         return TransportationInput(supplies=supplies, demands=demands, costs=costs)

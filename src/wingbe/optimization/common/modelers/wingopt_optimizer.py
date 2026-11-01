@@ -3,7 +3,7 @@
 Model.build() の後は変更できないため、辞書式目的はレベルごとにモデルを作り直し、固定した目的を
 制約として足す(_prepare_next_level)。
 探索の途中経過は Log の events(incumbent・bound_update)から作る。
-work は LP の反復回数なので iteration に入れる(ノード数は今は取れない)。
+work は LP の反復回数なので iteration に、MIP のノード数(nodes)は node に入れる。
 関連:optimizer_base.py、docs/design.md 3.5。
 """
 
@@ -14,10 +14,15 @@ import json
 from pathlib import Path
 from typing import Any
 
-from wingopt import Config, ConfigError, Model, NativeBackend
+from wingopt import Config, ConfigError, Model, NativeBackend, UnsupportedError
 
 from wingbe.optimization.common.config import ModelerName, ObjectiveLevel, OptimizationConfig
-from wingbe.optimization.common.optimizer_base import Expr, StagedOptimizerBase, StageOutcome
+from wingbe.optimization.common.optimizer_base import (
+    Expr,
+    StagedOptimizerBase,
+    StageOutcome,
+    UnsupportedModelError,
+)
 from wingbe.optimization.common.solve_log import LogRow, OptimizationStatus
 
 _STATUS = {
@@ -78,7 +83,11 @@ class WingoptOptimizer[In: Any, Out: Any](StagedOptimizerBase[In, Out]):
             seed=self.config.seed,
             params=self.config.solver_params,
         )
-        raw = NativeBackend(self.config.solver.value).solve(self.ir, config)
+        try:
+            raw = NativeBackend(self.config.solver.value).solve(self.ir, config)
+        except UnsupportedError as error:
+            # 例:wingopt.lp に整数変数(LP のエンジンは整数変数を扱えない)
+            raise UnsupportedModelError(f"{self.config.solver}: {error}") from error
         self._append_log(raw)
         rows = [_row(event) for event in raw.get("events", []) if event["kind"].get("levels")]
         status = _STATUS[raw["status"]]
@@ -126,5 +135,7 @@ def _row(event: dict[str, Any]) -> LogRow:
         objective=level.get("value"),
         bound=level.get("bound"),
         iteration=event["work"],
+        # 分枝限定法のノード数(wingopt.mip のみ。LP のエンジンのイベントには無い)
+        node=event.get("nodes"),
         source="callback",
     )

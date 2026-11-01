@@ -1,7 +1,7 @@
 # wingopt-bench
 
-wingopt(../wingopt)と他のソルバー(CBC・SCIP・CP-SAT)を、同じ問題・同じ条件で比べるベンチマーク。
-設計と実装計画は docs/design.md。
+wingopt(../wingopt)と、ライセンスの要らない他のソルバー(CBC・CLP・HiGHS・GLOP・PDLP・CP-SAT・SCIP・GLPK)を、
+同じ問題・同じ条件で比べるベンチマーク。設計と実装計画は docs/design.md、ソルバーの一覧は docs/index.md。
 
 ## 完了の定義
 
@@ -12,6 +12,14 @@ wingopt(../wingopt)と他のソルバー(CBC・SCIP・CP-SAT)を、同じ問題�
 ## 規則
 
 - 問題を足すときは、dtos・ローダー・Validator・View・定式化・解説 Markdown・spec.py を同時に足す。
+- **全ソルバーで比べる。** どの問題も全モデラーの定式化を持ち、実験の YAML には全ソルバーを並べる
+  (向き不向きに関わらず。tests/test_formulations.py が確かめる)。扱えない組み合わせ(LP 専用の
+  ソルバーに整数変数)は黙って緩和を解かず UnsupportedModelError を送出し、UNSUPPORTED として残す。
+- ソルバーを足すときは、SolverName・ModelerName・MODELER_SOLVERS(config.py)、モデラーの基底
+  (modelers/)、全問題の定式化、reporting/style.py の系統、docs/index.md の表を同時に足す。
+- レポートは just report で作る。規則は docs/reports/README.md(数値と図は結果から作り、地の文は
+  テンプレートの定型文だけ。図が作れなければエラー。正しさの食い違いは結論の下に全て出す)。
+- 図の色・記号は reporting/style.py だけで決める(系統ごとに固定。1 枚の図の系列は 6 本まで)。
 - 新しい定式化は、Validator を通る小さなインスタンスのテストを必ず付ける。
 - 目的は常に最小化。最大化したい項は負の重みで表す(基底クラスが向きを揃える)。
 - レポートとスライド(docs/reports/)は生成物。手で編集しない。
@@ -68,10 +76,16 @@ wingopt(../wingopt)と他のソルバー(CBC・SCIP・CP-SAT)を、同じ問題�
 - Windows で Python から書いたファイルは改行が CRLF になる。`write_bytes(text.encode())` か
   `newline="\n"` で書く(リポジトリは LF。.gitattributes)。
 - 制約の名前空間:wingopt は制約グループ名、CP-SAT は整数の係数だけ(目的の重みも整数に限る)。
-  0-1 変数を使う定式化は Formulation.supported で wingopt.mip に限る(wingopt.lp は非対応)。
+  0-1 変数を使う定式化も wingopt.lp で解かせる(UnsupportedError を UNSUPPORTED として残す)。
 - 時間は 2 つある。solve_time_sec(壁時計)はモデルの受け渡しを含み、PuLP では MPS ファイルの書き出しと
   CBC の起動が入る。solver_time_sec はソルバー自身の時間で、LP の速さの比較はこちらを使う。
   Windows 版の SCIP の getSolvingTime は秒単位でしか進まないため、optimize() を壁時計で計っている。
-- CP-SAT は連続変数を扱えないので、LP の問題(transportation)には定式化を作らない。
+- CP-SAT は連続変数を扱えないため、輸送量などは整数変数にする。乱数のデータを全て整数にして、
+  同じ問題を CP-SAT でも解けるようにする(輸送問題は完全単模なので LP の最適値と一致する)。
+- GLPK にはモデラーが無い。modelers/linear_builder.py の LinearModel に書く。等式は `==` ではなく
+  `expr.equal_to(rhs)`(`==` を上書きすると型が壊れるため)。
+- PDLP は一次法で精度が 1e-4 程度。Validator(1e-6)の違反になることがあるが、それも結果として残す。
+- Run.key() は設定と入力(ローダーが作ったデータ)のハッシュ。コードを直しただけでは解き直されない
+  ので、just bench --rerun を使う。
 - 1 回の求解は子プロセス(benchmark/worker.py)で動く。worker の中で例外を握りつぶさず、
   SolveLog の ERROR と理由として記録する。

@@ -1,6 +1,8 @@
 """結果の集計:runs/*.json → results.parquet(1 行 = 1 回)と、比べるための指標。
 
-指標(docs/design.md 3.9):解けた数、時間のシフト付き幾何平均、ギャップ、主ギャップ積分、正しさ。
+「解けた」= 時間制限内に OPTIMAL で、Validator が実行可能と判定した回(時間制限を超えて解いた回は
+数えない)。指標(docs/design.md 3.9):解けた数、時間のシフト付き幾何平均、ギャップ、
+主ギャップ積分、正しさ。
 値・限界・ギャップは最優先のレベルのもの。名前(variant・instance)は今の実験の定義から付け直す。
 関連:runner.py、reporting/。
 """
@@ -61,6 +63,17 @@ def best_known(records: Iterable[RunRecord]) -> dict[tuple[int, int], float]:
     return best
 
 
+# 時間制限を超えたとみなすまでの余裕(時計の測り方の違いを許す)
+TIMELIMIT_SLACK = 1.05
+
+
+def within_timelimit(record: RunRecord) -> bool:
+    """求解の時間(壁時計)が時間制限(per_priority ならレベルの数の倍)以内か。"""
+    config = record.run.request.config
+    levels = len(config.objective) if config.timelimit_scope == "per_priority" else 1
+    return record.result.log.solve_time_sec <= config.timelimit * levels * TIMELIMIT_SLACK
+
+
 def _first_value(record: RunRecord) -> float | None:
     stages = record.result.log.stages
     return stages[0].value if stages else None
@@ -76,7 +89,8 @@ def _row(record: RunRecord, best: dict[tuple[int, int], float]) -> dict[str, obj
     log, config = result.log, run.request.config
     first = log.stages[0] if log.stages else None
     validation = result.validation
-    solved = log.status == OptimizationStatus.OPTIMAL and _feasible(record)
+    within = within_timelimit(record)
+    solved = log.status == OptimizationStatus.OPTIMAL and _feasible(record) and within
     known = best.get(instance_key(record))
     return {
         "key": run.key(),
@@ -89,6 +103,8 @@ def _row(record: RunRecord, best: dict[tuple[int, int], float]) -> dict[str, obj
         "repeat": run.repeat_index,
         **{f"size_{k}": v for k, v in result.size.items()},
         "status": log.status.value,
+        # 時間制限を守ったか(時間制限を受け付けないソルバーが超えて解いた回は、解けた数に入れない)
+        "within_timelimit": within,
         "solved": solved,
         "feasible": _feasible(record),
         "num_violations": len(validation.violations) if validation else None,

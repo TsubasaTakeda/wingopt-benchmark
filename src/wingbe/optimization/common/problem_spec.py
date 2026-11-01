@@ -38,19 +38,18 @@ class Formulation:
     description: str
     # 問題の解説 Markdown の節へのリンク(例 "bin_packing.md#割り当て型")
     doc: str = ""
-    # モデラーのソルバーのうち、この定式化が使えるもの
-    # (None ならすべて。例:0-1 変数を使う定式化は wingopt.lp では解けない)
-    supported: frozenset[SolverName] | None = None
 
     def __post_init__(self) -> None:
         if self.id.split("/")[-1] != self.modeler.value:
             raise ValueError(f"定式化 ID {self.id} の末尾はモデラー名 {self.modeler} にする")
-        if self.supported is not None and not self.supported <= MODELER_SOLVERS[self.modeler]:
-            raise ValueError(f"{self.id}: {self.modeler} で使えないソルバー {self.supported}")
 
     @property
     def solvers(self) -> frozenset[SolverName]:
-        return self.supported if self.supported is not None else MODELER_SOLVERS[self.modeler]
+        """このモデラーで使える全ソルバー。
+
+        向き不向きに関わらず全てで解き、扱えなければ UNSUPPORTED として残す。
+        """
+        return MODELER_SOLVERS[self.modeler]
 
     def load_optimizer(self) -> type[OptimizerBase[Any, Any]]:
         """最適化クラスを取り込む。ソルバーが入っていなければ ImportError。"""

@@ -1,6 +1,6 @@
-# 箱詰め問題で 4 つの方式(CBC・SCIP・CP-SAT・wingopt)を比べる。
+# 箱詰め問題で全ソルバーを比べる(向き不向きに関わらず全て。LP 専用のソルバーは UNSUPPORTED になる)。
 name: bin_packing_solvers
-description: 箱詰め問題(箱の数 → 最大の積載量の辞書式)で、CBC・SCIP・CP-SAT・wingopt を大きさごとに比べる
+description: 箱詰め問題(箱の数 → 最大の積載量の辞書式)で、全ソルバーを大きさごとに比べる
 problem: bin_packing
 
 run:
@@ -22,8 +22,14 @@ instances:
   - { loader: random, params: { num_items: 14, capacity: 50, min_size: 5, max_size: 30 } }
 
 variants:
-  - { name: pulp/cbc, formulation: assignment/pulp, solver: cbc }
-  - { name: scip, formulation: assignment/pyscipopt, solver: scip }
-  - { name: cpsat, formulation: assignment/cpsat, solver: cpsat }
   - { name: wingopt, formulation: assignment/wingopt, solver: wingopt.mip,
       solver_params: { mip.node_selection: best_first } }
+  - { name: wingopt-lp, formulation: assignment/wingopt, solver: wingopt.lp }
+  - { name: cbc, formulation: assignment/pulp, solver: cbc }
+  - { name: scip, formulation: assignment/pyscipopt, solver: scip }
+  - { name: highs, formulation: assignment/highspy, solver: highs }
+  - { name: glpk, formulation: assignment/glpk, solver: glpk }
+  - { name: cpsat, formulation: assignment/cpsat, solver: cpsat }
+  - { name: glop, formulation: assignment/ortools, solver: glop }
+  - { name: pdlp, formulation: assignment/ortools, solver: pdlp }
+  - { name: clp, formulation: assignment/ortools, solver: clp }

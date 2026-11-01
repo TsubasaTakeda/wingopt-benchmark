@@ -39,6 +39,13 @@ _CONSTRAINT_METHOD = re.compile(r"^_add_(\w+?)_constraint$")
 _OBJECTIVE_METHOD = re.compile(r"^_add_(\w+?)_objective$")
 
 
+class UnsupportedModelError(Exception):
+    """ソルバーがこの種類のモデルを扱えない(例:LP 専用のソルバーに整数変数)。
+
+    状態 UNSUPPORTED になる。
+    """
+
+
 @dataclass
 class StageOutcome:
     """モデラーの基底が返す、1 レベルを最小化した結果。分からない値は None。"""

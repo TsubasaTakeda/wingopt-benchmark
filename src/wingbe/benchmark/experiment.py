@@ -1,7 +1,7 @@
 """実験の YAML の読み込み・検証と、Variant × Instance × seed × repeat の Run への展開。
 
 未知のキー・存在しない問題・定式化・ローダー・制約・目的項、非対応のソルバーの組を実行前にエラーにする。
-Run.key() は内容のハッシュで、再開と重複排除に使う(Variant の名前は含めない)。関連:runner.py。
+Run.key() は設定と入力のハッシュで、再開と重複排除に使う(Variant の名前は含めない)。関連:runner.py。
 """
 
 from __future__ import annotations
@@ -83,11 +83,18 @@ class Run(BaseModel):
     repeat_index: int
     grace_sec: float
     request: SolveRequest
+    # ローダーが作った入力そのもののハッシュ。ローダーを直して入力が変わったら、
+    # 別の Run として解き直す
+    instance_digest: str
 
     def key(self) -> str:
         request = self.request.model_dump(mode="json")
         request["config"].pop("log_path", None)
-        content = {"request": request, "repeat": self.repeat_index}
+        content = {
+            "request": request,
+            "repeat": self.repeat_index,
+            "instance": self.instance_digest,
+        }
         text = json.dumps(content, sort_keys=True, ensure_ascii=False)
         return hashlib.sha256(text.encode()).hexdigest()[:16]
 
@@ -195,8 +202,11 @@ def expand(experiment: Experiment) -> list[Run]:
     """Instance × Variant × seed × repeat の直積(インスタンスの順に並べる)。"""
     settings = experiment.run
     runs: list[Run] = []
+    loaders = experiment.spec.loaders
     for index, instance in enumerate(experiment.instances):
         for seed in settings.seeds:
+            data = loaders[instance.loader].load(instance.params, seed)
+            digest = hashlib.sha256(data.model_dump_json().encode()).hexdigest()[:16]
             for variant in experiment.variants:
                 config = _config(experiment, variant, seed)
                 request = SolveRequest(
@@ -216,6 +226,7 @@ def expand(experiment: Experiment) -> list[Run]:
                         repeat_index=k,
                         grace_sec=settings.grace_sec,
                         request=request,
+                        instance_digest=digest,
                     )
                     for k in range(settings.repeat)
                 ]

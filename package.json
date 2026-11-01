@@ -1,0 +1,10 @@
+{
+  "name": "wingopt-bench-docs",
+  "private": true,
+  "description": "サイト(KaTeX・Mermaid を手元に置く)とスライド(Marp)のための npm の依存",
+  "dependencies": {
+    "@marp-team/marp-cli": "4.5.1",
+    "katex": "0.19.1",
+    "mermaid": "12.2.0"
+  }
+}

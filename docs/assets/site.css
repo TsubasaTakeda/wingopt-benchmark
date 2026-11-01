@@ -1,0 +1,15 @@
+/* サイトの見た目の調整。レポートの --- は Marp のスライドの区切りなので、サイトでは表示しない */
+.md-typeset hr {
+  display: none;
+}
+
+/* レポートの図(SVG)は背景を描き込んであるので、暗い表示でも角を丸めて区別する */
+.md-typeset img[src$=".svg"] {
+  border-radius: 6px;
+  max-width: 100%;
+}
+
+/* 横に広い表は、ページを広げずに表の中で横に送る */
+.md-typeset__table {
+  overflow-x: auto;
+}

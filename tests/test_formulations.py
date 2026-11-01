@@ -1,6 +1,8 @@
 """全問題の全定式化のテスト:
 - 制約・目的項の名前(_add_<名前>_constraint / _add_<名前>_objective)が Validator と一致する
-- 小さなインスタンスを、使える全ソルバーで解き、最適で、Validator を通り、目的値の再計算が一致する
+- 全問題が全モデラーの定式化を持つ
+- 小さなインスタンスを全ソルバーで解き、最適で、Validator を通り、目的値の再計算が一致する
+  (LP 専用のソルバーが整数変数を断る UNSUPPORTED は正しい結果として認める)
 """
 
 from __future__ import annotations
@@ -9,7 +11,12 @@ from typing import Any
 
 import pytest
 
-from wingbe.optimization.common.config import ObjectiveLevel, OptimizationConfig, SolverName
+from wingbe.optimization.common.config import (
+    ModelerName,
+    ObjectiveLevel,
+    OptimizationConfig,
+    SolverName,
+)
 from wingbe.optimization.common.problem_spec import Formulation, get_problem, problem_names
 from wingbe.optimization.common.solve_log import OptimizationStatus
 from wingbe.optimization.usecases.solve_usecase import SolveRequest, solve
@@ -21,7 +28,18 @@ SMALL: dict[str, tuple[dict[str, Any], tuple[ObjectiveLevel, ...]]] = {
         ({"num_bins": 1.0}, {"max_load": 1.0}),
     ),
     "transportation": ({"num_sources": 4, "num_sinks": 5}, ({"transport_cost": 1.0},)),
+    "facility_location": (
+        {"num_facilities": 4, "num_customers": 8},
+        ({"fixed_cost": 1.0, "transport_cost": 1.0},),
+    ),
 }
+# LP 専用のソルバー(整数変数を持つモデルでは UNSUPPORTED になるのが正しい)
+LP_ONLY = {SolverName.WINGOPT_LP, SolverName.GLOP, SolverName.PDLP, SolverName.CLP}
+# 近似解を返すソルバー。PDLP は一次法で精度が 1e-4 程度のため、Validator の許容誤差(1e-6)の
+# 違反は起こりうる(ベンチの結果では違反として残す)。ここでは目的値の再計算の一致だけを確かめる
+APPROXIMATE = {SolverName.PDLP}
+# どの問題も、全モデラーの定式化を持つ(向き不向きに関わらず全ソルバーで比べるため)
+MODELERS = set(ModelerName) - {ModelerName.FAKE}
 
 
 def cases() -> list[tuple[str, Formulation, SolverName]]:
@@ -35,6 +53,12 @@ def cases() -> list[tuple[str, Formulation, SolverName]]:
 
 def test_every_problem_has_a_small_instance() -> None:
     assert set(SMALL) == set(problem_names())
+
+
+@pytest.mark.parametrize("problem", problem_names())
+def test_every_problem_covers_every_modeler(problem: str) -> None:
+    modelers = {f.modeler for f in get_problem(problem).formulations.values()}
+    assert modelers == MODELERS, f"足りないモデラー: {sorted(MODELERS - modelers)}"
 
 
 @pytest.mark.parametrize(
@@ -76,7 +100,15 @@ def test_small_instance_is_solved_and_validated(
     result = solve(request)
     if result.log.status == OptimizationStatus.UNAVAILABLE:
         pytest.skip(result.log.reason or "")
+    if result.log.status == OptimizationStatus.UNSUPPORTED:
+        # LP 専用のソルバーが整数変数を断るのは正しい。それ以外が断るのは誤り
+        assert solver in LP_ONLY, result.log.reason
+        return
     assert result.log.status == OptimizationStatus.OPTIMAL, result.log.reason
-    assert result.validation is not None and result.validation.ok, result.validation
+    assert result.validation is not None
+    if solver in APPROXIMATE:
+        assert not result.validation.objective_mismatches, result.validation
+    else:
+        assert result.validation.ok, result.validation
     assert set(result.log.objective_terms) == {name for level in objective for name in level}
     assert all(s.solver_time_sec is not None for s in result.log.stages)

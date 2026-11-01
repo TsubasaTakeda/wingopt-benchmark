@@ -24,6 +24,31 @@ check: sync
     uv run --locked ty check
     uv run --locked pytest -q
 
-# configs/ から実験を選んで実行する(--config configs/x.yaml で指定も可)
+# configs/ から実験を選んで実行する(--config configs/x.yaml で指定、--rerun で結果があっても解き直す)
 bench *args: sync
     uv run --locked python -m wingbe.benchmark {{ args }}
+
+# ===== レポート・サイト・スライド(規則は docs/reports/README.md) =====
+
+# 結果からレポートの Markdown と図を作る(例:just report transportation_lp)
+report experiment: sync
+    uv run --locked python -m wingbe.reporting {{ experiment }}
+
+# サイトとスライドのための npm の依存を揃え、KaTeX と Mermaid を docs/assets/vendor/ に写す
+vendor:
+    npm ci --no-audit --no-fund
+    node tools/vendor.mjs
+
+# サイトを site/ に作る(リンク切れなどの警告もエラーにする)
+docs: sync vendor
+    uv run --locked mkdocs build --strict
+
+# サイトを手元で見る(http://127.0.0.1:8000。外部には公開しない)
+docs-serve: sync vendor
+    uv run --locked mkdocs serve --dev-addr 127.0.0.1:8000
+
+# レポートをスライド(slides/<実験>.html と .pdf)にする。図は HTML の隣に写す。PDF は Chrome か Edge を使う
+slides experiment: vendor
+    node -e "require('fs').cpSync('docs/reports/{{ experiment }}', 'slides/{{ experiment }}', { recursive: true })"
+    npx marp docs/reports/{{ experiment }}.md --html --allow-local-files -o slides/{{ experiment }}.html
+    npx marp docs/reports/{{ experiment }}.md --pdf --allow-local-files -o slides/{{ experiment }}.pdf

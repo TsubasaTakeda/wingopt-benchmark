@@ -21,6 +21,12 @@ class SolverName(StrEnum):
     CPSAT = "cpsat"
     WINGOPT_LP = "wingopt.lp"
     WINGOPT_MIP = "wingopt.mip"
+    HIGHS = "highs"
+    GLPK = "glpk"
+    # OR-Tools の LP ソルバー(pywraplp 経由):GLOP(単体法)・PDLP(一次法)・CLP(Clp を直接)
+    GLOP = "glop"
+    PDLP = "pdlp"
+    CLP = "clp"
 
 
 class ModelerName(StrEnum):
@@ -28,6 +34,11 @@ class ModelerName(StrEnum):
     PYSCIPOPT = "pyscipopt"
     CPSAT = "cpsat"
     WINGOPT = "wingopt"
+    HIGHSPY = "highspy"
+    # OR-Tools の線形計画のモデラー(pywraplp)
+    ORTOOLS = "ortools"
+    # GLPK(swiglpk)。モデラーが無いため、このベンチの小さな線形式の層(linear_builder.py)で組み立てる
+    GLPK = "glpk"
     # 基底クラスのテスト用(実際のソルバーを使わない)
     FAKE = "fake"
 
@@ -37,6 +48,9 @@ MODELER_SOLVERS: dict[ModelerName, frozenset[SolverName]] = {
     ModelerName.PYSCIPOPT: frozenset({SolverName.SCIP}),
     ModelerName.CPSAT: frozenset({SolverName.CPSAT}),
     ModelerName.WINGOPT: frozenset({SolverName.WINGOPT_LP, SolverName.WINGOPT_MIP}),
+    ModelerName.HIGHSPY: frozenset({SolverName.HIGHS}),
+    ModelerName.ORTOOLS: frozenset({SolverName.GLOP, SolverName.PDLP, SolverName.CLP}),
+    ModelerName.GLPK: frozenset({SolverName.GLPK}),
     ModelerName.FAKE: frozenset(SolverName),
 }
 

@@ -54,10 +54,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--config", type=Path, help="実験の YAML(省略すると選ぶ)")
     parser.add_argument("--results", type=Path, default=RESULTS, help="結果の置き場所")
+    parser.add_argument(
+        "--rerun", action="store_true", help="結果があっても解き直す(ソルバーやコードを直したとき)"
+    )
     args = parser.parse_args()
     experiment = load_experiment(args.config or choose_config())
     print(f"実験 {experiment.name}:{experiment.description}")
-    run_experiment(experiment, args.results, report_progress)
+    run_experiment(experiment, args.results, report_progress, rerun=args.rerun)
     out_dir = results_dir(args.results, experiment)
     frame = to_frame(load_records(experiment, out_dir))
     frame.write_parquet(out_dir / "results.parquet")

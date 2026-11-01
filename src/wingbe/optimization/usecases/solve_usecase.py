@@ -12,6 +12,7 @@ from typing import Any
 from pydantic import BaseModel, ConfigDict, Field
 
 from wingbe.optimization.common.config import OptimizationConfig
+from wingbe.optimization.common.optimizer_base import UnsupportedModelError
 from wingbe.optimization.common.problem_spec import get_problem
 from wingbe.optimization.common.solve_log import OptimizationStatus, SolveLog
 from wingbe.optimization.common.validator_base import ValidationResult
@@ -61,6 +62,9 @@ def solve(request: SolveRequest) -> SolveResult:
         return SolveResult(size=size, log=SolveLog.failed(OptimizationStatus.ERROR, str(error)))
     try:
         output, log = optimizer_cls(data, config).solve()
+    except UnsupportedModelError as error:
+        log = SolveLog.failed(OptimizationStatus.UNSUPPORTED, str(error))
+        output = None
     except Exception as error:
         detail = "".join(traceback.format_exception(error)[-3:])
         log = SolveLog.failed(

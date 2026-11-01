@@ -1,0 +1,149 @@
+---
+marp: true
+paginate: true
+title: "{{ d.experiment.name }}"
+style: |
+  section { font-size: 22px; }
+  table { font-size: 13px; }
+  section img { max-height: 470px; }
+  section.dense { font-size: 15px; }
+  section.dense table { font-size: 11px; }
+---
+
+<!-- このファイルは just report が結果から生成する。手で編集しない(規則は docs/reports/README.md) -->
+
+# {{ d.experiment.name }}
+
+{{ d.experiment.description }}
+
+## 結論
+
+{% for line in d.conclusion %}
+- {{ line }}
+{% endfor %}
+
+{% if d.problem_summary %}
+**正しさの食い違い**(全件は最後の「詳細:正しさの食い違い」):
+
+{% for p in d.problem_summary %}
+- {{ p }}
+{% endfor %}
+{% else %}
+正しさの食い違いはありません(全ての解が制約を満たし、目的値の再計算が申告と一致)。
+{% endif %}
+
+---
+
+<!-- _class: dense -->
+
+## 結論:方式ごとの要約
+
+| 順 | 方式 | 解けた数 | 時間(解けた回) | 時間(シフト {{ shift | int }} 秒・未解決は制限値) | 反復回数(平均) |
+| ---: | --- | ---: | ---: | ---: | ---: |
+{% for s in d.summaries %}
+| {{ loop.index }} | {{ s.name }} | {{ s.solved }}/{{ s.runs }} | {{ s.time_solved | sec }} | {{ s.time_penalized | sec }} | {{ s.mean_iterations | num }} |
+{% endfor %}
+
+---
+
+## 問題
+
+{{ d.problem_intro }}(解説:[{{ d.problem_doc }}](../problems/{{ d.problem_doc }}))
+
+![解の例]({{ d.figures.solution }})
+
+---
+
+<!-- _class: dense -->
+
+## 比べた定式化とソルバー
+
+| 方式 | 系統 | 定式化 | ソルバー | 設定 | 状態 |
+| --- | --- | --- | --- | --- | --- |
+{% for s in d.summaries %}
+| {{ s.name }} | {{ s.family }} | `{{ s.formulation }}` | {{ s.solver }} | {{ s.settings }} | {{ s.statuses }} |
+{% endfor %}
+
+---
+
+## 結果のまとめ:インスタンス × 方式
+
+![インスタンス × 方式の時間]({{ d.figures.heatmap }})
+
+---
+
+## 結果のまとめ:性能プロファイル
+
+![性能プロファイル]({{ d.figures.profile }})
+
+---
+
+## 結果のまとめ:大きさごとの時間
+
+![大きさごとの時間]({{ d.figures.scaling }})
+
+---
+
+{% if d.figures.iterations is defined %}
+## 詳細:反復回数
+
+![反復回数]({{ d.figures.iterations }})
+
+---
+
+{% endif %}
+{% if d.figures.convergence is defined %}
+## 詳細:暫定値の収束
+
+![暫定値の収束]({{ d.figures.convergence }})
+
+---
+
+{% endif %}
+<!-- _class: dense -->
+
+## 詳細:インスタンスごとの値
+
+記号:✓ 全て解けた・△ 一部だけ解けた・✗ 解けなかった・— 非対応。時間は解けた回の幾何平均(括弧は解けた回数)。
+
+| {{ d.detail_header | join(" | ") }} |
+| --- |{% for _ in d.detail_header[1:] %} ---: |{% endfor %}
+
+{% for row in d.detail_rows %}
+| {{ row | join(" | ") }} |
+{% endfor %}
+
+{% if d.problems %}
+---
+
+<!-- _class: dense -->
+
+## 詳細:正しさの食い違い
+
+検証で違反・目的値の食い違い・エラーが見つかった回の全件です。
+
+{% for p in d.problems %}
+- {{ p }}
+{% endfor %}
+
+{% endif %}
+---
+
+<!-- _class: dense -->
+
+## 実験条件
+
+| 項目 | 値 |
+| --- | --- |
+| 問題 | {{ d.experiment.problem }} |
+| 時間制限 | {{ d.experiment.run.timelimit }} 秒({{ d.experiment.run.timelimit_scope.value }}) |
+| スレッド数 | {{ d.experiment.run.threads }} |
+| seed | {{ d.experiment.run.seeds | join(", ") }}(繰り返し {{ d.experiment.run.repeat }} 回) |
+| インスタンス | {% for i in d.experiment.instances %}{{ i.label }}{% if not loop.last %}・{% endif %}{% endfor %} |
+| 時間の測り方 | ソルバー自身の時間(取れなければ求解の呼び出しの壁時計)。モデルの構築・受け渡しは含めない |
+| 実行した期間 | {{ d.period }} |
+| OS | {{ d.environment.platform }} |
+| CPU | {{ d.environment.processor }}({{ d.environment.cpu_count }} 論理コア) |
+| Python | {{ d.environment.python }} |
+| パッケージ | {% for k, v in d.environment.packages.items() %}{{ k }} {{ v }}{% if not loop.last %}・{% endif %}{% endfor %} |
+| commit | {% for k, v in d.environment.commits.items() %}{{ k }} `{{ v }}`{% if not loop.last %}・{% endif %}{% endfor %} |

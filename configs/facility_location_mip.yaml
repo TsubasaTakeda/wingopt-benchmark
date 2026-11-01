@@ -1,0 +1,36 @@
+# 施設配置問題(0-1 変数と連続変数の MIP)で全ソルバーを比べる。
+# 強い結び付けの制約(strong_linking)の有無で、LP 緩和の強さと LP 1 回の重さの釣り合いも比べる。
+name: facility_location_mip
+description: 施設配置問題(MIP)で、全ソルバーと、強い結び付けの制約の有無を大きさごとに比べる
+problem: facility_location
+
+run:
+  timelimit: 30
+  timelimit_scope: total
+  threads: 1
+  seeds: [0, 1]
+  repeat: 1
+
+defaults:
+  constraints: [demand, capacity, strong_linking]
+  objective:
+    - { fixed_cost: 1, transport_cost: 1 }
+
+instances:
+  - { name: 10x30, loader: random, params: { num_facilities: 10, num_customers: 30 } }
+  - { name: 20x60, loader: random, params: { num_facilities: 20, num_customers: 60 } }
+
+variants:
+  - { name: wingopt, formulation: flow/wingopt, solver: wingopt.mip }
+  - { name: wingopt-weak, formulation: flow/wingopt, solver: wingopt.mip,
+      constraints: [demand, capacity] }
+  - { name: wingopt-lp, formulation: flow/wingopt, solver: wingopt.lp }
+  - { name: cbc, formulation: flow/pulp, solver: cbc }
+  - { name: cbc-weak, formulation: flow/pulp, solver: cbc, constraints: [demand, capacity] }
+  - { name: scip, formulation: flow/pyscipopt, solver: scip }
+  - { name: highs, formulation: flow/highspy, solver: highs }
+  - { name: glpk, formulation: flow/glpk, solver: glpk }
+  - { name: cpsat, formulation: flow/cpsat, solver: cpsat }
+  - { name: glop, formulation: flow/ortools, solver: glop }
+  - { name: pdlp, formulation: flow/ortools, solver: pdlp }
+  - { name: clp, formulation: flow/ortools, solver: clp }

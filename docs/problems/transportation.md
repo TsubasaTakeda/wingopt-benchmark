@@ -28,7 +28,7 @@ flowchart LR
 | 制約 `demand` | 店に届く量の合計は、その店の需要量以上 |
 | 目的項 `transport_cost` | 輸送費の合計(最小化) |
 
-乱数のインスタンス(ローダー `random`)は、工場と店を 1 辺 100 の正方形の中に置き、輸送費を距離にします。供給量の合計は需要量の合計の 1.2 倍(`supply_ratio`)で、必ず実行可能です。
+乱数のインスタンス(ローダー `random`)は、工場と店を 1 辺 100 の正方形の中に置き、輸送費を距離(整数に丸める)にします。データは全て整数です。供給量の合計は需要量の合計の 1.2 倍(`supply_ratio`)で、必ず実行可能です。
 
 小さな例:工場 2 つ・店 3 つの最適解(棒は工場から出した量。色の区切りが届け先の店)。
 
@@ -79,5 +79,9 @@ $$
 | `route/pulp` | PuLP | $mn$ | 線形(上の式そのまま) | CBC(内部は Clp の単体法) |
 | `route/pyscipopt` | PySCIPOpt | $mn$ | 線形(上の式そのまま) | SCIP(内部の LP は SoPlex) |
 | `route/wingopt` | wingopt | $mn$ | 線形。行・列の和は行列積 $x \mathbf{1}$・$\mathbf{1}^\top x$ | `wingopt.lp`(単体法・内点法)・`wingopt.mip` |
+| `route/cpsat` | CP-SAT | $mn$ | 線形(整数の係数)。輸送量は整数変数 $0 \le x_{ij} \le \min(s_i, d_j)$ | CP-SAT |
+| `route/highspy` | HiGHS | $mn$ | 線形(上の式そのまま) | HiGHS(単体法・内点法・PDLP) |
+| `route/ortools` | OR-Tools(pywraplp) | $mn$ | 線形(上の式そのまま) | GLOP(単体法)・PDLP(一次法)・CLP(Clp を直接) |
+| `route/glpk` | GLPK(このベンチの線形式の層) | $mn$ | 線形(上の式そのまま) | GLPK(単体法・内点法) |
 
-CP-SAT は連続変数を扱えないため対象外です。時間は 2 つ記録します。`solve_time_sec`(壁時計)はモデルの受け渡しも含み、PuLP では MPS ファイルの書き出しと CBC の起動が入ります。`solver_time_sec` はソルバー自身が報告した時間です。LP の速さの比較には `solver_time_sec` を使います。
+CP-SAT は連続変数を扱えません。データを全て整数にしているので、輸送問題は完全単模(制約行列の小行列式が 0・±1)で LP の最適解も整数になり、整数変数で解いても同じ最適値になります。PDLP は一次法で精度が 1e-4 程度のため、Validator の許容誤差(1e-6)で違反になることがあります(それも結果として残します)。時間は 2 つ記録します。`solve_time_sec`(壁時計)はモデルの受け渡しも含み、PuLP では MPS ファイルの書き出しと CBC の起動が入ります。`solver_time_sec` はソルバー自身が報告した時間です。LP の速さの比較には `solver_time_sec` を使います。

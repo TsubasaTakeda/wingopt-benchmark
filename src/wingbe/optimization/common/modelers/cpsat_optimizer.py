@@ -38,6 +38,13 @@ _STATUS = {
 }
 
 
+def integer_data(value: float, what: str) -> int:
+    """入力の値を整数にする(CP-SAT は整数の係数だけ扱える)。整数でなければ ValueError。"""
+    if not float(value).is_integer():
+        raise ValueError(f"CP-SAT は整数のデータだけ扱えます({what} = {value})")
+    return int(value)
+
+
 class _Recorder(cp_model.CpSolverSolutionCallback):
     """解が見つかるたびに LogRow を残す。"""
 

@@ -46,7 +46,9 @@ def run_experiment(
     root: Path,
     on_progress: Callable[[Progress], None] = lambda _: None,
     worker: Sequence[str] = WORKER,
+    rerun: bool = False,
 ) -> list[RunRecord]:
+    """全 Run を順に解く。rerun なら、結果があっても解き直す(コードを直したときなど)。"""
     out_dir = results_dir(root, experiment)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "experiment.json").write_text(experiment.model_dump_json(indent=2), "utf-8")
@@ -54,7 +56,7 @@ def run_experiment(
     records: list[RunRecord] = []
     for index, run in enumerate(runs, start=1):
         record_path, _ = run_paths(out_dir, run.key())
-        skipped = record_path.exists()
+        skipped = record_path.exists() and not rerun
         record = read_record(record_path) if skipped else run_one(run, out_dir, worker)
         records.append(record)
         on_progress(Progress(index, len(runs), run, record, skipped))
