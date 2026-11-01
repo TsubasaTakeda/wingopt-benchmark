@@ -1,0 +1,51 @@
+# 配合問題(LP。制約行列が密)で、全ソルバーを比べる。内点法の正規方程式と単体法の基底が密になる。
+# CP-SAT は表せないので UNSUPPORTED。
+name: blending_lp
+description: 配合問題(密な LP)で、全ソルバーの速さを大きさごとに比べる
+problem: blending
+
+run:
+  timelimit: 60
+  timelimit_scope: total
+  threads: 1
+  seeds: [0, 1]
+  repeat: 1
+
+defaults:
+  constraints: [nutrient_min, nutrient_max, total]
+  objective:
+    - { ingredient_cost: 1 }
+
+instances:
+  - { name: 200x50, loader: random, params: { num_ingredients: 200, num_nutrients: 50 } }
+  - { name: 1000x200, loader: random, params: { num_ingredients: 1000, num_nutrients: 200 } }
+  - { name: 2000x400, loader: random, params: { num_ingredients: 2000, num_nutrients: 400 } }
+  - { name: 3000x600, loader: random, params: { num_ingredients: 3000, num_nutrients: 600 } }
+
+variants:
+  # wingopt:既定(双対単体法)と、主単体法・内点法・MIP のエンジン・尺度の調整なし
+  - { name: wingopt, formulation: mixture/wingopt, solver: wingopt.lp }
+  - { name: wingopt-primal, formulation: mixture/wingopt, solver: wingopt.lp,
+      solver_params: { lp.algorithm: simplex, lp.simplex.method: primal } }
+  - { name: wingopt-noscale, formulation: mixture/wingopt, solver: wingopt.lp,
+      solver_params: { lp.scaling: "off" } }
+  - { name: wingopt-ipm, formulation: mixture/wingopt, solver: wingopt.lp,
+      solver_params: { lp.algorithm: ipm } }
+  - { name: wingopt-mip, formulation: mixture/wingopt, solver: wingopt.mip }
+  # 単体法
+  - { name: cbc, formulation: mixture/pulp, solver: cbc }
+  - { name: clp, formulation: mixture/ortools, solver: clp }
+  - { name: glop, formulation: mixture/ortools, solver: glop }
+  - { name: highs, formulation: mixture/highspy, solver: highs }
+  - { name: glpk, formulation: mixture/glpk, solver: glpk }
+  - { name: scip, formulation: mixture/pyscipopt, solver: scip }
+  # 内点法・一次法
+  - { name: highs-ipm, formulation: mixture/highspy, solver: highs, solver_params: { solver: ipm } }
+  - { name: glpk-ipm, formulation: mixture/glpk, solver: glpk, solver_params: { method: interior } }
+  - { name: pdlp, formulation: mixture/ortools, solver: pdlp }
+  - { name: pdlp-tight, formulation: mixture/ortools, solver: pdlp,
+      solver_params: {
+        termination_criteria.simple_optimality_criteria.eps_optimal_absolute: 1.0e-8,
+        termination_criteria.simple_optimality_criteria.eps_optimal_relative: 1.0e-8 } }
+  # 制約プログラミング
+  - { name: cpsat, formulation: mixture/cpsat, solver: cpsat }

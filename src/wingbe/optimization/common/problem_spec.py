@@ -38,10 +38,21 @@ class Formulation:
     description: str
     # 問題の解説 Markdown の節へのリンク(例 "bin_packing.md#割り当て型")
     doc: str = ""
+    # このモデラーでは同じ問題を表せないときの理由(例:CP-SAT は連続変数と小数の係数を扱えない)。
+    # 指定すると optimizer は持たず、実行すると UNSUPPORTED として結果に残る(問題を変えて解かない)
+    unsupported: str | None = None
 
     def __post_init__(self) -> None:
         if self.id.split("/")[-1] != self.modeler.value:
             raise ValueError(f"定式化 ID {self.id} の末尾はモデラー名 {self.modeler} にする")
+
+    @classmethod
+    def not_representable(
+        cls, id: str, modeler: ModelerName, reason: str, doc: str = ""
+    ) -> Formulation:
+        """このモデラーでは同じ問題を表せない、という定式化(実行すると UNSUPPORTED)。"""
+        return cls(id=id, modeler=modeler, optimizer="", description=reason, doc=doc,
+                   unsupported=reason)  # fmt: skip
 
     @property
     def solvers(self) -> frozenset[SolverName]:
@@ -53,6 +64,8 @@ class Formulation:
 
     def load_optimizer(self) -> type[OptimizerBase[Any, Any]]:
         """最適化クラスを取り込む。ソルバーが入っていなければ ImportError。"""
+        if self.unsupported is not None:
+            raise TypeError(f"{self.id} は表せない定式化です({self.unsupported})")
         module_name, _, class_name = self.optimizer.partition(":")
         cls: type[OptimizerBase[Any, Any]] = getattr(
             importlib.import_module(module_name), class_name

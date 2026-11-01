@@ -44,6 +44,9 @@ def solve(request: SolveRequest) -> SolveResult:
     size = spec.view.size(data)
     formulation = spec.formulations[request.formulation]
     config = request.config
+    if formulation.unsupported is not None:
+        log = SolveLog.failed(OptimizationStatus.UNSUPPORTED, formulation.unsupported)
+        return SolveResult(size=size, log=log)
     if config.solver not in formulation.solvers:
         reason = f"定式化 {formulation.id} はソルバー {config.solver} に対応していません"
         return SolveResult(size=size, log=SolveLog.failed(OptimizationStatus.ERROR, reason))

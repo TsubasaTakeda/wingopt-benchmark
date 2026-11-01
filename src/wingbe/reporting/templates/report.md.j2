@@ -8,7 +8,11 @@ style: |
   section img { max-height: 470px; }
   section.dense { font-size: 15px; }
   section.dense table { font-size: 11px; }
+  section.dense th, section.dense td { padding: 3px 8px; }
 ---
+{# スライドで表が見切れないよう、表は 1 枚に ROWS 行まで・箇条書きは ITEMS 項目までにして、続きは次の枚に回す #}
+{% set ROWS = 12 %}
+{% set ITEMS = 16 %}
 
 <!-- このファイルは just report が結果から生成する。手で編集しない(規則は docs/reports/README.md) -->
 
@@ -34,17 +38,22 @@ style: |
 
 ---
 
+{% set pages = d.summaries | batch(ROWS) | list %}
+{% for page in pages %}
+{% set first = loop.index0 * ROWS %}
 <!-- _class: dense -->
 
-## 結論:方式ごとの要約
+## 結論:方式ごとの要約{% if pages | length > 1 %}({{ loop.index }}/{{ pages | length }}){% endif %}
 
 | 順 | 方式 | 解けた数 | 時間(解けた回) | 時間(シフト {{ shift | int }} 秒・未解決は制限値) | 反復回数(平均) |
 | ---: | --- | ---: | ---: | ---: | ---: |
-{% for s in d.summaries %}
-| {{ loop.index }} | {{ s.name }} | {{ s.solved }}/{{ s.runs }} | {{ s.time_solved | sec }} | {{ s.time_penalized | sec }} | {{ s.mean_iterations | num }} |
+{% for s in page %}
+| {{ first + loop.index }} | {{ s.name }} | {{ s.solved }}/{{ s.runs }} | {{ s.time_solved | sec }} | {{ s.time_penalized | sec }} | {{ s.mean_iterations | num }} |
 {% endfor %}
 
 ---
+
+{% endfor %}
 
 ## 問題
 
@@ -54,17 +63,20 @@ style: |
 
 ---
 
+{% for page in pages %}
 <!-- _class: dense -->
 
-## 比べた定式化とソルバー
+## 比べた定式化とソルバー{% if pages | length > 1 %}({{ loop.index }}/{{ pages | length }}){% endif %}
 
 | 方式 | 系統 | 定式化 | ソルバー | 設定 | 状態 |
 | --- | --- | --- | --- | --- | --- |
-{% for s in d.summaries %}
+{% for s in page %}
 | {{ s.name }} | {{ s.family }} | `{{ s.formulation }}` | {{ s.solver }} | {{ s.settings }} | {{ s.statuses }} |
 {% endfor %}
 
 ---
+
+{% endfor %}
 
 ## 結果のまとめ:インスタンス × 方式
 
@@ -100,34 +112,39 @@ style: |
 ---
 
 {% endif %}
+{% set detail_pages = d.detail_rows | batch(ROWS) | list %}
+{% for page in detail_pages %}
 <!-- _class: dense -->
 
-## 詳細:インスタンスごとの値
+## 詳細:インスタンスごとの値{% if detail_pages | length > 1 %}({{ loop.index }}/{{ detail_pages | length }}){% endif %}
 
 記号:✓ 全て解けた・△ 一部だけ解けた・✗ 解けなかった・— 非対応。時間は解けた回の幾何平均(括弧は解けた回数)。
 
 | {{ d.detail_header | join(" | ") }} |
 | --- |{% for _ in d.detail_header[1:] %} ---: |{% endfor %}
 
-{% for row in d.detail_rows %}
+{% for row in page %}
 | {{ row | join(" | ") }} |
 {% endfor %}
 
-{% if d.problems %}
 ---
 
+{% endfor %}
+{% set problem_pages = d.problems | batch(ITEMS) | list %}
+{% for page in problem_pages %}
 <!-- _class: dense -->
 
-## 詳細:正しさの食い違い
+## 詳細:正しさの食い違い{% if problem_pages | length > 1 %}({{ loop.index }}/{{ problem_pages | length }}){% endif %}
 
 検証で違反・目的値の食い違い・エラーが見つかった回の全件です。
 
-{% for p in d.problems %}
+{% for p in page %}
 - {{ p }}
 {% endfor %}
 
-{% endif %}
 ---
+
+{% endfor %}
 
 <!-- _class: dense -->
 

@@ -8,6 +8,7 @@ style: |
   section img { max-height: 470px; }
   section.dense { font-size: 15px; }
   section.dense table { font-size: 11px; }
+  section.dense th, section.dense td { padding: 3px 8px; }
 ---
 
 <!-- このファイルは just report が結果から生成する。手で編集しない(規則は docs/reports/README.md) -->
@@ -29,7 +30,6 @@ style: |
 <!-- _class: dense -->
 
 ## 結論:方式ごとの要約
-
 | 順 | 方式 | 解けた数 | 時間(解けた回) | 時間(シフト 10 秒・未解決は制限値) | 反復回数(平均) |
 | ---: | --- | ---: | ---: | ---: | ---: |
 | 1 | cbc | 6/6 | 0.077 s | 0.132 s | 995 |
@@ -45,6 +45,7 @@ style: |
 
 ---
 
+
 ## 問題
 
 大きさの違う品物を、同じ容量の箱にできるだけ少ない数で詰める問題です。(解説:[bin_packing.md](../problems/bin_packing.md))
@@ -56,7 +57,6 @@ style: |
 <!-- _class: dense -->
 
 ## 比べた定式化とソルバー
-
 | 方式 | 系統 | 定式化 | ソルバー | 設定 | 状態 |
 | --- | --- | --- | --- | --- | --- |
 | cbc | COIN-OR | `assignment/pulp` | cbc | 既定 | ✓最適 6 |
@@ -71,6 +71,7 @@ style: |
 | clp | COIN-OR | `assignment/ortools` | clp | 既定 | —非対応 6 |
 
 ---
+
 
 ## 結果のまとめ:インスタンス × 方式
 
@@ -99,7 +100,6 @@ style: |
 <!-- _class: dense -->
 
 ## 詳細:インスタンスごとの値
-
 記号:✓ 全て解けた・△ 一部だけ解けた・✗ 解けなかった・— 非対応。時間は解けた回の幾何平均(括弧は解けた回数)。
 
 | 方式 | items6 | items10 | items14 |
@@ -116,6 +116,7 @@ style: |
 | clp | —非対応 | —非対応 | —非対応 |
 
 ---
+
 
 <!-- _class: dense -->
 

@@ -1,0 +1,51 @@
+# 多期間の生産計画(LP。行が多く、等式の在庫の釣り合いが階段状につながる)で、全ソルバーを比べる。
+# 係数は小数で、製品ごとに桁がばらつく(尺度の調整の効果も見る)。CP-SAT は表せないので UNSUPPORTED。
+name: production_planning_lp
+description: 多期間の生産計画(行の多い階段状の LP)で、全ソルバーの速さを大きさごとに比べる
+problem: production_planning
+
+run:
+  timelimit: 60
+  timelimit_scope: total
+  threads: 1
+  seeds: [0, 1]
+  repeat: 1
+
+defaults:
+  constraints: [balance, capacity]
+  objective:
+    - { production_cost: 1, holding_cost: 1, shortage_cost: 1 }
+
+instances:
+  - { name: 20x24, loader: random, params: { num_products: 20, num_periods: 24 } }
+  - { name: 50x52, loader: random, params: { num_products: 50, num_periods: 52 } }
+  - { name: 100x52, loader: random, params: { num_products: 100, num_periods: 52 } }
+  - { name: 200x52, loader: random, params: { num_products: 200, num_periods: 52 } }
+
+variants:
+  # wingopt:既定(双対単体法)と、主単体法・内点法・MIP のエンジン・尺度の調整なし
+  - { name: wingopt, formulation: inventory/wingopt, solver: wingopt.lp }
+  - { name: wingopt-primal, formulation: inventory/wingopt, solver: wingopt.lp,
+      solver_params: { lp.algorithm: simplex, lp.simplex.method: primal } }
+  - { name: wingopt-noscale, formulation: inventory/wingopt, solver: wingopt.lp,
+      solver_params: { lp.scaling: "off" } }
+  - { name: wingopt-ipm, formulation: inventory/wingopt, solver: wingopt.lp,
+      solver_params: { lp.algorithm: ipm } }
+  - { name: wingopt-mip, formulation: inventory/wingopt, solver: wingopt.mip }
+  # 単体法
+  - { name: cbc, formulation: inventory/pulp, solver: cbc }
+  - { name: clp, formulation: inventory/ortools, solver: clp }
+  - { name: glop, formulation: inventory/ortools, solver: glop }
+  - { name: highs, formulation: inventory/highspy, solver: highs }
+  - { name: glpk, formulation: inventory/glpk, solver: glpk }
+  - { name: scip, formulation: inventory/pyscipopt, solver: scip }
+  # 内点法・一次法
+  - { name: highs-ipm, formulation: inventory/highspy, solver: highs, solver_params: { solver: ipm } }
+  - { name: glpk-ipm, formulation: inventory/glpk, solver: glpk, solver_params: { method: interior } }
+  - { name: pdlp, formulation: inventory/ortools, solver: pdlp }
+  - { name: pdlp-tight, formulation: inventory/ortools, solver: pdlp,
+      solver_params: {
+        termination_criteria.simple_optimality_criteria.eps_optimal_absolute: 1.0e-8,
+        termination_criteria.simple_optimality_criteria.eps_optimal_relative: 1.0e-8 } }
+  # 制約プログラミング
+  - { name: cpsat, formulation: inventory/cpsat, solver: cpsat }

@@ -87,6 +87,8 @@ wingopt(../wingopt)と、ライセンスの要らない他のソルバー(CBC・
   Windows 版の SCIP の getSolvingTime は秒単位でしか進まないため、optimize() を壁時計で計っている。
 - CP-SAT は連続変数を扱えないため、輸送量などは整数変数にする。乱数のデータを全て整数にして、
   同じ問題を CP-SAT でも解けるようにする(輸送問題は完全単模なので LP の最適値と一致する)。
+  小数のデータを持つ問題(生産計画・配合)は CP-SAT で同じ問題を表せないので、spec.py で
+  `Formulation.not_representable` を使い UNSUPPORTED として残す(整数に丸めて別の問題を解かない)。
 - GLPK にはモデラーが無い。modelers/linear_builder.py の LinearModel に書く。等式は `==` ではなく
   `expr.equal_to(rhs)`(`==` を上書きすると型が壊れるため)。
 - PDLP は一次法。既定の終了判定は右辺全体の L2 ノルムに対する誤差 1e-6 なので、制約 1 本ずつでは

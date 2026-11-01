@@ -167,6 +167,9 @@ def _check_variant(experiment: Experiment, spec: ProblemSpec, variant: VariantSp
     if unknown:
         raise ValueError(f"{where}: 未知の目的項 {sorted(unknown)}")
     # スレッド数・solver_params など、このソルバーで指定できない設定は実行前にエラーにする
+    if formulation.unsupported is not None:
+        # 表せない組み合わせは、実行すると UNSUPPORTED として残る(設定の検証は要らない)
+        return
     try:
         optimizer = formulation.load_optimizer()
     except ImportError:

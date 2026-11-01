@@ -8,6 +8,7 @@ style: |
   section img { max-height: 470px; }
   section.dense { font-size: 15px; }
   section.dense table { font-size: 11px; }
+  section.dense th, section.dense td { padding: 3px 8px; }
 ---
 
 <!-- このファイルは just report が結果から生成する。手で編集しない(規則は docs/reports/README.md) -->
@@ -29,7 +30,6 @@ style: |
 <!-- _class: dense -->
 
 ## 結論:方式ごとの要約
-
 | 順 | 方式 | 解けた数 | 時間(解けた回) | 時間(シフト 10 秒・未解決は制限値) | 反復回数(平均) |
 | ---: | --- | ---: | ---: | ---: | ---: |
 | 1 | glpk | 4/4 | 0.029 s | 0.071 s | 1,415 |
@@ -47,6 +47,7 @@ style: |
 
 ---
 
+
 ## 問題
 
 どの倉庫(施設)を開き、各顧客へどの倉庫からどれだけ運ぶかを決めて、開設費と輸送費の合計を最小にする問題です。0-1 変数(開くか)と連続変数(輸送量)の両方を持つ MIP で、LP 緩和の強さ(定式化の良し悪し)がソルバーの速さに大きく効きます。(解説:[facility_location.md](../problems/facility_location.md))
@@ -58,7 +59,6 @@ style: |
 <!-- _class: dense -->
 
 ## 比べた定式化とソルバー
-
 | 方式 | 系統 | 定式化 | ソルバー | 設定 | 状態 |
 | --- | --- | --- | --- | --- | --- |
 | glpk | GLPK | `flow/glpk` | glpk | 既定 | ✓最適 4 |
@@ -75,6 +75,7 @@ style: |
 | clp | COIN-OR | `flow/ortools` | clp | 既定 | —非対応 4 |
 
 ---
+
 
 ## 結果のまとめ:インスタンス × 方式
 
@@ -109,7 +110,6 @@ style: |
 <!-- _class: dense -->
 
 ## 詳細:インスタンスごとの値
-
 記号:✓ 全て解けた・△ 一部だけ解けた・✗ 解けなかった・— 非対応。時間は解けた回の幾何平均(括弧は解けた回数)。
 
 | 方式 | 10x30 | 20x60 |
@@ -128,6 +128,7 @@ style: |
 | clp | —非対応 | —非対応 |
 
 ---
+
 
 <!-- _class: dense -->
 

@@ -26,6 +26,7 @@ import polars as pl
 from matplotlib import font_manager
 from matplotlib.axes import Axes
 from matplotlib.colors import BoundaryNorm, ListedColormap
+from matplotlib.ticker import NullFormatter
 
 from wingbe.optimization.common.output_view_base import Segment
 from wingbe.reporting import style
@@ -293,6 +294,8 @@ def scaling(frame: pl.DataFrame, path: Path) -> Path:
             markeredgecolor=style.SURFACE,
         )
         ax.set_xscale("log")
+        # 補助目盛りの数字(2×10³ など)は重なって読めないので出さない
+        ax.xaxis.set_minor_formatter(NullFormatter())
         return True
 
     return _small_multiples(
@@ -385,6 +388,8 @@ def iterations(frame: pl.DataFrame, path: Path) -> Path:
             markeredgecolor=style.SURFACE,
         )
         ax.set_xscale("log")
+        # 補助目盛りの数字(2×10³ など)は重なって読めないので出さない
+        ax.xaxis.set_minor_formatter(NullFormatter())
         return True
 
     return _small_multiples(

@@ -4,7 +4,7 @@ wingopt(Rust で 0 から作っている最適化ソルバー)と、ライセン
 
 ```mermaid
 flowchart LR
-    problems["問題<br/>箱詰め・輸送・施設配置"] --> formulations["定式化<br/>モデラーごと"]
+    problems["問題<br/>箱詰め・輸送・施設配置・生産計画・配合"] --> formulations["定式化<br/>モデラーごと"]
     formulations --> solvers["ソルバー<br/>11 種"]
     solvers --> validate["検証<br/>制約と目的値を出力から再計算"]
     validate --> report["レポート<br/>サイト・スライド"]
@@ -34,6 +34,8 @@ flowchart LR
 | 箱詰め問題 | 純粋な 0-1 の MIP(辞書式目的) | [bin_packing.md](problems/bin_packing.md) |
 | 輸送問題 | LP | [transportation.md](problems/transportation.md) |
 | 施設配置問題 | 0-1 と連続の混ざった MIP | [facility_location.md](problems/facility_location.md) |
+| 生産計画問題 | LP(疎・期間でつながる・等式が多い) | [production_planning.md](problems/production_planning.md) |
+| 配合問題 | LP(制約行列が密) | [blending.md](problems/blending.md) |
 
 ## 使い方
 

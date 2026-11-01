@@ -28,11 +28,18 @@ nav:
       - 箱詰め問題: problems/bin_packing.md
       - 輸送問題(LP): problems/transportation.md
       - 施設配置問題: problems/facility_location.md
+      - 生産計画(LP): problems/production_planning.md
+      - 配合問題(LP): problems/blending.md
   - レポート:
       - レポートの作り方: reports/README.md
       - 輸送問題(LP): reports/transportation_lp.md
       - 箱詰め問題(MIP): reports/bin_packing_solvers.md
       - 施設配置問題(MIP): reports/facility_location_mip.md
+      - 輸送問題(大規模 LP): reports/transportation_lp_large.md
+      - 生産計画(LP): reports/production_planning_lp.md
+      - 配合問題(LP): reports/blending_lp.md
+  - 分析:
+      - wingopt の LP の弱点: findings/wingopt_lp_weaknesses.md
   - 設計: design.md
 
 markdown_extensions:

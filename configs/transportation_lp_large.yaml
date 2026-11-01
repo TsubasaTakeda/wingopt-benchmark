@@ -1,0 +1,49 @@
+# 大規模な輸送問題(LP。最大 1500×1500 = 225 万変数)で、全ソルバーの伸び方を比べる。
+# モデルの構築(Python)に時間がかかるので、強制終了までの余裕(grace_sec)を大きく取る。
+name: transportation_lp_large
+description: 大規模な輸送問題(最大 225 万変数の LP)で、全ソルバーの伸び方を比べる
+problem: transportation
+
+run:
+  timelimit: 300
+  timelimit_scope: total
+  threads: 1
+  seeds: [0]
+  repeat: 1
+  grace_sec: 900
+
+defaults:
+  constraints: [supply, demand]
+  objective:
+    - { transport_cost: 1 }
+
+instances:
+  - { name: 500x500, loader: random, params: { num_sources: 500, num_sinks: 500 } }
+  - { name: 1000x1000, loader: random, params: { num_sources: 1000, num_sinks: 1000 } }
+  - { name: 1500x1500, loader: random, params: { num_sources: 1500, num_sinks: 1500 } }
+
+variants:
+  # wingopt:既定(双対単体法)と、主単体法・内点法・MIP のエンジン
+  - { name: wingopt, formulation: route/wingopt, solver: wingopt.lp }
+  - { name: wingopt-primal, formulation: route/wingopt, solver: wingopt.lp,
+      solver_params: { lp.algorithm: simplex, lp.simplex.method: primal } }
+  - { name: wingopt-ipm, formulation: route/wingopt, solver: wingopt.lp,
+      solver_params: { lp.algorithm: ipm } }
+  - { name: wingopt-mip, formulation: route/wingopt, solver: wingopt.mip }
+  # 単体法
+  - { name: cbc, formulation: route/pulp, solver: cbc }
+  - { name: clp, formulation: route/ortools, solver: clp }
+  - { name: glop, formulation: route/ortools, solver: glop }
+  - { name: highs, formulation: route/highspy, solver: highs }
+  - { name: glpk, formulation: route/glpk, solver: glpk }
+  - { name: scip, formulation: route/pyscipopt, solver: scip }
+  # 内点法・一次法
+  - { name: highs-ipm, formulation: route/highspy, solver: highs, solver_params: { solver: ipm } }
+  - { name: glpk-ipm, formulation: route/glpk, solver: glpk, solver_params: { method: interior } }
+  - { name: pdlp, formulation: route/ortools, solver: pdlp }
+  - { name: pdlp-tight, formulation: route/ortools, solver: pdlp,
+      solver_params: {
+        termination_criteria.simple_optimality_criteria.eps_optimal_absolute: 1.0e-8,
+        termination_criteria.simple_optimality_criteria.eps_optimal_relative: 1.0e-8 } }
+  # 制約プログラミング
+  - { name: cpsat, formulation: route/cpsat, solver: cpsat }

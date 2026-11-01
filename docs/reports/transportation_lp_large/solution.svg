@@ -1,0 +1,612 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="375.84pt" viewBox="0 0 576 375.84" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 375.84 
+L 576 375.84 
+L 576 0 
+L 0 0 
+z
+" style="fill: #fcfcfb"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 52.36 348.04 
+L 565.2 348.04 
+L 565.2 26.478711 
+L 52.36 26.478711 
+z
+" style="fill: #fcfcfb"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 52.36 41.095133 
+L 226.449958 41.095133 
+L 226.449958 58.584869 
+L 52.36 58.584869 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 226.449958 41.095133 
+L 395.704083 41.095133 
+L 395.704083 58.584869 
+L 226.449958 58.584869 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #6da7ec; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 52.36 66.08047 
+L 134.569147 66.08047 
+L 134.569147 83.570206 
+L 52.36 83.570206 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 134.569147 66.08047 
+L 139.404979 66.08047 
+L 139.404979 83.570206 
+L 134.569147 83.570206 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #6da7ec; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 139.404979 66.08047 
+L 274.808279 66.08047 
+L 274.808279 83.570206 
+L 139.404979 83.570206 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 274.808279 66.08047 
+L 313.494936 66.08047 
+L 313.494936 83.570206 
+L 274.808279 83.570206 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #6da7ec; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 313.494936 66.08047 
+L 468.241565 66.08047 
+L 468.241565 83.570206 
+L 313.494936 83.570206 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 52.36 91.065807 
+L 168.419972 91.065807 
+L 168.419972 108.555543 
+L 52.36 108.555543 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 168.419972 91.065807 
+L 211.942461 91.065807 
+L 211.942461 108.555543 
+L 168.419972 108.555543 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #6da7ec; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 211.942461 91.065807 
+L 381.196587 91.065807 
+L 381.196587 108.555543 
+L 211.942461 108.555543 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 381.196587 91.065807 
+L 448.898237 91.065807 
+L 448.898237 108.555543 
+L 381.196587 108.555543 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #6da7ec; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 52.36 116.051145 
+L 400.539915 116.051145 
+L 400.539915 133.540881 
+L 52.36 133.540881 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 52.36 141.036482 
+L 381.196587 141.036482 
+L 381.196587 158.526218 
+L 52.36 158.526218 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 381.196587 141.036482 
+L 405.375747 141.036482 
+L 405.375747 158.526218 
+L 381.196587 158.526218 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #6da7ec; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 405.375747 141.036482 
+L 429.554908 141.036482 
+L 429.554908 158.526218 
+L 405.375747 158.526218 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 52.36 166.021819 
+L 62.031664 166.021819 
+L 62.031664 183.511555 
+L 52.36 183.511555 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 62.031664 166.021819 
+L 216.778293 166.021819 
+L 216.778293 183.511555 
+L 62.031664 183.511555 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #6da7ec; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 216.778293 166.021819 
+L 313.494936 166.021819 
+L 313.494936 183.511555 
+L 216.778293 183.511555 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 52.36 191.007156 
+L 149.076643 191.007156 
+L 149.076643 208.496892 
+L 52.36 208.496892 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 149.076643 191.007156 
+L 192.599132 191.007156 
+L 192.599132 208.496892 
+L 149.076643 208.496892 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #6da7ec; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 192.599132 191.007156 
+L 361.853258 191.007156 
+L 361.853258 208.496892 
+L 192.599132 208.496892 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 52.36 215.992493 
+L 134.569147 215.992493 
+L 134.569147 233.482229 
+L 52.36 233.482229 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 134.569147 215.992493 
+L 429.554908 215.992493 
+L 429.554908 233.482229 
+L 134.569147 233.482229 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #6da7ec; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 52.36 240.97783 
+L 115.225818 240.97783 
+L 115.225818 258.467566 
+L 52.36 258.467566 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 115.225818 240.97783 
+L 357.017426 240.97783 
+L 357.017426 258.467566 
+L 115.225818 258.467566 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #6da7ec; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 357.017426 240.97783 
+L 448.898237 240.97783 
+L 448.898237 258.467566 
+L 357.017426 258.467566 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 448.898237 240.97783 
+L 540.779048 240.97783 
+L 540.779048 258.467566 
+L 448.898237 258.467566 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #6da7ec; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 52.36 265.963167 
+L 284.479943 265.963167 
+L 284.479943 283.452903 
+L 52.36 283.452903 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 52.36 290.948505 
+L 279.644111 290.948505 
+L 279.644111 308.438241 
+L 52.36 308.438241 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 52.36 315.933842 
+L 279.644111 315.933842 
+L 279.644111 333.423578 
+L 52.36 333.423578 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 279.644111 315.933842 
+L 540.779048 315.933842 
+L 540.779048 333.423578 
+L 279.644111 333.423578 
+z
+" clip-path="url(#p929a8d2abd)" style="fill: #6da7ec; stroke: #fcfcfb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 52.36 348.04 
+L 52.36 26.478711 
+" clip-path="url(#p929a8d2abd)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m9e4a10cd95" d="M 0 0 
+L 0 3.5 
+" style="stroke: #52514e; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m9e4a10cd95" x="52.36" y="348.04" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #52514e" x="52.36" y="363.838828" transform="rotate(-0 52.36 363.838828)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 149.076643 348.04 
+L 149.076643 26.478711 
+" clip-path="url(#p929a8d2abd)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m9e4a10cd95" x="149.076643" y="348.04" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #52514e" x="149.076643" y="363.838828" transform="rotate(-0 149.076643 363.838828)">20</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 245.793286 348.04 
+L 245.793286 26.478711 
+" clip-path="url(#p929a8d2abd)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m9e4a10cd95" x="245.793286" y="348.04" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #52514e" x="245.793286" y="363.838828" transform="rotate(-0 245.793286 363.838828)">40</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 342.509929 348.04 
+L 342.509929 26.478711 
+" clip-path="url(#p929a8d2abd)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m9e4a10cd95" x="342.509929" y="348.04" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #52514e" x="342.509929" y="363.838828" transform="rotate(-0 342.509929 363.838828)">60</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 439.226572 348.04 
+L 439.226572 26.478711 
+" clip-path="url(#p929a8d2abd)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m9e4a10cd95" x="439.226572" y="348.04" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #52514e" x="439.226572" y="363.838828" transform="rotate(-0 439.226572 363.838828)">80</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 535.943215 348.04 
+L 535.943215 26.478711 
+" clip-path="url(#p929a8d2abd)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m9e4a10cd95" x="535.943215" y="348.04" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #52514e" x="535.943215" y="363.838828" transform="rotate(-0 535.943215 363.838828)">100</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13">
+      <defs>
+       <path id="md6f13b4b38" d="M 0 0 
+L -3.5 0 
+" style="stroke: #52514e; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#md6f13b4b38" x="52.36" y="49.840001" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="45.36" y="54.239415" transform="rotate(-0 45.36 54.239415)">工場 0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#md6f13b4b38" x="52.36" y="74.825338" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="45.36" y="79.224752" transform="rotate(-0 45.36 79.224752)">工場 1</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#md6f13b4b38" x="52.36" y="99.810675" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="45.36" y="104.21009" transform="rotate(-0 45.36 104.21009)">工場 2</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#md6f13b4b38" x="52.36" y="124.796013" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="45.36" y="129.195427" transform="rotate(-0 45.36 129.195427)">工場 3</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#md6f13b4b38" x="52.36" y="149.78135" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="45.36" y="154.180764" transform="rotate(-0 45.36 154.180764)">工場 4</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#md6f13b4b38" x="52.36" y="174.766687" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="45.36" y="179.166101" transform="rotate(-0 45.36 179.166101)">工場 5</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#md6f13b4b38" x="52.36" y="199.752024" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="45.36" y="204.151438" transform="rotate(-0 45.36 204.151438)">工場 6</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#md6f13b4b38" x="52.36" y="224.737361" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 10px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="45.36" y="229.136775" transform="rotate(-0 45.36 229.136775)">工場 7</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#md6f13b4b38" x="52.36" y="249.722698" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 10px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="45.36" y="254.122112" transform="rotate(-0 45.36 254.122112)">工場 8</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#md6f13b4b38" x="52.36" y="274.708035" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 10px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="45.36" y="279.10745" transform="rotate(-0 45.36 279.10745)">工場 9</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#md6f13b4b38" x="52.36" y="299.693373" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 10px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="45.36" y="304.092787" transform="rotate(-0 45.36 304.092787)">工場 10</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#md6f13b4b38" x="52.36" y="324.67871" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="font-size: 10px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="45.36" y="329.078124" transform="rotate(-0 45.36 329.078124)">工場 11</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_34">
+    <path d="M 52.36 348.04 
+L 52.36 26.478711 
+" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_35">
+    <path d="M 52.36 348.04 
+L 565.2 348.04 
+" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #fcfcfb" x="139.404979" y="52.499181" transform="rotate(-0 139.404979 52.499181)">店 175</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #0b0b0b" x="311.07702" y="52.499181" transform="rotate(-0 311.07702 52.499181)">店 329</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #fcfcfb" x="93.464573" y="77.484518" transform="rotate(-0 93.464573 77.484518)">店 80</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #fcfcfb" x="207.106629" y="77.484518" transform="rotate(-0 207.106629 77.484518)">店 302</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #0b0b0b" x="294.151608" y="77.484518" transform="rotate(-0 294.151608 77.484518)">店 364</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #fcfcfb" x="390.868251" y="77.484518" transform="rotate(-0 390.868251 77.484518)">店 450</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #fcfcfb" x="110.389986" y="102.469855" transform="rotate(-0 110.389986 102.469855)">店 293</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #0b0b0b" x="190.181216" y="102.469855" transform="rotate(-0 190.181216 102.469855)">店 347</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #fcfcfb" x="296.569524" y="102.469855" transform="rotate(-0 296.569524 102.469855)">店 417</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #0b0b0b" x="415.047412" y="102.469855" transform="rotate(-0 415.047412 102.469855)">店 467</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #fcfcfb" x="226.449958" y="127.455192" transform="rotate(-0 226.449958 127.455192)">店 351</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #fcfcfb" x="216.778293" y="152.440529" transform="rotate(-0 216.778293 152.440529)">店 199</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #0b0b0b" x="139.404979" y="177.425867" transform="rotate(-0 139.404979 177.425867)">店 237</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #fcfcfb" x="265.136615" y="177.425867" transform="rotate(-0 265.136615 177.425867)">店 255</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #fcfcfb" x="100.718322" y="202.411204" transform="rotate(-0 100.718322 202.411204)">店 165</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #0b0b0b" x="170.837888" y="202.411204" transform="rotate(-0 170.837888 202.411204)">店 181</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #fcfcfb" x="277.226195" y="202.411204" transform="rotate(-0 277.226195 202.411204)">店 286</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #fcfcfb" x="93.464573" y="227.396541" transform="rotate(-0 93.464573 227.396541)">店 115</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #0b0b0b" x="282.062027" y="227.396541" transform="rotate(-0 282.062027 227.396541)">店 239</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #fcfcfb" x="83.792909" y="252.381878" transform="rotate(-0 83.792909 252.381878)">店 67</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #0b0b0b" x="236.121622" y="252.381878" transform="rotate(-0 236.121622 252.381878)">店 182</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #fcfcfb" x="402.957831" y="252.381878" transform="rotate(-0 402.957831 252.381878)">店 184</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #0b0b0b" x="494.838642" y="252.381878" transform="rotate(-0 494.838642 252.381878)">店 392</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #fcfcfb" x="168.419972" y="277.367215" transform="rotate(-0 168.419972 277.367215)">店 422</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #fcfcfb" x="166.002056" y="302.352552" transform="rotate(-0 166.002056 302.352552)">店 181</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #fcfcfb" x="166.002056" y="327.337889" transform="rotate(-0 166.002056 327.337889)">店 285</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 7px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: middle; fill: #0b0b0b" x="410.211579" y="327.337889" transform="rotate(-0 410.211579 327.337889)">店 316</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 11px; font-family: 'Yu Gothic', 'Meiryo', 'DejaVu Sans'; text-anchor: start; fill: #0b0b0b" x="52.36" y="20.478711" transform="rotate(-0 52.36 20.478711)">解の例:500x500 / seed 0 / clp</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p929a8d2abd">
+   <rect x="52.36" y="26.478711" width="512.84" height="321.561289"/>
+  </clipPath>
+ </defs>
+</svg>

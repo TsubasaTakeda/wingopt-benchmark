@@ -28,6 +28,11 @@ SMALL: dict[str, tuple[dict[str, Any], tuple[ObjectiveLevel, ...]]] = {
         ({"num_bins": 1.0}, {"max_load": 1.0}),
     ),
     "transportation": ({"num_sources": 4, "num_sinks": 5}, ({"transport_cost": 1.0},)),
+    "production_planning": (
+        {"num_products": 4, "num_periods": 6, "num_resources": 2},
+        ({"production_cost": 1.0, "holding_cost": 1.0, "shortage_cost": 1.0},),
+    ),
+    "blending": ({"num_ingredients": 12, "num_nutrients": 4}, ({"ingredient_cost": 1.0},)),
     "facility_location": (
         {"num_facilities": 4, "num_customers": 8},
         ({"fixed_cost": 1.0, "transport_cost": 1.0},),
@@ -67,6 +72,8 @@ def test_every_problem_covers_every_modeler(problem: str) -> None:
     ids=lambda v: v if isinstance(v, str) else v.id,
 )
 def test_names_match_validator(problem: str, formulation: Formulation) -> None:
+    if formulation.unsupported is not None:
+        pytest.skip(f"表せない定式化: {formulation.unsupported}")
     try:
         optimizer = formulation.load_optimizer()
     except ImportError as error:
@@ -101,8 +108,8 @@ def test_small_instance_is_solved_and_validated(
     if result.log.status == OptimizationStatus.UNAVAILABLE:
         pytest.skip(result.log.reason or "")
     if result.log.status == OptimizationStatus.UNSUPPORTED:
-        # LP 専用のソルバーが整数変数を断るのは正しい。それ以外が断るのは誤り
-        assert solver in LP_ONLY, result.log.reason
+        # LP 専用のソルバーが整数変数を断る、またはそのモデラーで表せない定式化なら正しい
+        assert solver in LP_ONLY or formulation.unsupported is not None, result.log.reason
         return
     assert result.log.status == OptimizationStatus.OPTIMAL, result.log.reason
     assert result.validation is not None
