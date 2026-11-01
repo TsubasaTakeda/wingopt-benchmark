@@ -58,6 +58,8 @@ class StageOutcome:
     iterations: int | None = None
     # ソルバー自身が報告した求解の時間(モデルの受け渡し・外部プロセスの起動を含まない)
     solver_time_sec: float | None = None
+    # ソルバーが状態に添えた説明(例:OPTIMAL_INEXACT の違反の量)
+    reason: str | None = None
 
 
 class OptimizerBase[In: BaseModel, Out: BaseModel](ABC):
@@ -215,6 +217,7 @@ class OptimizerBase[In: BaseModel, Out: BaseModel](ABC):
             bound=outcome.bound,
             iterations=outcome.iterations,
             solver_time_sec=outcome.solver_time_sec,
+            reason=outcome.reason,
             solve_time_sec=self.clock() - start,
             timelimit_sec=timelimit,
             rows=outcome.rows,
@@ -236,6 +239,7 @@ class OptimizerBase[In: BaseModel, Out: BaseModel](ABC):
         num_vars, num_constraints = self._model_size()
         return SolveLog(
             status=combine_status(stages),
+            reason="; ".join(s.reason for s in stages if s.reason) or None,
             stages=stages,
             build_time_sec=sum(s.build_time_sec for s in stages),
             solve_time_sec=sum(s.solve_time_sec for s in stages),

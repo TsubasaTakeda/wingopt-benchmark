@@ -20,7 +20,7 @@ style: |
 ## 結論
 
 - 最も良い方式は cbc(解けた数 6/6、時間の幾何平均 0.077 s)。
-- wingopt で最も良いのは wingopt(解けた数 4/6、シフト付きの時間で cbc の 35.7 倍)。
+- wingopt で最も良いのは wingopt(解けた数 4/6、シフト付きの時間で cbc の 37.4 倍)。
 - 最も大きい items14 で最速は cbc(0.263 s)。
 
 正しさの食い違いはありません(全ての解が制約を満たし、目的値の再計算が申告と一致)。
@@ -37,7 +37,7 @@ style: |
 | 3 | cpsat | 6/6 | 0.046 s | 0.148 s | - |
 | 4 | scip | 6/6 | 0.057 s | 0.648 s | 10,893 |
 | 5 | glpk | 5/6 | 0.030 s | 3.304 s | 31,904 |
-| 6 | wingopt | 4/6 | 0.047 s | 4.694 s | 118,192 |
+| 6 | wingopt | 4/6 | 0.101 s | 4.923 s | 24,381 |
 | 7 | wingopt-lp | 0/6 | - | 20.0 s | - |
 | 8 | glop | 0/6 | - | 20.0 s | - |
 | 9 | pdlp | 0/6 | - | 20.0 s | - |
@@ -109,7 +109,7 @@ style: |
 | cpsat | ✓ 0.014 s(2/2) | ✓ 0.021 s(2/2) | ✓ 0.329 s(2/2) |
 | scip | ✓ 0.014 s(2/2) | ✓ 0.017 s(2/2) | ✓ 0.805 s(2/2) |
 | glpk | ✓ 1.64 ms(2/2) | ✓ 0.034 s(2/2) | △ 8.349 s(1/2) |
-| wingopt | ✓ 4.10 ms(2/2) | ✓ 0.550 s(2/2) | △実行可能(最適と未証明) |
+| wingopt | ✓ 9.65 ms(2/2) | ✓ 1.063 s(2/2) | △実行可能(最適と未証明) |
 | wingopt-lp | —非対応 | —非対応 | —非対応 |
 | glop | —非対応 | —非対応 | —非対応 |
 | pdlp | —非対応 | —非対応 | —非対応 |
@@ -130,10 +130,10 @@ style: |
 | seed | 0, 1(繰り返し 1 回) |
 | インスタンス | items6・items10・items14 |
 | 時間の測り方 | ソルバー自身の時間(取れなければ求解の呼び出しの壁時計)。モデルの構築・受け渡しは含めない |
-| 実行した期間 | 2026-11-01T11:49:01+00:00 〜 2026-11-01T11:52:10+00:00 |
+| 実行した期間 | 2026-11-01T11:49:04+00:00 〜 2026-11-01T15:51:32+00:00 |
 | OS | Windows-11-10.0.26300-SP0 |
 | CPU | AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD(16 論理コア) |
 | Python | 3.14.6 |
 | パッケージ | wingopt-bench 0.0.0・pulp 4.2.0・cbcbox 2.929・pyscipopt 6.3.0・ortools 9.15.6755・highspy 1.15.1・swiglpk 5.0.13・wingopt 0.0.0 |
-| 測った wingopt | 0d6df19f6b554e1119b4e3501d2bc08a55686cf3+dirty(release)(`just wingopt-wheel` で作った wheel) |
-| commit | wingopt-bench `1f41876b95572f7d95a819898e71877b406b6ec6`・wingopt `0d6df19f6b554e1119b4e3501d2bc08a55686cf3+dirty(release)` |
+| 測った wingopt | 306ae9b1c883a37142930bc059212c9b3054c0a7(release)(`just wingopt-wheel` で作った wheel) |
+| commit | wingopt-bench `5501190f951b515bd0e9c4e238403f3f99550a45+dirty`・wingopt `306ae9b1c883a37142930bc059212c9b3054c0a7(release)` |

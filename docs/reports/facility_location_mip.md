@@ -20,7 +20,7 @@ style: |
 ## 結論
 
 - 最も良い方式は glpk(解けた数 4/4、時間の幾何平均 0.029 s)。
-- wingopt で最も良いのは wingopt-weak(解けた数 4/4、シフト付きの時間で glpk の 6.8 倍)。
+- wingopt で最も良いのは wingopt-weak(解けた数 4/4、シフト付きの時間で glpk の 1.2 倍)。
 - 最も大きい 20x60 で最速は glpk(0.136 s)。
 
 正しさの食い違いはありません(全ての解が制約を満たし、目的値の再計算が申告と一致)。
@@ -33,13 +33,13 @@ style: |
 | 順 | 方式 | 解けた数 | 時間(解けた回) | 時間(シフト 10 秒・未解決は制限値) | 反復回数(平均) |
 | ---: | --- | ---: | ---: | ---: | ---: |
 | 1 | glpk | 4/4 | 0.029 s | 0.071 s | 1,415 |
-| 2 | cbc-weak | 4/4 | 0.234 s | 0.284 s | 1,264 |
-| 3 | cbc | 4/4 | 0.309 s | 0.399 s | 986 |
-| 4 | wingopt-weak | 4/4 | 0.134 s | 0.483 s | 141,169 |
+| 2 | wingopt-weak | 4/4 | 0.034 s | 0.085 s | 2,916 |
+| 3 | cbc-weak | 4/4 | 0.234 s | 0.284 s | 1,264 |
+| 4 | cbc | 4/4 | 0.309 s | 0.399 s | 986 |
 | 5 | highs | 4/4 | 0.371 s | 0.520 s | 2,430 |
 | 6 | cpsat | 4/4 | 0.754 s | 1.076 s | - |
 | 7 | scip | 4/4 | 1.455 s | 2.079 s | 6,038 |
-| 8 | wingopt | 3/4 | 0.298 s | 5.804 s | 8,409 |
+| 8 | wingopt | 4/4 | 1.023 s | 5.540 s | 4,032 |
 | 9 | wingopt-lp | 0/4 | - | 30.0 s | - |
 | 10 | glop | 0/4 | - | 30.0 s | - |
 | 11 | pdlp | 0/4 | - | 30.0 s | - |
@@ -62,13 +62,13 @@ style: |
 | 方式 | 系統 | 定式化 | ソルバー | 設定 | 状態 |
 | --- | --- | --- | --- | --- | --- |
 | glpk | GLPK | `flow/glpk` | glpk | 既定 | ✓最適 4 |
+| wingopt-weak | wingopt | `flow/wingopt` | wingopt.mip | 制約=demand+capacity | ✓最適 4 |
 | cbc-weak | COIN-OR | `flow/pulp` | cbc | 制約=demand+capacity | ✓最適 4 |
 | cbc | COIN-OR | `flow/pulp` | cbc | 既定 | ✓最適 4 |
-| wingopt-weak | wingopt | `flow/wingopt` | wingopt.mip | 制約=demand+capacity | ✓最適 4 |
 | highs | HiGHS | `flow/highspy` | highs | 既定 | ✓最適 4 |
 | cpsat | Google | `flow/cpsat` | cpsat | 既定 | ✓最適 4 |
 | scip | SCIP | `flow/pyscipopt` | scip | 既定 | ✓最適 4 |
-| wingopt | wingopt | `flow/wingopt` | wingopt.mip | 既定 | ✓最適 3 △実行可能(最適と未証明) 1 |
+| wingopt | wingopt | `flow/wingopt` | wingopt.mip | 既定 | ✓最適 4 |
 | wingopt-lp | wingopt | `flow/wingopt` | wingopt.lp | 既定 | —非対応 4 |
 | glop | Google | `flow/ortools` | glop | 既定 | —非対応 4 |
 | pdlp | Google | `flow/ortools` | pdlp | 既定 | —非対応 4 |
@@ -115,13 +115,13 @@ style: |
 | 方式 | 10x30 | 20x60 |
 | --- | ---: | ---: |
 | glpk | ✓ 7.35 ms(2/2) | ✓ 0.115 s(2/2) |
+| wingopt-weak | ✓ 7.59 ms(2/2) | ✓ 0.155 s(2/2) |
 | cbc-weak | ✓ 0.130 s(2/2) | ✓ 0.421 s(2/2) |
 | cbc | ✓ 0.159 s(2/2) | ✓ 0.602 s(2/2) |
-| wingopt-weak | ✓ 0.023 s(2/2) | ✓ 0.779 s(2/2) |
 | highs | ✓ 0.215 s(2/2) | ✓ 0.640 s(2/2) |
 | cpsat | ✓ 0.345 s(2/2) | ✓ 1.649 s(2/2) |
 | scip | ✓ 0.721 s(2/2) | ✓ 2.934 s(2/2) |
-| wingopt | ✓ 0.070 s(2/2) | △ 5.379 s(1/2) |
+| wingopt | ✓ 0.088 s(2/2) | ✓ 12.0 s(2/2) |
 | wingopt-lp | —非対応 | —非対応 |
 | glop | —非対応 | —非対応 |
 | pdlp | —非対応 | —非対応 |
@@ -142,10 +142,10 @@ style: |
 | seed | 0, 1(繰り返し 1 回) |
 | インスタンス | 10x30・20x60 |
 | 時間の測り方 | ソルバー自身の時間(取れなければ求解の呼び出しの壁時計)。モデルの構築・受け渡しは含めない |
-| 実行した期間 | 2026-11-01T11:52:12+00:00 〜 2026-11-01T11:54:45+00:00 |
+| 実行した期間 | 2026-11-01T11:52:18+00:00 〜 2026-11-01T15:52:35+00:00 |
 | OS | Windows-11-10.0.26300-SP0 |
 | CPU | AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD(16 論理コア) |
 | Python | 3.14.6 |
 | パッケージ | wingopt-bench 0.0.0・pulp 4.2.0・cbcbox 2.929・pyscipopt 6.3.0・ortools 9.15.6755・highspy 1.15.1・swiglpk 5.0.13・wingopt 0.0.0 |
-| 測った wingopt | 0d6df19f6b554e1119b4e3501d2bc08a55686cf3+dirty(release)(`just wingopt-wheel` で作った wheel) |
-| commit | wingopt-bench `1f41876b95572f7d95a819898e71877b406b6ec6+dirty`・wingopt `0d6df19f6b554e1119b4e3501d2bc08a55686cf3+dirty(release)` |
+| 測った wingopt | 306ae9b1c883a37142930bc059212c9b3054c0a7(release)(`just wingopt-wheel` で作った wheel) |
+| commit | wingopt-bench `5501190f951b515bd0e9c4e238403f3f99550a45+dirty`・wingopt `306ae9b1c883a37142930bc059212c9b3054c0a7(release)` |

@@ -16,6 +16,8 @@ from wingbe.optimization.common.config import ObjectiveLevel
 
 class OptimizationStatus(StrEnum):
     OPTIMAL = "optimal"
+    # 最適だが、ソルバー自身が丸め誤差程度の違反を申告した(wingopt。違反の量は reason)
+    OPTIMAL_INEXACT = "optimal_inexact"
     FEASIBLE = "feasible"
     INFEASIBLE = "infeasible"
     UNBOUNDED = "unbounded"
@@ -29,8 +31,13 @@ class OptimizationStatus(StrEnum):
     UNSUPPORTED = "unsupported"
 
     @property
+    def is_optimal(self) -> bool:
+        """最適(丸め誤差程度の違反を申告した OPTIMAL_INEXACT も含む)。"""
+        return self in (OptimizationStatus.OPTIMAL, OptimizationStatus.OPTIMAL_INEXACT)
+
+    @property
     def has_solution(self) -> bool:
-        return self in (OptimizationStatus.OPTIMAL, OptimizationStatus.FEASIBLE)
+        return self.is_optimal or self == OptimizationStatus.FEASIBLE
 
 
 class LogRow(BaseModel):
@@ -61,6 +68,8 @@ class StageLog(BaseModel):
     iterations: int | None = None
     # ソルバー自身が報告した求解の時間。solve_time_sec(壁時計)はモデルの受け渡しも含む
     solver_time_sec: float | None = None
+    # ソルバーが状態に添えた説明(例:OPTIMAL_INEXACT の違反の量)
+    reason: str | None = None
     # 時間を使い切って解かなかったレベル
     skipped: bool = False
     rows: list[LogRow] = Field(default_factory=list)
@@ -101,7 +110,8 @@ class SolveLog(BaseModel):
 def combine_status(stages: list[StageLog]) -> OptimizationStatus:
     """各レベルの状態から全体の状態を決める。
 
-    全レベルが OPTIMAL なら OPTIMAL。先頭のレベルで解が無ければその状態。途中のレベルで止まっても、
+    全レベルが OPTIMAL なら OPTIMAL、OPTIMAL_INEXACT が混ざれば OPTIMAL_INEXACT。
+    先頭のレベルで解が無ければその状態。途中のレベルで止まっても、
     それまでの解は実行可能なので FEASIBLE(ERROR は ERROR のまま)。
     """
     if not stages:
@@ -112,4 +122,6 @@ def combine_status(stages: list[StageLog]) -> OptimizationStatus:
         return stages[0].status
     if all(s.status == OptimizationStatus.OPTIMAL for s in stages):
         return OptimizationStatus.OPTIMAL
+    if all(s.status.is_optimal for s in stages):
+        return OptimizationStatus.OPTIMAL_INEXACT
     return OptimizationStatus.FEASIBLE

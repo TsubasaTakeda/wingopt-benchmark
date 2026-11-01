@@ -1,7 +1,8 @@
 """結果の集計:runs/*.json → results.parquet(1 行 = 1 回)と、比べるための指標。
 
-「解けた」= 時間制限内に OPTIMAL で、Validator が実行可能と判定した回(時間制限を超えて解いた回は
-数えない)。指標(docs/design.md 3.9):解けた数、時間のシフト付き幾何平均、ギャップ、
+「解けた」= 時間制限内に OPTIMAL(丸め誤差を申告した OPTIMAL_INEXACT を含む)で、Validator が
+実行可能と判定した回(時間制限を超えて解いた回は数えない)。
+指標(docs/design.md 3.9):解けた数、時間のシフト付き幾何平均、ギャップ、
 主ギャップ積分、正しさ。
 値・限界・ギャップは最優先のレベルのもの。名前(variant・instance)は今の実験の定義から付け直す。
 関連:runner.py、reporting/。
@@ -19,7 +20,7 @@ import polars as pl
 from wingbe.benchmark.experiment import Experiment, expand
 from wingbe.benchmark.records import RunRecord, read_record
 from wingbe.benchmark.worker import run_paths
-from wingbe.optimization.common.solve_log import LogRow, OptimizationStatus
+from wingbe.optimization.common.solve_log import LogRow
 
 TIME_SHIFT_SEC = 10.0
 
@@ -90,7 +91,7 @@ def _row(record: RunRecord, best: dict[tuple[int, int], float]) -> dict[str, obj
     first = log.stages[0] if log.stages else None
     validation = result.validation
     within = within_timelimit(record)
-    solved = log.status == OptimizationStatus.OPTIMAL and _feasible(record) and within
+    solved = log.status.is_optimal and _feasible(record) and within
     known = best.get(instance_key(record))
     return {
         "key": run.key(),

@@ -26,6 +26,8 @@ def test_solve_log_round_trips_through_json() -> None:
 @pytest.mark.parametrize(
     ("statuses", "expected"),
     [
+        ([St.OPTIMAL, St.OPTIMAL_INEXACT], St.OPTIMAL_INEXACT),
+        ([St.OPTIMAL_INEXACT, St.NOT_FOUND], St.FEASIBLE),
         ([St.OPTIMAL, St.OPTIMAL], St.OPTIMAL),
         ([St.OPTIMAL, St.NOT_FOUND], St.FEASIBLE),
         ([St.INFEASIBLE], St.INFEASIBLE),

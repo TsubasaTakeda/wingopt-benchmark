@@ -27,6 +27,8 @@ from wingbe.optimization.common.solve_log import LogRow, OptimizationStatus
 
 _STATUS = {
     "optimal": OptimizationStatus.OPTIMAL,
+    # 最適だが丸め誤差程度の違反あり(解と目的値は返る。違反の量は reason)
+    "optimal_inexact": OptimizationStatus.OPTIMAL_INEXACT,
     "feasible": OptimizationStatus.FEASIBLE,
     "infeasible": OptimizationStatus.INFEASIBLE,
     "unbounded": OptimizationStatus.UNBOUNDED,
@@ -95,14 +97,19 @@ class WingoptOptimizer[In: Any, Out: Any](StagedOptimizerBase[In, Out]):
         # work は LP の反復回数(単体法のピボット・内点法の反復)
         iterations = raw.get("work")
         solver_time = raw["run_info"]["solve_secs"]
+        reason = raw.get("reason")
         if not status.has_solution or solution is None:
             return StageOutcome(
-                status, rows=rows, iterations=iterations, solver_time_sec=solver_time
+                status,
+                rows=rows,
+                iterations=iterations,
+                solver_time_sec=solver_time,
+                reason=reason,
             )
         self.values = list(solution["values"])
         level = (raw.get("levels") or [{}])[0]
         value, bound = level.get("value"), level.get("bound")
-        return StageOutcome(status, value, bound, rows, iterations, solver_time)
+        return StageOutcome(status, value, bound, rows, iterations, solver_time, reason)
 
     def _add_objective_upper_bound(self, objective: Expr, upper_bound: float) -> None:
         # 作り直したモデルに _prepare_next_level で足す(このモデルは build 済みで変更できない)

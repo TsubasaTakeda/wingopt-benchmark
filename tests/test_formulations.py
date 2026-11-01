@@ -111,7 +111,7 @@ def test_small_instance_is_solved_and_validated(
         # LP 専用のソルバーが整数変数を断る、またはそのモデラーで表せない定式化なら正しい
         assert solver in LP_ONLY or formulation.unsupported is not None, result.log.reason
         return
-    assert result.log.status == OptimizationStatus.OPTIMAL, result.log.reason
+    assert result.log.status.is_optimal, result.log.reason
     assert result.validation is not None
     if solver in APPROXIMATE:
         assert not result.validation.objective_mismatches, result.validation

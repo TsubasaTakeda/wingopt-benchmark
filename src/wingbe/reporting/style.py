@@ -55,6 +55,7 @@ SEQUENTIAL = [
 # 状態の記号(色だけに頼らない)
 STATUS_SYMBOL = {
     "optimal": "✓",
+    "optimal_inexact": "✓",
     "feasible": "△",
     "not_found": "✗",
     "infeasible": "✗",
@@ -68,6 +69,7 @@ STATUS_SYMBOL = {
 }
 STATUS_LABEL = {
     "optimal": "最適",
+    "optimal_inexact": "最適(誤差を申告)",
     "feasible": "実行可能(最適と未証明)",
     "not_found": "解なし(時間切れ)",
     "infeasible": "実行不能",

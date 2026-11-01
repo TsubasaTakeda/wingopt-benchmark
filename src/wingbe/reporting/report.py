@@ -65,7 +65,7 @@ class ReportData:
 
 def measured(frame: pl.DataFrame) -> pl.DataFrame:
     """比べる時間 t を足す:ソルバー自身の時間(無ければ壁時計の求解時間)。"""
-    optimal = pl.col("status") == "optimal"
+    optimal = pl.col("status").is_in(["optimal", "optimal_inexact"])
     return frame.with_columns(
         pl.coalesce(pl.col("solver_time_sec"), pl.col("solve_time_sec")).alias("t"),
         # 結果:ソルバーの状態に、このベンチの判定(検証で違反・時間超過)を重ねたもの
