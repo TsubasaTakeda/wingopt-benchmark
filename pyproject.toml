@@ -1,0 +1,65 @@
+# wingopt-bench のパッケージ定義(uv)と、ruff・mypy・pytest の設定。
+# ソルバーは extras(cbc・scip・cpsat・wingopt)で分け、入っていないソルバーは UNAVAILABLE として飛ばす。
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wingopt-bench"
+version = "0.0.0"
+description = "wingopt と他のソルバーを、同じ問題・同じ条件で比べるベンチマーク"
+requires-python = ">=3.14"
+# ライセンスと公開方針が未定のため、PyPI へのアップロードを拒否させる
+classifiers = ["Private :: Do Not Upload"]
+dependencies = [
+    "polars>=2.1.0",
+    "pydantic>=2.14.2",
+    "pyyaml>=6.0.3",
+]
+
+[project.optional-dependencies]
+cbc = [
+    "pulp[cbc]>=4.2.0",
+]
+scip = [
+    "pyscipopt>=6.3.0",
+]
+cpsat = [
+    "ortools>=9.15.6755",
+]
+wingopt = [
+    "wingopt",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.3",
+    "types-pyyaml>=6.0.12.20261030",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wingbe"]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+# 日本語の文書では全角の括弧・コロンを使うため、紛らわしい Unicode 文字の検査は外す
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+strict = true
+python_version = "3.14"
+files = ["src", "tests"]
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.uv.sources]
+wingopt = { path = "../wingopt/bindings/python", editable = true }

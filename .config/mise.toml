@@ -1,0 +1,8 @@
+# 開発ツールのバージョンを 1 か所で固定する(mise install で全て揃う)。
+# Rust は wingopt(../wingopt)を maturin でビルドするために要る。版は wingopt の .config/mise.toml と揃える。
+
+[tools]
+rust = { version = "1.99.1", profile = "minimal" }
+just = "1.59.0"
+uv = "0.13.6"
+node = "26.13.0"

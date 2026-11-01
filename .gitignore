@@ -1,0 +1,32 @@
+# ===== 実行結果 =====
+# 生データは管理外。生成したレポート(docs/reports/)はコミットする
+/results/
+/site/
+/slides/
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+
+# ===== Node =====
+node_modules/
+
+# ===== 個人の設定 =====
+.claude/settings.local.json
+CLAUDE.local.md
+.env
+.env.*
+
+# ===== エディタ・OS =====
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
