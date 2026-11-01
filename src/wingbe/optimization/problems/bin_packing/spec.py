@@ -5,7 +5,7 @@
 
 from __future__ import annotations
 
-from wingbe.optimization.common.config import ModelerName
+from wingbe.optimization.common.config import ModelerName, SolverName
 from wingbe.optimization.common.problem_spec import Formulation, ProblemSpec, register
 from wingbe.optimization.problems.bin_packing.data_loaders.random import RandomLoader
 from wingbe.optimization.problems.bin_packing.dtos import BinPackingOutput
@@ -26,6 +26,29 @@ SPEC = register(
                 optimizer=f"{_FORMULATIONS}.assignment_pulp:AssignmentPulp",
                 description=_ASSIGNMENT,
                 doc="bin_packing.md#定式化",
+            ),
+            "assignment/pyscipopt": Formulation(
+                id="assignment/pyscipopt",
+                modeler=ModelerName.PYSCIPOPT,
+                optimizer=f"{_FORMULATIONS}.assignment_pyscipopt:AssignmentPyscipopt",
+                description=_ASSIGNMENT,
+                doc="bin_packing.md#定式化",
+            ),
+            "assignment/cpsat": Formulation(
+                id="assignment/cpsat",
+                modeler=ModelerName.CPSAT,
+                optimizer=f"{_FORMULATIONS}.assignment_cpsat:AssignmentCpsat",
+                description=_ASSIGNMENT,
+                doc="bin_packing.md#定式化",
+            ),
+            "assignment/wingopt": Formulation(
+                id="assignment/wingopt",
+                modeler=ModelerName.WINGOPT,
+                optimizer=f"{_FORMULATIONS}.assignment_wingopt:AssignmentWingopt",
+                description=_ASSIGNMENT,
+                doc="bin_packing.md#定式化",
+                # 0-1 変数を使うため、LP のエンジン(wingopt.lp)では解けない
+                supported=frozenset({SolverName.WINGOPT_MIP}),
             ),
         },
         validator=BinPackingValidator(),

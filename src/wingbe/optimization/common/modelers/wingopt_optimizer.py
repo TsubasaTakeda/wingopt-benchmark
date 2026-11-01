@@ -1,0 +1,112 @@
+"""wingopt のモデラー基底 WingoptOptimizer。wingopt.lp / wingopt.mip を NativeBackend で解く。
+
+Model.build() の後は変更できないため、辞書式目的はレベルごとにモデルを作り直し、固定した目的を
+制約として足す(_begin_stage)。探索の途中経過は Log の events(incumbent・bound_update)から作る。
+work は LP の反復回数なので iteration に入れる(ノード数は今は取れない)。
+関連:optimizer_base.py、docs/design.md 3.5。
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+from pathlib import Path
+from typing import Any
+
+from wingopt import Config, Model, NativeBackend
+
+from wingbe.optimization.common.config import ModelerName, ObjectiveLevel
+from wingbe.optimization.common.optimizer_base import Expr, StagedOptimizerBase, StageOutcome
+from wingbe.optimization.common.solve_log import LogRow, OptimizationStatus
+
+_STATUS = {
+    "optimal": OptimizationStatus.OPTIMAL,
+    "feasible": OptimizationStatus.FEASIBLE,
+    "infeasible": OptimizationStatus.INFEASIBLE,
+    "unbounded": OptimizationStatus.UNBOUNDED,
+    # このベンチの問題は有界なので、実行不能として扱う
+    "infeasible_or_unbounded": OptimizationStatus.INFEASIBLE,
+    "not_found": OptimizationStatus.NOT_FOUND,
+    "error": OptimizationStatus.ERROR,
+}
+_OBJECTIVE = "objective"
+_FIXED_GROUP = "fixed_objective"
+
+
+class WingoptOptimizer[In: Any, Out: Any](StagedOptimizerBase[In, Out]):
+    modeler = ModelerName.WINGOPT
+
+    @classmethod
+    def is_available(cls) -> bool:
+        return importlib.util.find_spec("wingopt") is not None
+
+    def _create_model(self) -> None:
+        if self.config.threads != 1:
+            raise ValueError(f"wingopt は単一スレッドです(threads={self.config.threads})")
+        self.model = Model()
+        self.values: list[float] = []
+
+    def _begin_stage(
+        self, terms: dict[str, Expr], fixed: list[tuple[ObjectiveLevel, float]]
+    ) -> dict[str, Expr]:
+        """モデルを作り直し、それまでに固定したレベルを制約として足す。"""
+        terms = self._build()
+        for level, upper in fixed:
+            self.model.add_constraint(self._weighted_sum(terms, level) <= upper, group=_FIXED_GROUP)
+        return terms
+
+    def _solve_objective(self, objective: Expr, timelimit: float) -> StageOutcome:
+        self.model.add_term(_OBJECTIVE, objective)
+        self.model.add_level({_OBJECTIVE: 1.0})
+        self.model.set_sense("minimize")
+        self.ir = self.model.build()
+        config = Config(
+            threads=1,
+            time_limit=timelimit,
+            seed=self.config.seed,
+            params=self.config.solver_params,
+        )
+        raw = NativeBackend(self.config.solver.value).solve(self.ir, config)
+        self._append_log(raw)
+        rows = [_row(event) for event in raw.get("events", []) if event["kind"].get("levels")]
+        status = _STATUS[raw["status"]]
+        solution = raw.get("solution")
+        if not status.has_solution or solution is None:
+            return StageOutcome(status, rows=rows)
+        self.values = list(solution["values"])
+        level = (raw.get("levels") or [{}])[0]
+        return StageOutcome(status, level.get("value"), level.get("bound"), rows)
+
+    def _fix_objective(self, objective: Expr, upper_bound: float) -> None:
+        # 作り直したモデルに _begin_stage で足す(このモデルは build 済みで変更できない)
+        pass
+
+    def _evaluate(self, expr: Expr) -> float:
+        return float(expr.core.evaluate(self.values)[0])
+
+    def evaluate_array(self, expr: Expr) -> list[float]:
+        """配列の式の値(行優先に並べた列)。定式化が解を取り出すのに使う。"""
+        values: list[float] = expr.core.evaluate(self.values)
+        return values
+
+    def _size(self) -> tuple[int | None, int | None]:
+        return self.ir.num_vars, self.ir.num_constraints
+
+    def _append_log(self, raw: dict[str, Any]) -> None:
+        if self.config.log_path is not None:
+            summary = {k: v for k, v in raw.items() if k != "solution"}
+            for event in summary.get("events", []):
+                event["kind"].pop("solution", None)
+            with Path(self.config.log_path).open("a", encoding="utf-8") as f:
+                f.write(json.dumps(summary, ensure_ascii=False) + "\n")
+
+
+def _row(event: dict[str, Any]) -> LogRow:
+    level = event["kind"]["levels"][0]
+    return LogRow(
+        time_sec=event["elapsed_secs"],
+        objective=level.get("value"),
+        bound=level.get("bound"),
+        iteration=event["work"],
+        source="callback",
+    )

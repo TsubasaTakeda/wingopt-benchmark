@@ -21,7 +21,7 @@ fmt: sync
 check: sync
     uv run --locked ruff format --check .
     uv run --locked ruff check .
-    uv run --locked mypy
+    uv run --locked ty check
     uv run --locked pytest -q
 
 # configs/ から実験を選んで実行する(--config configs/x.yaml で指定も可)

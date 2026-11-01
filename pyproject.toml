@@ -1,4 +1,4 @@
-# wingopt-bench のパッケージ定義(uv)と、ruff・mypy・pytest の設定。
+# wingopt-bench のパッケージ定義(uv)と、ruff・ty・pytest の設定。
 # ソルバーは extras(cbc・scip・cpsat・wingopt)で分け、入っていないソルバーは UNAVAILABLE として飛ばす。
 
 [build-system]
@@ -34,9 +34,9 @@ wingopt = [
 
 [dependency-groups]
 dev = [
-    "mypy>=2.4.1",
     "pytest>=9.2.0",
     "ruff>=0.17.3",
+    "ty>=0.0.95",
     "types-pyyaml>=6.0.12.20261030",
 ]
 
@@ -52,13 +52,15 @@ select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
 # 日本語の文書では全角の括弧・コロンを使うため、紛らわしい Unicode 文字の検査は外す
 ignore = ["RUF001", "RUF002", "RUF003"]
 
-[tool.mypy]
-strict = true
-python_version = "3.14"
-files = ["src", "tests"]
-plugins = ["pydantic.mypy"]
-# PuLP の COIN_CMD などは型注釈が無い。呼び出しの検査だけを外す(他は strict のまま)
-untyped_calls_exclude = ["pulp"]
+[tool.ty.environment]
+python-version = "3.14"
+
+[tool.ty.src]
+include = ["src", "tests"]
+
+[tool.ty.terminal]
+# 警告も失敗として扱う(just check で見逃さない)
+error-on-warning = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import argparse
+import io
 import sys
 from pathlib import Path
 
@@ -48,7 +49,7 @@ def report_progress(p: Progress) -> None:
 
 def main() -> None:
     # 端末の文字コード(Windows の cp932 など)によらず、記号(✓ など)を含む表示を UTF-8 で出す
-    if hasattr(sys.stdout, "reconfigure"):
+    if isinstance(sys.stdout, io.TextIOWrapper):
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--config", type=Path, help="実験の YAML(省略すると選ぶ)")

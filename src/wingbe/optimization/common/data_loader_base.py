@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from collections.abc import Mapping
-from typing import Any, ClassVar
+from typing import Any
 
 from pydantic import BaseModel
 
@@ -16,11 +16,11 @@ from pydantic import BaseModel
 class DataLoaderBase[P: BaseModel, In: BaseModel](ABC):
     """パラメータ P と seed から入力 In を作る。"""
 
-    params_model: ClassVar[type[BaseModel]]
+    # パラメータの型(サブクラスがクラス属性で指定する)
+    params_model: type[P]
 
     def validate_params(self, raw: Mapping[str, Any]) -> P:
-        params: P = self.params_model.model_validate(dict(raw))  # type: ignore[assignment]
-        return params
+        return self.params_model.model_validate(dict(raw))
 
     def load(self, raw: Mapping[str, Any], seed: int) -> In:
         return self._load(self.validate_params(raw), seed)

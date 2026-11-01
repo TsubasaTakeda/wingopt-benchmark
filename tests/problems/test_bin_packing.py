@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from wingbe.optimization.common.config import MODELER_SOLVERS, OptimizationConfig
+from wingbe.optimization.common.config import OptimizationConfig
 from wingbe.optimization.common.problem_spec import get_problem
 from wingbe.optimization.common.solve_log import OptimizationStatus
 from wingbe.optimization.problems.bin_packing.data_loaders.random import first_fit_decreasing
@@ -43,7 +43,7 @@ def test_validator_reports_violations_and_terms() -> None:
 @pytest.mark.parametrize("formulation_id", sorted(SPEC.formulations))
 def test_formulation_passes_validator_on_small_instance(formulation_id: str) -> None:
     formulation = SPEC.formulations[formulation_id]
-    for solver in sorted(MODELER_SOLVERS[formulation.modeler]):
+    for solver in sorted(formulation.solvers):
         config = OptimizationConfig(
             solver=solver,
             timelimit=20,

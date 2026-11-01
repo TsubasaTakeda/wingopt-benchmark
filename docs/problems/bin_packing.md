@@ -88,3 +88,8 @@ $$
 | 定式化 | モデラー | 変数の数 | 制約の形 | 探索ログ |
 | --- | --- | --- | --- | --- |
 | `assignment/pulp` | PuLP(CBC) | $\lvert I \rvert B + B$ | 線形(上の式そのまま) | CBC のログを解析 |
+| `assignment/pyscipopt` | PySCIPOpt(SCIP) | $\lvert I \rvert B + B$ | 線形(上の式そのまま) | イベントハンドラ |
+| `assignment/cpsat` | CP-SAT | $\lvert I \rvert B + B$ | 線形(整数の係数)。`item_is_assigned` は `add_exactly_one` | 解と限界のコールバック |
+| `assignment/wingopt` | wingopt(`wingopt.mip` のみ) | $\lvert I \rvert B + B$ | 線形。積載量は行列積 $s^\top x$ | `Log.events` |
+
+辞書式目的(`num_bins` → `max_load`)は、どの方式も上のレベルの目的値を制約で固定して 1 レベルずつ解きます。wingopt はモデルを作り直すため、レベルごとに構築の時間がかかります。

@@ -314,7 +314,7 @@ flowchart LR
 
 | 段 | 内容 | 完了の条件 |
 | --- | --- | --- |
-| P0 | 土台:uv・ruff・mypy(strict)・pytest・just・mise、`src/wingbe` の空の構成、README | `just check` が通る |
+| P0 | 土台:uv・ruff・ty(型チェック)・pytest・just・mise、`src/wingbe` の空の構成、README | `just check` が通る |
 | P1 | `common/`(config・solve_log・各基底クラス・problem_spec)と単体テスト | 基底クラスのテストが通る(偽のモデラーで、辞書式・時間制限の共有・打ち切りを確かめる) |
 | P2 | 最初の問題 `bin_packing`(dtos・random ローダー・Validator・View・解説 Markdown)と `pulp_optimizer.py`(CBC) | 小さなインスタンスで解けて、Validator が実行可能と判定する。解説の必須節の検査が通る |
 | P3 | `experiment.py`(YAML の検証と展開)・`worker.py`・`runner.py`(子プロセス・強制終了・再開)・`results.py`(Parquet) | `just bench --config configs/bin_packing_smoke.yaml` が通り、途中で止めて再実行すると続きから動く |

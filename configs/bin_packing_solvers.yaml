@@ -1,0 +1,29 @@
+# 箱詰め問題で 4 つの方式(CBC・SCIP・CP-SAT・wingopt)を比べる。
+name: bin_packing_solvers
+description: 箱詰め問題(箱の数 → 最大の積載量の辞書式)で、CBC・SCIP・CP-SAT・wingopt を大きさごとに比べる
+problem: bin_packing
+
+run:
+  timelimit: 20
+  timelimit_scope: total
+  threads: 1
+  seeds: [0, 1]
+  repeat: 1
+
+defaults:
+  constraints: [item_is_assigned, capacity]
+  objective:
+    - { num_bins: 1 }
+    - { max_load: 1 }
+
+instances:
+  - { loader: random, params: { num_items: 6, capacity: 50, min_size: 5, max_size: 30 } }
+  - { loader: random, params: { num_items: 10, capacity: 50, min_size: 5, max_size: 30 } }
+  - { loader: random, params: { num_items: 14, capacity: 50, min_size: 5, max_size: 30 } }
+
+variants:
+  - { name: pulp/cbc, formulation: assignment/pulp, solver: cbc }
+  - { name: scip, formulation: assignment/pyscipopt, solver: scip }
+  - { name: cpsat, formulation: assignment/cpsat, solver: cpsat }
+  - { name: wingopt, formulation: assignment/wingopt, solver: wingopt.mip,
+      solver_params: { mip.node_selection: best_first } }
