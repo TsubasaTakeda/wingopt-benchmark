@@ -40,5 +40,11 @@ variants:
   - { name: highs-ipm, formulation: route/highspy, solver: highs, solver_params: { solver: ipm } }
   - { name: glpk-ipm, formulation: route/glpk, solver: glpk, solver_params: { method: interior } }
   - { name: pdlp, formulation: route/ortools, solver: pdlp }
+  # PDLP の終了の許容誤差(既定は絶対・相対とも 1e-6。右辺のベクトル全体の L2 ノルムに対する誤差)を
+  # 1e-8 に絞り、制約 1 本ずつの検証(1e-6)を満たす精度にしたもの。精度と速さの釣り合いを比べる
+  - { name: pdlp-tight, formulation: route/ortools, solver: pdlp,
+      solver_params: {
+        termination_criteria.simple_optimality_criteria.eps_optimal_absolute: 1.0e-8,
+        termination_criteria.simple_optimality_criteria.eps_optimal_relative: 1.0e-8 } }
   # 制約プログラミング(整数変数)
   - { name: cpsat, formulation: route/cpsat, solver: cpsat }

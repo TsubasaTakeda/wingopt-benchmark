@@ -45,8 +45,9 @@ style: |
 | 9 | scip | 12/12 | 0.283 s | 0.764 s | 624 |
 | 10 | wingopt-mip | 12/12 | 0.176 s | 1.116 s | 7,776 |
 | 11 | wingopt-simplex | 12/12 | 0.180 s | 1.179 s | 7,776 |
-| 12 | cpsat | 12/12 | 1.366 s | 3.792 s | - |
-| 13 | pdlp | 1/12 | 0.042 s | 49.5 s | 960 |
+| 12 | pdlp-tight | 12/12 | 0.704 s | 1.665 s | 1,605 |
+| 13 | cpsat | 12/12 | 1.366 s | 3.792 s | - |
+| 14 | pdlp | 1/12 | 0.042 s | 49.5 s | 960 |
 
 ---
 
@@ -75,6 +76,7 @@ style: |
 | scip | SCIP | `route/pyscipopt` | scip | 既定 | ✓最適 12 |
 | wingopt-mip | wingopt | `route/wingopt` | wingopt.mip | 既定 | ✓最適 12 |
 | wingopt-simplex | wingopt | `route/wingopt` | wingopt.lp | lp.algorithm=simplex | ✓最適 12 |
+| pdlp-tight | Google | `route/ortools` | pdlp | termination_criteria.simple_optimality_criteria.eps_optimal_absolute=1e-08, termination_criteria.simple_optimality_criteria.eps_optimal_relative=1e-08 | ✓最適 12 |
 | cpsat | Google | `route/cpsat` | cpsat | 既定 | ✓最適 12 |
 | pdlp | Google | `route/ortools` | pdlp | 既定 | ✗検証で違反 11 ✓最適 1 |
 
@@ -123,6 +125,7 @@ style: |
 | scip | ✓ 0.024 s(3/3) | ✓ 0.163 s(3/3) | ✓ 0.722 s(3/3) | ✓ 2.257 s(3/3) |
 | wingopt-mip | ✓ 5.15 ms(3/3) | ✓ 0.056 s(3/3) | ✓ 0.852 s(3/3) | ✓ 3.891 s(3/3) |
 | wingopt-simplex | ✓ 6.03 ms(3/3) | ✓ 0.055 s(3/3) | ✓ 0.732 s(3/3) | ✓ 4.292 s(3/3) |
+| pdlp-tight | ✓ 0.081 s(3/3) | ✓ 0.296 s(3/3) | ✓ 2.548 s(3/3) | ✓ 4.013 s(3/3) |
 | cpsat | ✓ 0.123 s(3/3) | ✓ 0.532 s(3/3) | ✓ 3.840 s(3/3) | ✓ 13.8 s(3/3) |
 | pdlp | △ 0.042 s(1/3) | ✗検証で違反 | ✗検証で違反 | ✗検証で違反 |
 
@@ -160,7 +163,7 @@ style: |
 | seed | 0, 1, 2(繰り返し 1 回) |
 | インスタンス | 50x50・100x100・200x200・300x300 |
 | 時間の測り方 | ソルバー自身の時間(取れなければ求解の呼び出しの壁時計)。モデルの構築・受け渡しは含めない |
-| 実行した期間 | 2026-11-01T07:02:44+00:00 〜 2026-11-01T07:07:58+00:00 |
+| 実行した期間 | 2026-11-01T07:02:44+00:00 〜 2026-11-01T07:31:06+00:00 |
 | OS | Windows-11-10.0.26300-SP0 |
 | CPU | AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD(16 論理コア) |
 | Python | 3.14.6 |

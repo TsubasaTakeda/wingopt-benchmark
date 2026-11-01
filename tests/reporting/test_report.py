@@ -80,3 +80,22 @@ def test_report_fails_without_any_solved_run(tmp_path: Path) -> None:
     run_experiment(exp, tmp_path / "results")
     with pytest.raises(figures.FigureError):
         build(exp, tmp_path / "results", tmp_path / "reports")
+
+
+def test_panels_split_a_family_that_would_exceed_six_series() -> None:
+    styles = {
+        name: {"family": fam}
+        for name, fam in [
+            ("w1", "wingopt"), ("w2", "wingopt"), ("w3", "wingopt"),
+            ("g1", "Google"), ("g2", "Google"), ("g3", "Google"), ("g4", "Google"),
+            ("h1", "HiGHS"),
+        ]
+    }  # fmt: skip
+    result = figures.panels(styles)
+    assert [name for name, _ in result] == [
+        "HiGHS と wingopt",
+        "Google(1/2) と wingopt",
+        "Google(2/2) と wingopt",
+    ]
+    assert all(len(series) <= figures.MAX_SERIES for _, series in result)
+    assert result[1][1] == ["w1", "w2", "w3", "g1", "g2", "g3"]

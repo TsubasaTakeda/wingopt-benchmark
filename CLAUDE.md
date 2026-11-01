@@ -89,7 +89,10 @@ wingopt(../wingopt)と、ライセンスの要らない他のソルバー(CBC・
   同じ問題を CP-SAT でも解けるようにする(輸送問題は完全単模なので LP の最適値と一致する)。
 - GLPK にはモデラーが無い。modelers/linear_builder.py の LinearModel に書く。等式は `==` ではなく
   `expr.equal_to(rhs)`(`==` を上書きすると型が壊れるため)。
-- PDLP は一次法で精度が 1e-4 程度。Validator(1e-6)の違反になることがあるが、それも結果として残す。
+- PDLP は一次法。既定の終了判定は右辺全体の L2 ノルムに対する誤差 1e-6 なので、制約 1 本ずつでは
+  1e-4 程度ずれ、Validator(1e-6)の違反になる。それも結果として残し、許容誤差を 1e-8 に絞った
+  pdlp-tight を並べる。OR-Tools の solver_params の入れ子の項目は点で区切って書く
+  (例 termination_criteria.simple_optimality_criteria.eps_optimal_relative)。
 - Run.key() は設定と入力(ローダーが作ったデータ)のハッシュ。コードを直しただけでは解き直されない
   ので、just bench --rerun を使う。
 - 1 回の求解は子プロセス(benchmark/worker.py)で動く。worker の中で例外を握りつぶさず、

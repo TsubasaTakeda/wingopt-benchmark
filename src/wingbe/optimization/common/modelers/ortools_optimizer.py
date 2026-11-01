@@ -2,6 +2,8 @@
 
 3 つとも LP 専用。整数変数があるモデルは、黙って緩和を解かずに UNSUPPORTED にする。
 solver_params は各ソルバーのパラメータ(protobuf のテキスト形式。例 GLOP の "use_dual_simplex")。
+入れ子の項目は点で区切る(例 PDLP の
+termination_criteria.simple_optimality_criteria.eps_optimal_relative)。
 関連:optimizer_base.py。
 """
 
@@ -41,14 +43,22 @@ _STATUS = {
 
 
 def _params_text(params: dict[str, ParamValue]) -> str:
-    """solver_params を protobuf のテキスト形式("名前: 値" の行)にする。"""
+    """solver_params を protobuf のテキスト形式にする。
+
+    入れ子の項目は点で区切って書く(例 "termination_criteria.simple_optimality_criteria.
+    eps_optimal_relative" → `termination_criteria { simple_optimality_criteria { … } }`)。
+    """
 
     def text(value: ParamValue) -> str:
         if isinstance(value, bool):
             return "true" if value else "false"
         return str(value)
 
-    return "\n".join(f"{name}: {text(value)}" for name, value in params.items())
+    def field(path: list[str], value: ParamValue) -> str:
+        head, *rest = path
+        return f"{head}: {text(value)}" if not rest else f"{head} {{ {field(rest, value)} }}"
+
+    return "\n".join(field(name.split("."), value) for name, value in params.items())
 
 
 class OrtoolsOptimizer[In: Any, Out: Any](StagedOptimizerBase[In, Out]):
@@ -91,6 +101,13 @@ class OrtoolsOptimizer[In: Any, Out: Any](StagedOptimizerBase[In, Out]):
         solver_time = time.perf_counter() - start
         status = _STATUS.get(code, OptimizationStatus.ERROR)
         iterations = m.iterations()
+        if code == _S.NOT_SOLVED and iterations == 0 and solver_time < 0.5 * timelimit:
+            # 時間切れではなく、解き始める前に止まった(パラメータの組み合わせが不正など)。
+            # 「解なし(時間切れ)」と区別するためエラーにする
+            raise RuntimeError(
+                f"{self.config.solver} が解かずに終わりました(1 反復も進まず、時間制限の前に停止)。"
+                f"solver_params の組み合わせを確かめてください: {self.config.solver_params}"
+            )
         if not status.has_solution:
             return StageOutcome(status, iterations=iterations, solver_time_sec=solver_time)
         value = self._value_of(objective)

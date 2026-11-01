@@ -85,20 +85,26 @@ def variant_styles(frame: pl.DataFrame) -> dict[str, dict[str, Any]]:
 
 
 def panels(styles: dict[str, dict[str, Any]]) -> list[tuple[str, list[str]]]:
-    """小さな図の分け方:系統ごとに 1 枚。各図に wingopt の方式を重ねる(比べる相手として)。"""
+    """小さな図の分け方:系統ごとに 1 枚。各図に wingopt の方式を重ねる(比べる相手として)。
+
+    wingopt と合わせて 6 本を超える系統は、6 本以内に収まるよう複数の図に分ける(例 Google 1/2)。
+    """
     by_family: dict[str, list[str]] = {}
     for variant, s in styles.items():
         by_family.setdefault(s["family"], []).append(variant)
     wingopt = by_family.pop("wingopt", [])
     if not by_family:
         return [("wingopt", wingopt)]
+    room = MAX_SERIES - len(wingopt)
+    if room < 1:
+        raise FigureError(f"wingopt の方式が {len(wingopt)} 本で、他の系統を重ねる余地が無い")
     result = []
     for fam in style.FAMILY_COLORS:
-        if fam in by_family:
-            series = wingopt + by_family[fam]
-            if len(series) > MAX_SERIES:
-                raise FigureError(f"{fam} の系列が {len(series)} 本で、上限 {MAX_SERIES} を超える")
-            result.append((f"{fam} と wingopt", series))
+        variants = by_family.get(fam, [])
+        chunks = [variants[k : k + room] for k in range(0, len(variants), room)]
+        for k, chunk in enumerate(chunks, start=1):
+            part = f"({k}/{len(chunks)})" if len(chunks) > 1 else ""
+            result.append((f"{fam}{part} と wingopt", wingopt + chunk))
     return result
 
 
