@@ -45,6 +45,11 @@ variants:
       solver_params: { lp.algorithm: ipm, lp.ipm.linear_solver: dense } }
   - { name: wingopt-ipm-rows, formulation: route/wingopt, solver: wingopt.lp,
       solver_params: { lp.algorithm: ipm, lp.ipm.upper_bounds: rows } }
+  # wingopt e79baaa の presolve の規則:平行な行(栄養素の下限と上限など)を 1 本の範囲の行にまとめる(既定 on)を切ったもの
+  - { name: wingopt-noparallel-rows, formulation: route/wingopt, solver: wingopt.lp,
+      solver_params: { lp.presolve.parallel_rows: false } }
+  - { name: wingopt-ipm-noparallel-rows, formulation: route/wingopt, solver: wingopt.lp,
+      solver_params: { lp.algorithm: ipm, lp.presolve.parallel_rows: false } }
   # 単体法
   - { name: cbc, formulation: route/pulp, solver: cbc }
   - { name: clp, formulation: route/ortools, solver: clp }

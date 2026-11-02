@@ -19,9 +19,9 @@ style: |
 
 ## 結論
 
-- 最も良い方式は wingopt-weak(解けた数 4/4、時間の幾何平均 0.029 s)。
+- 最も良い方式は wingopt-weak(解けた数 4/4、時間の幾何平均 0.026 s)。
 - wingopt の wingopt-weak が最も良い方式。
-- 最も大きい 20x60 で最速は wingopt-weak(0.140 s)。
+- 最も大きい 20x60 で最速は wingopt-weak(0.116 s)。
 
 正しさの食い違いはありません(全ての解が制約を満たし、目的値の再計算が申告と一致)。
 
@@ -29,21 +29,30 @@ style: |
 
 <!-- _class: dense -->
 
-## 結論:方式ごとの要約
+## 結論:方式ごとの要約(1/2)
 | 順 | 方式 | 解けた数 | 時間(解けた回) | 時間(シフト 10 秒・未解決は制限値) | 反復回数(平均) |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 1 | wingopt-weak | 4/4 | 0.029 s | 0.073 s | 2,800 |
-| 2 | glpk | 4/4 | 0.029 s | 0.080 s | 1,415 |
-| 3 | wingopt | 4/4 | 0.038 s | 0.148 s | 1,891 |
-| 4 | cbc-weak | 4/4 | 0.200 s | 0.234 s | 1,264 |
-| 5 | cbc | 4/4 | 0.331 s | 0.440 s | 986 |
-| 6 | highs | 4/4 | 0.310 s | 0.524 s | 2,430 |
-| 7 | cpsat | 4/4 | 0.752 s | 1.127 s | - |
-| 8 | scip | 4/4 | 1.256 s | 2.135 s | 6,038 |
-| 9 | wingopt-lp | 0/4 | - | 30.0 s | - |
-| 10 | glop | 0/4 | - | 30.0 s | - |
-| 11 | pdlp | 0/4 | - | 30.0 s | - |
-| 12 | clp | 0/4 | - | 30.0 s | - |
+| 1 | wingopt-weak | 4/4 | 0.026 s | 0.061 s | 2,800 |
+| 2 | glpk | 4/4 | 0.028 s | 0.078 s | 1,415 |
+| 3 | wingopt | 4/4 | 0.042 s | 0.154 s | 1,895 |
+| 4 | wingopt-bound-flipping | 4/4 | 0.046 s | 0.188 s | 2,063 |
+| 5 | cbc-weak | 4/4 | 0.197 s | 0.229 s | 1,264 |
+| 6 | cbc | 4/4 | 0.307 s | 0.400 s | 986 |
+| 7 | highs | 4/4 | 0.300 s | 0.514 s | 2,430 |
+| 8 | cpsat | 4/4 | 0.747 s | 1.117 s | - |
+| 9 | scip | 4/4 | 1.326 s | 2.103 s | 6,038 |
+| 10 | wingopt-lp | 0/4 | - | 30.0 s | - |
+| 11 | glop | 0/4 | - | 30.0 s | - |
+| 12 | pdlp | 0/4 | - | 30.0 s | - |
+
+---
+
+<!-- _class: dense -->
+
+## 結論:方式ごとの要約(2/2)
+| 順 | 方式 | 解けた数 | 時間(解けた回) | 時間(シフト 10 秒・未解決は制限値) | 反復回数(平均) |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 13 | clp | 0/4 | - | 30.0 s | - |
 
 ---
 
@@ -58,12 +67,13 @@ style: |
 
 <!-- _class: dense -->
 
-## 比べた定式化とソルバー
+## 比べた定式化とソルバー(1/2)
 | 方式 | 系統 | 定式化 | ソルバー | 設定 | 状態 |
 | --- | --- | --- | --- | --- | --- |
 | wingopt-weak | wingopt | `flow/wingopt` | wingopt.mip | 制約=demand+capacity | ✓最適 4 |
 | glpk | GLPK | `flow/glpk` | glpk | 既定 | ✓最適 4 |
 | wingopt | wingopt | `flow/wingopt` | wingopt.mip | 既定 | ✓最適 4 |
+| wingopt-bound-flipping | wingopt | `flow/wingopt` | wingopt.mip | lp.simplex.dual_ratio=bound_flipping | ✓最適 4 |
 | cbc-weak | COIN-OR | `flow/pulp` | cbc | 制約=demand+capacity | ✓最適 4 |
 | cbc | COIN-OR | `flow/pulp` | cbc | 既定 | ✓最適 4 |
 | highs | HiGHS | `flow/highspy` | highs | 既定 | ✓最適 4 |
@@ -72,6 +82,14 @@ style: |
 | wingopt-lp | wingopt | `flow/wingopt` | wingopt.lp | 既定 | —非対応 4 |
 | glop | Google | `flow/ortools` | glop | 既定 | —非対応 4 |
 | pdlp | Google | `flow/ortools` | pdlp | 既定 | —非対応 4 |
+
+---
+
+<!-- _class: dense -->
+
+## 比べた定式化とソルバー(2/2)
+| 方式 | 系統 | 定式化 | ソルバー | 設定 | 状態 |
+| --- | --- | --- | --- | --- | --- |
 | clp | COIN-OR | `flow/ortools` | clp | 既定 | —非対応 4 |
 
 ---
@@ -109,22 +127,33 @@ style: |
 
 <!-- _class: dense -->
 
-## 詳細:インスタンスごとの値
+## 詳細:インスタンスごとの値(1/2)
 記号:✓ 全て解けた・△ 一部だけ解けた・✗ 解けなかった・— 非対応。時間は解けた回の幾何平均(括弧は解けた回数)。
 
 | 方式 | 10x30 | 20x60 |
 | --- | ---: | ---: |
-| wingopt-weak | ✓ 5.88 ms(2/2) | ✓ 0.139 s(2/2) |
-| glpk | ✓ 6.65 ms(2/2) | ✓ 0.128 s(2/2) |
-| wingopt | ✓ 7.19 ms(2/2) | ✓ 0.199 s(2/2) |
-| cbc-weak | ✓ 0.136 s(2/2) | ✓ 0.293 s(2/2) |
-| cbc | ✓ 0.161 s(2/2) | ✓ 0.684 s(2/2) |
-| highs | ✓ 0.147 s(2/2) | ✓ 0.651 s(2/2) |
-| cpsat | ✓ 0.330 s(2/2) | ✓ 1.716 s(2/2) |
-| scip | ✓ 0.539 s(2/2) | ✓ 2.926 s(2/2) |
+| wingopt-weak | ✓ 6.26 ms(2/2) | ✓ 0.106 s(2/2) |
+| glpk | ✓ 6.47 ms(2/2) | ✓ 0.124 s(2/2) |
+| wingopt | ✓ 8.37 ms(2/2) | ✓ 0.208 s(2/2) |
+| wingopt-bound-flipping | ✓ 8.56 ms(2/2) | ✓ 0.249 s(2/2) |
+| cbc-weak | ✓ 0.136 s(2/2) | ✓ 0.288 s(2/2) |
+| cbc | ✓ 0.159 s(2/2) | ✓ 0.595 s(2/2) |
+| highs | ✓ 0.142 s(2/2) | ✓ 0.633 s(2/2) |
+| cpsat | ✓ 0.328 s(2/2) | ✓ 1.699 s(2/2) |
+| scip | ✓ 0.629 s(2/2) | ✓ 2.798 s(2/2) |
 | wingopt-lp | —非対応 | —非対応 |
 | glop | —非対応 | —非対応 |
 | pdlp | —非対応 | —非対応 |
+
+---
+
+<!-- _class: dense -->
+
+## 詳細:インスタンスごとの値(2/2)
+記号:✓ 全て解けた・△ 一部だけ解けた・✗ 解けなかった・— 非対応。時間は解けた回の幾何平均(括弧は解けた回数)。
+
+| 方式 | 10x30 | 20x60 |
+| --- | ---: | ---: |
 | clp | —非対応 | —非対応 |
 
 ---
@@ -142,10 +171,10 @@ style: |
 | seed | 0, 1(繰り返し 1 回) |
 | インスタンス | 10x30・20x60 |
 | 時間の測り方 | ソルバー自身の時間(取れなければ求解の呼び出しの壁時計)。モデルの構築・受け渡しは含めない |
-| 実行した期間 | 2026-11-02T11:54:18+00:00 〜 2026-11-02T11:56:33+00:00 |
+| 実行した期間 | 2026-11-02T18:03:07+00:00 〜 2026-11-02T18:05:53+00:00 |
 | OS | Windows-11-10.0.26300-SP0 |
 | CPU | AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD(16 論理コア) |
 | Python | 3.14.6 |
 | パッケージ | wingopt-bench 0.0.0・pulp 4.2.0・cbcbox 2.929・pyscipopt 6.3.0・ortools 9.15.6755・highspy 1.15.1・swiglpk 5.0.13・wingopt 0.0.0 |
-| 測った wingopt | 1674ef52e7e1273639fb60a53464be55312db940(release)(`just wingopt-wheel` で作った wheel) |
-| commit | wingopt-bench `437f7a25e70909c13bffacca0154814d553ed09d+dirty`・wingopt `1674ef52e7e1273639fb60a53464be55312db940(release)` |
+| 測った wingopt | cc139c45dc61da38b77d1ec870825d89bbe2c4a9(release)(`just wingopt-wheel` で作った wheel) |
+| commit | wingopt-bench `8b9072dda396d890daf53fe44427ad0b0b63f30c+dirty`・wingopt `cc139c45dc61da38b77d1ec870825d89bbe2c4a9(release)` |

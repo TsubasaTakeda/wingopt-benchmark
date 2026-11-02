@@ -19,9 +19,9 @@ style: |
 
 ## 結論
 
-- 最も良い方式は wingopt-largest-infeasibility(解けた数 12/12、時間の幾何平均 0.017 s)。
-- wingopt の wingopt-largest-infeasibility が最も良い方式。
-- 最も大きい 300x300 で最速は wingopt-largest-infeasibility(0.095 s)。
+- 最も良い方式は wingopt-nopresolve(解けた数 12/12、時間の幾何平均 0.017 s)。
+- wingopt の wingopt-nopresolve が最も良い方式。
+- 最も大きい 300x300 で最速は wingopt-nopresolve(0.081 s)。
 
 **正しさの食い違い**(全件は最後の「詳細:正しさの食い違い」):
 
@@ -34,18 +34,18 @@ style: |
 ## 結論:方式ごとの要約(1/3)
 | 順 | 方式 | 解けた数 | 時間(解けた回) | 時間(シフト 10 秒・未解決は制限値) | 反復回数(平均) |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 1 | wingopt-largest-infeasibility | 12/12 | 0.017 s | 0.039 s | 413 |
-| 2 | wingopt-nopresolve | 12/12 | 0.016 s | 0.040 s | 417 |
-| 3 | wingopt-noscale | 12/12 | 0.017 s | 0.041 s | 417 |
-| 4 | wingopt-equilibration | 12/12 | 0.019 s | 0.044 s | 417 |
-| 5 | wingopt | 12/12 | 0.019 s | 0.045 s | 417 |
-| 6 | wingopt-bound-flipping | 12/12 | 0.019 s | 0.045 s | 417 |
-| 7 | clp | 12/12 | 0.023 s | 0.049 s | 477 |
-| 8 | wingopt-recompute | 12/12 | 0.022 s | 0.056 s | 417 |
-| 9 | highs | 12/12 | 0.052 s | 0.104 s | 480 |
-| 10 | wingopt-dense-inverse | 12/12 | 0.039 s | 0.121 s | 417 |
-| 11 | cbc | 12/12 | 0.083 s | 0.162 s | 456 |
-| 12 | wingopt-ipm | 12/12 | 0.062 s | 0.183 s | 17 |
+| 1 | wingopt-nopresolve | 12/12 | 0.017 s | 0.035 s | 417 |
+| 2 | wingopt-noscale | 12/12 | 0.018 s | 0.040 s | 417 |
+| 3 | wingopt-noparallel-rows | 12/12 | 0.021 s | 0.041 s | 417 |
+| 4 | wingopt-equilibration | 12/12 | 0.020 s | 0.042 s | 417 |
+| 5 | wingopt-bound-flipping | 12/12 | 0.020 s | 0.042 s | 417 |
+| 6 | wingopt | 12/12 | 0.019 s | 0.042 s | 417 |
+| 7 | wingopt-largest-infeasibility | 12/12 | 0.021 s | 0.045 s | 413 |
+| 8 | clp | 12/12 | 0.023 s | 0.047 s | 477 |
+| 9 | wingopt-recompute | 12/12 | 0.025 s | 0.050 s | 417 |
+| 10 | highs | 12/12 | 0.050 s | 0.099 s | 480 |
+| 11 | cbc | 12/12 | 0.080 s | 0.149 s | 456 |
+| 12 | wingopt-ipm-rows | 12/12 | 0.070 s | 0.185 s | 17 |
 
 ---
 
@@ -54,18 +54,18 @@ style: |
 ## 結論:方式ごとの要約(2/3)
 | 順 | 方式 | 解けた数 | 時間(解けた回) | 時間(シフト 10 秒・未解決は制限値) | 反復回数(平均) |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 13 | wingopt-ipm-rows | 12/12 | 0.061 s | 0.184 s | 17 |
-| 14 | wingopt-ipm-dense | 12/12 | 0.059 s | 0.206 s | 17 |
-| 15 | wingopt-ipm-path | 12/12 | 0.077 s | 0.237 s | 30 |
-| 16 | wingopt-ipm-ones | 12/12 | 0.083 s | 0.258 s | 28 |
-| 17 | highs-ipm | 12/12 | 0.135 s | 0.288 s | 19 |
-| 18 | glop | 12/12 | 0.088 s | 0.291 s | 1,063 |
-| 19 | glpk | 12/12 | 0.113 s | 0.435 s | 1,071 |
-| 20 | glpk-ipm | 12/12 | 0.112 s | 0.450 s | - |
-| 21 | scip | 12/12 | 0.219 s | 0.590 s | 624 |
-| 22 | wingopt-primal | 12/12 | 0.124 s | 0.591 s | 7,776 |
-| 23 | wingopt-primal-update | 12/12 | 0.133 s | 0.703 s | 7,776 |
-| 24 | wingopt-ipm-affine | 12/12 | 0.182 s | 0.704 s | 84 |
+| 13 | wingopt-ipm-noparallel-rows | 12/12 | 0.066 s | 0.187 s | 17 |
+| 14 | wingopt-ipm | 12/12 | 0.065 s | 0.190 s | 17 |
+| 15 | wingopt-dense-inverse | 12/12 | 0.061 s | 0.196 s | 417 |
+| 16 | wingopt-ipm-dense | 12/12 | 0.068 s | 0.201 s | 17 |
+| 17 | wingopt-ipm-path | 12/12 | 0.084 s | 0.251 s | 30 |
+| 18 | glop | 12/12 | 0.085 s | 0.256 s | 1,063 |
+| 19 | wingopt-ipm-ones | 12/12 | 0.100 s | 0.262 s | 28 |
+| 20 | highs-ipm | 12/12 | 0.135 s | 0.278 s | 19 |
+| 21 | glpk | 12/12 | 0.111 s | 0.387 s | 1,071 |
+| 22 | glpk-ipm | 12/12 | 0.112 s | 0.408 s | - |
+| 23 | scip | 12/12 | 0.220 s | 0.571 s | 624 |
+| 24 | wingopt-primal-update | 12/12 | 0.151 s | 0.625 s | 7,776 |
 
 ---
 
@@ -74,11 +74,13 @@ style: |
 ## 結論:方式ごとの要約(3/3)
 | 順 | 方式 | 解けた数 | 時間(解けた回) | 時間(シフト 10 秒・未解決は制限値) | 反復回数(平均) |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 25 | pdlp-tight | 12/12 | 0.457 s | 1.081 s | 1,605 |
-| 26 | cpsat | 12/12 | 1.169 s | 2.796 s | - |
-| 27 | wingopt-primal-dantzig | 12/12 | 1.448 s | 6.741 s | 16,448 |
-| 28 | wingopt-primal-devex | 12/12 | 1.964 s | 8.904 s | 16,448 |
-| 29 | pdlp | 1/12 | 0.044 s | 49.5 s | 960 |
+| 25 | wingopt-primal | 12/12 | 0.168 s | 0.661 s | 7,776 |
+| 26 | wingopt-ipm-affine | 12/12 | 0.212 s | 0.749 s | 84 |
+| 27 | pdlp-tight | 12/12 | 0.453 s | 1.017 s | 1,605 |
+| 28 | wingopt-primal-devex | 12/12 | 0.303 s | 1.115 s | 1,647 |
+| 29 | cpsat | 12/12 | 1.198 s | 2.729 s | - |
+| 30 | wingopt-primal-dantzig | 12/12 | 1.541 s | 6.784 s | 16,448 |
+| 31 | pdlp | 1/12 | 0.054 s | 49.5 s | 960 |
 
 ---
 
@@ -96,18 +98,18 @@ style: |
 ## 比べた定式化とソルバー(1/3)
 | 方式 | 系統 | 定式化 | ソルバー | 設定 | 状態 |
 | --- | --- | --- | --- | --- | --- |
-| wingopt-largest-infeasibility | wingopt | `route/wingopt` | wingopt.lp | lp.simplex.dual_pricing=largest_infeasibility | ✓最適 12 |
 | wingopt-nopresolve | wingopt | `route/wingopt` | wingopt.lp | lp.presolve=False | ✓最適 12 |
 | wingopt-noscale | wingopt | `route/wingopt` | wingopt.lp | lp.scaling=off | ✓最適 12 |
+| wingopt-noparallel-rows | wingopt | `route/wingopt` | wingopt.lp | lp.presolve.parallel_rows=False | ✓最適 12 |
 | wingopt-equilibration | wingopt | `route/wingopt` | wingopt.lp | lp.scaling=equilibration | ✓最適 12 |
-| wingopt | wingopt | `route/wingopt` | wingopt.lp | 既定 | ✓最適 12 |
 | wingopt-bound-flipping | wingopt | `route/wingopt` | wingopt.lp | lp.simplex.dual_ratio=bound_flipping | ✓最適 12 |
+| wingopt | wingopt | `route/wingopt` | wingopt.lp | 既定 | ✓最適 12 |
+| wingopt-largest-infeasibility | wingopt | `route/wingopt` | wingopt.lp | lp.simplex.dual_pricing=largest_infeasibility | ✓最適 12 |
 | clp | COIN-OR | `route/ortools` | clp | 既定 | ✓最適 12 |
 | wingopt-recompute | wingopt | `route/wingopt` | wingopt.lp | lp.simplex.reduced_costs=recompute | ✓最適 12 |
 | highs | HiGHS | `route/highspy` | highs | 既定 | ✓最適 12 |
-| wingopt-dense-inverse | wingopt | `route/wingopt` | wingopt.lp | lp.simplex.factorization=dense_inverse | ✓最適 12 |
 | cbc | COIN-OR | `route/pulp` | cbc | 既定 | ✓最適 12 |
-| wingopt-ipm | wingopt | `route/wingopt` | wingopt.lp | lp.algorithm=ipm | ✓最適 12 |
+| wingopt-ipm-rows | wingopt | `route/wingopt` | wingopt.lp | lp.algorithm=ipm, lp.ipm.upper_bounds=rows | ✓最適 12 |
 
 ---
 
@@ -116,18 +118,18 @@ style: |
 ## 比べた定式化とソルバー(2/3)
 | 方式 | 系統 | 定式化 | ソルバー | 設定 | 状態 |
 | --- | --- | --- | --- | --- | --- |
-| wingopt-ipm-rows | wingopt | `route/wingopt` | wingopt.lp | lp.algorithm=ipm, lp.ipm.upper_bounds=rows | ✓最適 12 |
+| wingopt-ipm-noparallel-rows | wingopt | `route/wingopt` | wingopt.lp | lp.algorithm=ipm, lp.presolve.parallel_rows=False | ✓最適 12 |
+| wingopt-ipm | wingopt | `route/wingopt` | wingopt.lp | lp.algorithm=ipm | ✓最適 12 |
+| wingopt-dense-inverse | wingopt | `route/wingopt` | wingopt.lp | lp.simplex.factorization=dense_inverse | ✓最適 12 |
 | wingopt-ipm-dense | wingopt | `route/wingopt` | wingopt.lp | lp.algorithm=ipm, lp.ipm.linear_solver=dense | ✓最適 12 |
 | wingopt-ipm-path | wingopt | `route/wingopt` | wingopt.lp | lp.algorithm=ipm, lp.ipm.method=path_following | ✓最適 12 |
+| glop | Google | `route/ortools` | glop | 既定 | ✓最適 12 |
 | wingopt-ipm-ones | wingopt | `route/wingopt` | wingopt.lp | lp.algorithm=ipm, lp.ipm.starting_point=ones | ✓最適 12 |
 | highs-ipm | HiGHS | `route/highspy` | highs | solver=ipm | ✓最適 12 |
-| glop | Google | `route/ortools` | glop | 既定 | ✓最適 12 |
 | glpk | GLPK | `route/glpk` | glpk | 既定 | ✓最適 12 |
 | glpk-ipm | GLPK | `route/glpk` | glpk | method=interior | ✓最適 12 |
 | scip | SCIP | `route/pyscipopt` | scip | 既定 | ✓最適 12 |
-| wingopt-primal | wingopt | `route/wingopt` | wingopt.lp | lp.algorithm=simplex, lp.simplex.method=primal | ✓最適 12 |
 | wingopt-primal-update | wingopt | `route/wingopt` | wingopt.lp | lp.algorithm=simplex, lp.simplex.method=primal, lp.simplex.reduced_costs=update | ✓最適 12 |
-| wingopt-ipm-affine | wingopt | `route/wingopt` | wingopt.lp | lp.algorithm=ipm, lp.ipm.method=affine_scaling | ✓最適 8 ✓最適(誤差を申告) 4 |
 
 ---
 
@@ -136,10 +138,12 @@ style: |
 ## 比べた定式化とソルバー(3/3)
 | 方式 | 系統 | 定式化 | ソルバー | 設定 | 状態 |
 | --- | --- | --- | --- | --- | --- |
+| wingopt-primal | wingopt | `route/wingopt` | wingopt.lp | lp.algorithm=simplex, lp.simplex.method=primal | ✓最適 12 |
+| wingopt-ipm-affine | wingopt | `route/wingopt` | wingopt.lp | lp.algorithm=ipm, lp.ipm.method=affine_scaling | ✓最適 8 ✓最適(誤差を申告) 4 |
 | pdlp-tight | Google | `route/ortools` | pdlp | termination_criteria.simple_optimality_criteria.eps_optimal_absolute=1e-08, termination_criteria.simple_optimality_criteria.eps_optimal_relative=1e-08 | ✓最適 12 |
+| wingopt-primal-devex | wingopt | `route/wingopt` | wingopt.lp | lp.algorithm=simplex, lp.simplex.method=primal, lp.simplex.pricing=devex | ✓最適 12 |
 | cpsat | Google | `route/cpsat` | cpsat | 既定 | ✓最適 12 |
 | wingopt-primal-dantzig | wingopt | `route/wingopt` | wingopt.lp | lp.algorithm=simplex, lp.simplex.method=primal, lp.simplex.pricing=dantzig | ✓最適 12 |
-| wingopt-primal-devex | wingopt | `route/wingopt` | wingopt.lp | lp.algorithm=simplex, lp.simplex.method=primal, lp.simplex.pricing=devex | ✓最適 12 |
 | pdlp | Google | `route/ortools` | pdlp | 既定 | ✗検証で違反 11 ✓最適 1 |
 
 ---
@@ -176,18 +180,18 @@ style: |
 
 | 方式 | 50x50 | 100x100 | 200x200 | 300x300 |
 | --- | ---: | ---: | ---: | ---: |
-| wingopt-largest-infeasibility | ✓ 2.29 ms(3/3) | ✓ 6.97 ms(3/3) | ✓ 0.050 s(3/3) | ✓ 0.094 s(3/3) |
-| wingopt-nopresolve | ✓ 2.14 ms(3/3) | ✓ 5.90 ms(3/3) | ✓ 0.051 s(3/3) | ✓ 0.099 s(3/3) |
-| wingopt-noscale | ✓ 2.35 ms(3/3) | ✓ 7.15 ms(3/3) | ✓ 0.051 s(3/3) | ✓ 0.102 s(3/3) |
-| wingopt-equilibration | ✓ 3.09 ms(3/3) | ✓ 7.08 ms(3/3) | ✓ 0.055 s(3/3) | ✓ 0.110 s(3/3) |
-| wingopt | ✓ 2.64 ms(3/3) | ✓ 7.57 ms(3/3) | ✓ 0.064 s(3/3) | ✓ 0.103 s(3/3) |
-| wingopt-bound-flipping | ✓ 2.46 ms(3/3) | ✓ 8.14 ms(3/3) | ✓ 0.055 s(3/3) | ✓ 0.114 s(3/3) |
-| clp | ✓ 3.62 ms(3/3) | ✓ 0.011 s(3/3) | ✓ 0.063 s(3/3) | ✓ 0.120 s(3/3) |
-| wingopt-recompute | ✓ 2.75 ms(3/3) | ✓ 8.91 ms(3/3) | ✓ 0.072 s(3/3) | ✓ 0.136 s(3/3) |
-| highs | ✓ 8.83 ms(3/3) | ✓ 0.025 s(3/3) | ✓ 0.123 s(3/3) | ✓ 0.260 s(3/3) |
-| wingopt-dense-inverse | ✓ 3.46 ms(3/3) | ✓ 0.016 s(3/3) | ✓ 0.131 s(3/3) | ✓ 0.334 s(3/3) |
-| cbc | ✓ 0.013 s(3/3) | ✓ 0.046 s(3/3) | ✓ 0.214 s(3/3) | ✓ 0.368 s(3/3) |
-| wingopt-ipm | ✓ 5.60 ms(3/3) | ✓ 0.028 s(3/3) | ✓ 0.176 s(3/3) | ✓ 0.530 s(3/3) |
+| wingopt-nopresolve | ✓ 2.82 ms(3/3) | ✓ 6.98 ms(3/3) | ✓ 0.050 s(3/3) | ✓ 0.079 s(3/3) |
+| wingopt-noscale | ✓ 2.80 ms(3/3) | ✓ 7.52 ms(3/3) | ✓ 0.059 s(3/3) | ✓ 0.088 s(3/3) |
+| wingopt-noparallel-rows | ✓ 4.53 ms(3/3) | ✓ 8.41 ms(3/3) | ✓ 0.055 s(3/3) | ✓ 0.092 s(3/3) |
+| wingopt-equilibration | ✓ 3.96 ms(3/3) | ✓ 7.98 ms(3/3) | ✓ 0.059 s(3/3) | ✓ 0.093 s(3/3) |
+| wingopt-bound-flipping | ✓ 3.60 ms(3/3) | ✓ 8.56 ms(3/3) | ✓ 0.058 s(3/3) | ✓ 0.095 s(3/3) |
+| wingopt | ✓ 3.15 ms(3/3) | ✓ 7.92 ms(3/3) | ✓ 0.060 s(3/3) | ✓ 0.096 s(3/3) |
+| wingopt-largest-infeasibility | ✓ 2.94 ms(3/3) | ✓ 0.010 s(3/3) | ✓ 0.067 s(3/3) | ✓ 0.088 s(3/3) |
+| clp | ✓ 3.34 ms(3/3) | ✓ 0.012 s(3/3) | ✓ 0.059 s(3/3) | ✓ 0.115 s(3/3) |
+| wingopt-recompute | ✓ 4.66 ms(3/3) | ✓ 0.011 s(3/3) | ✓ 0.071 s(3/3) | ✓ 0.111 s(3/3) |
+| highs | ✓ 8.60 ms(3/3) | ✓ 0.025 s(3/3) | ✓ 0.116 s(3/3) | ✓ 0.247 s(3/3) |
+| cbc | ✓ 0.014 s(3/3) | ✓ 0.046 s(3/3) | ✓ 0.172 s(3/3) | ✓ 0.365 s(3/3) |
+| wingopt-ipm-rows | ✓ 8.95 ms(3/3) | ✓ 0.030 s(3/3) | ✓ 0.161 s(3/3) | ✓ 0.548 s(3/3) |
 
 ---
 
@@ -198,18 +202,18 @@ style: |
 
 | 方式 | 50x50 | 100x100 | 200x200 | 300x300 |
 | --- | ---: | ---: | ---: | ---: |
-| wingopt-ipm-rows | ✓ 5.49 ms(3/3) | ✓ 0.028 s(3/3) | ✓ 0.166 s(3/3) | ✓ 0.546 s(3/3) |
-| wingopt-ipm-dense | ✓ 4.41 ms(3/3) | ✓ 0.023 s(3/3) | ✓ 0.186 s(3/3) | ✓ 0.618 s(3/3) |
-| wingopt-ipm-path | ✓ 6.57 ms(3/3) | ✓ 0.033 s(3/3) | ✓ 0.235 s(3/3) | ✓ 0.688 s(3/3) |
-| wingopt-ipm-ones | ✓ 6.58 ms(3/3) | ✓ 0.037 s(3/3) | ✓ 0.257 s(3/3) | ✓ 0.744 s(3/3) |
-| highs-ipm | ✓ 0.019 s(3/3) | ✓ 0.074 s(3/3) | ✓ 0.318 s(3/3) | ✓ 0.759 s(3/3) |
-| glop | ✓ 7.61 ms(3/3) | ✓ 0.035 s(3/3) | ✓ 0.252 s(3/3) | ✓ 0.884 s(3/3) |
-| glpk | ✓ 7.28 ms(3/3) | ✓ 0.044 s(3/3) | ✓ 0.366 s(3/3) | ✓ 1.380 s(3/3) |
-| glpk-ipm | ✓ 6.89 ms(3/3) | ✓ 0.042 s(3/3) | ✓ 0.385 s(3/3) | ✓ 1.414 s(3/3) |
-| scip | ✓ 0.023 s(3/3) | ✓ 0.096 s(3/3) | ✓ 0.624 s(3/3) | ✓ 1.700 s(3/3) |
-| wingopt-primal | ✓ 5.73 ms(3/3) | ✓ 0.044 s(3/3) | ✓ 0.474 s(3/3) | ✓ 1.951 s(3/3) |
-| wingopt-primal-update | ✓ 5.67 ms(3/3) | ✓ 0.044 s(3/3) | ✓ 0.525 s(3/3) | ✓ 2.382 s(3/3) |
-| wingopt-ipm-affine | ✓ 0.011 s(3/3) | ✓ 0.071 s(3/3) | ✓ 0.644 s(3/3) | ✓ 2.139 s(3/3) |
+| wingopt-ipm-noparallel-rows | ✓ 7.00 ms(3/3) | ✓ 0.031 s(3/3) | ✓ 0.162 s(3/3) | ✓ 0.556 s(3/3) |
+| wingopt-ipm | ✓ 6.37 ms(3/3) | ✓ 0.028 s(3/3) | ✓ 0.177 s(3/3) | ✓ 0.555 s(3/3) |
+| wingopt-dense-inverse | ✓ 4.72 ms(3/3) | ✓ 0.026 s(3/3) | ✓ 0.206 s(3/3) | ✓ 0.556 s(3/3) |
+| wingopt-ipm-dense | ✓ 7.13 ms(3/3) | ✓ 0.028 s(3/3) | ✓ 0.171 s(3/3) | ✓ 0.608 s(3/3) |
+| wingopt-ipm-path | ✓ 7.31 ms(3/3) | ✓ 0.038 s(3/3) | ✓ 0.250 s(3/3) | ✓ 0.723 s(3/3) |
+| glop | ✓ 7.58 ms(3/3) | ✓ 0.036 s(3/3) | ✓ 0.253 s(3/3) | ✓ 0.741 s(3/3) |
+| wingopt-ipm-ones | ✓ 0.014 s(3/3) | ✓ 0.037 s(3/3) | ✓ 0.257 s(3/3) | ✓ 0.756 s(3/3) |
+| highs-ipm | ✓ 0.020 s(3/3) | ✓ 0.074 s(3/3) | ✓ 0.310 s(3/3) | ✓ 0.722 s(3/3) |
+| glpk | ✓ 8.13 ms(3/3) | ✓ 0.045 s(3/3) | ✓ 0.352 s(3/3) | ✓ 1.181 s(3/3) |
+| glpk-ipm | ✓ 7.52 ms(3/3) | ✓ 0.043 s(3/3) | ✓ 0.384 s(3/3) | ✓ 1.242 s(3/3) |
+| scip | ✓ 0.026 s(3/3) | ✓ 0.094 s(3/3) | ✓ 0.584 s(3/3) | ✓ 1.657 s(3/3) |
+| wingopt-primal-update | ✓ 8.56 ms(3/3) | ✓ 0.057 s(3/3) | ✓ 0.514 s(3/3) | ✓ 2.040 s(3/3) |
 
 ---
 
@@ -220,11 +224,13 @@ style: |
 
 | 方式 | 50x50 | 100x100 | 200x200 | 300x300 |
 | --- | ---: | ---: | ---: | ---: |
-| pdlp-tight | ✓ 0.056 s(3/3) | ✓ 0.196 s(3/3) | ✓ 1.445 s(3/3) | ✓ 2.771 s(3/3) |
-| cpsat | ✓ 0.110 s(3/3) | ✓ 0.613 s(3/3) | ✓ 3.189 s(3/3) | ✓ 8.666 s(3/3) |
-| wingopt-primal-dantzig | ✓ 0.039 s(3/3) | ✓ 0.480 s(3/3) | ✓ 6.697 s(3/3) | ✓ 34.7 s(3/3) |
-| wingopt-primal-devex | ✓ 0.049 s(3/3) | ✓ 0.637 s(3/3) | ✓ 8.953 s(3/3) | ✓ 53.0 s(3/3) |
-| pdlp | △ 0.044 s(1/3) | ✗検証で違反 | ✗検証で違反 | ✗検証で違反 |
+| wingopt-primal | ✓ 0.012 s(3/3) | ✓ 0.057 s(3/3) | ✓ 0.555 s(3/3) | ✓ 2.142 s(3/3) |
+| wingopt-ipm-affine | ✓ 0.012 s(3/3) | ✓ 0.110 s(3/3) | ✓ 0.669 s(3/3) | ✓ 2.245 s(3/3) |
+| pdlp-tight | ✓ 0.061 s(3/3) | ✓ 0.197 s(3/3) | ✓ 1.351 s(3/3) | ✓ 2.593 s(3/3) |
+| wingopt-primal-devex | ✓ 0.015 s(3/3) | ✓ 0.156 s(3/3) | ✓ 0.966 s(3/3) | ✓ 3.671 s(3/3) |
+| cpsat | ✓ 0.145 s(3/3) | ✓ 0.525 s(3/3) | ✓ 3.246 s(3/3) | ✓ 8.328 s(3/3) |
+| wingopt-primal-dantzig | ✓ 0.044 s(3/3) | ✓ 0.534 s(3/3) | ✓ 7.057 s(3/3) | ✓ 34.0 s(3/3) |
+| pdlp | △ 0.054 s(1/3) | ✗検証で違反 | ✗検証で違反 | ✗検証で違反 |
 
 ---
 
@@ -260,10 +266,10 @@ style: |
 | seed | 0, 1, 2(繰り返し 1 回) |
 | インスタンス | 50x50・100x100・200x200・300x300 |
 | 時間の測り方 | ソルバー自身の時間(取れなければ求解の呼び出しの壁時計)。モデルの構築・受け渡しは含めない |
-| 実行した期間 | 2026-11-02T10:23:29+00:00 〜 2026-11-02T10:43:41+00:00 |
+| 実行した期間 | 2026-11-02T15:28:17+00:00 〜 2026-11-02T15:47:50+00:00 |
 | OS | Windows-11-10.0.26300-SP0 |
 | CPU | AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD(16 論理コア) |
 | Python | 3.14.6 |
 | パッケージ | wingopt-bench 0.0.0・pulp 4.2.0・cbcbox 2.929・pyscipopt 6.3.0・ortools 9.15.6755・highspy 1.15.1・swiglpk 5.0.13・wingopt 0.0.0 |
-| 測った wingopt | 1674ef52e7e1273639fb60a53464be55312db940(release)(`just wingopt-wheel` で作った wheel) |
-| commit | wingopt-bench `437f7a25e70909c13bffacca0154814d553ed09d+dirty`・wingopt `1674ef52e7e1273639fb60a53464be55312db940(release)` |
+| 測った wingopt | cc139c45dc61da38b77d1ec870825d89bbe2c4a9(release)(`just wingopt-wheel` で作った wheel) |
+| commit | wingopt-bench `8b9072dda396d890daf53fe44427ad0b0b63f30c+dirty`・wingopt `cc139c45dc61da38b77d1ec870825d89bbe2c4a9(release)` |

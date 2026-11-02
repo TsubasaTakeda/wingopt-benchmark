@@ -24,6 +24,9 @@ variants:
   - { name: wingopt, formulation: flow/wingopt, solver: wingopt.mip }
   - { name: wingopt-weak, formulation: flow/wingopt, solver: wingopt.mip,
       constraints: [demand, capacity] }
+  # wingopt cc139c4 から wingopt.mip が lp.* を受け付ける:ノードの LP 緩和の双対単体法で長い歩幅の比の検定を使う
+  - { name: wingopt-bound-flipping, formulation: flow/wingopt, solver: wingopt.mip,
+      solver_params: { lp.simplex.dual_ratio: bound_flipping } }
   - { name: wingopt-lp, formulation: flow/wingopt, solver: wingopt.lp }
   - { name: cbc, formulation: flow/pulp, solver: cbc }
   - { name: cbc-weak, formulation: flow/pulp, solver: cbc, constraints: [demand, capacity] }
