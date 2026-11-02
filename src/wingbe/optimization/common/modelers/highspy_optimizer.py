@@ -106,6 +106,8 @@ class HighspyOptimizer[In: Any, Out: Any](StagedOptimizerBase[In, Out]):
                 info.pdlp_iteration_count,
             )
         )
+        # 分枝限定法のノード数(LP なら -1)
+        nodes = info.mip_node_count if info.mip_node_count >= 0 else None
         status = _STATUS.get(m.getModelStatus())
         if status is None:
             # 時間切れなど:解があれば FEASIBLE、無ければ NOT_FOUND
@@ -113,7 +115,11 @@ class HighspyOptimizer[In: Any, Out: Any](StagedOptimizerBase[In, Out]):
             status = OptimizationStatus.FEASIBLE if has else OptimizationStatus.NOT_FOUND
         if not status.has_solution:
             return StageOutcome(
-                status, rows=self.rows, iterations=iterations, solver_time_sec=solver_time
+                status,
+                rows=self.rows,
+                iterations=iterations,
+                solver_time_sec=solver_time,
+                nodes=nodes,
             )
         value = self._value_of(objective)
         # MIP なら分枝限定法の限界、LP なら最適のときだけ値そのもの
@@ -122,7 +128,7 @@ class HighspyOptimizer[In: Any, Out: Any](StagedOptimizerBase[In, Out]):
             bound: float | None = info.mip_dual_bound
         else:
             bound = value if status == OptimizationStatus.OPTIMAL else None
-        return StageOutcome(status, value, bound, self.rows, iterations, solver_time)
+        return StageOutcome(status, value, bound, self.rows, iterations, solver_time, nodes=nodes)
 
     def _add_objective_upper_bound(self, objective: Expr, upper_bound: float) -> None:
         self.model.addConstr(objective <= upper_bound)

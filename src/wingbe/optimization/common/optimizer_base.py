@@ -60,6 +60,8 @@ class StageOutcome:
     solver_time_sec: float | None = None
     # ソルバーが状態に添えた説明(例:OPTIMAL_INEXACT の違反の量)
     reason: str | None = None
+    # 分枝限定法で調べたノードの数(MIP だけ。取れなければ None)
+    nodes: int | None = None
 
 
 class OptimizerBase[In: BaseModel, Out: BaseModel](ABC):
@@ -218,6 +220,7 @@ class OptimizerBase[In: BaseModel, Out: BaseModel](ABC):
             iterations=outcome.iterations,
             solver_time_sec=outcome.solver_time_sec,
             reason=outcome.reason,
+            nodes=outcome.nodes,
             solve_time_sec=self.clock() - start,
             timelimit_sec=timelimit,
             rows=outcome.rows,

@@ -70,6 +70,8 @@ class StageLog(BaseModel):
     solver_time_sec: float | None = None
     # ソルバーが状態に添えた説明(例:OPTIMAL_INEXACT の違反の量)
     reason: str | None = None
+    # 分枝限定法で調べたノードの数(MIP だけ。取れなければ None)
+    nodes: int | None = None
     # 時間を使い切って解かなかったレベル
     skipped: bool = False
     rows: list[LogRow] = Field(default_factory=list)

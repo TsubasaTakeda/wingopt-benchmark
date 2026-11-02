@@ -19,9 +19,9 @@ style: |
 
 ## 結論
 
-- 最も良い方式は cbc(解けた数 6/6、時間の幾何平均 0.077 s)。
-- wingopt で最も良いのは wingopt(解けた数 4/6、シフト付きの時間で cbc の 37.4 倍)。
-- 最も大きい items14 で最速は cbc(0.263 s)。
+- 最も良い方式は cbc(解けた数 6/6、時間の幾何平均 0.079 s)。
+- wingopt で最も良いのは wingopt(解けた数 4/6、シフト付きの時間で cbc の 34.4 倍)。
+- 最も大きい items14 で最速は cbc(0.267 s)。
 
 正しさの食い違いはありません(全ての解が制約を満たし、目的値の再計算が申告と一致)。
 
@@ -32,16 +32,17 @@ style: |
 ## 結論:方式ごとの要約
 | 順 | 方式 | 解けた数 | 時間(解けた回) | 時間(シフト 10 秒・未解決は制限値) | 反復回数(平均) |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 1 | cbc | 6/6 | 0.077 s | 0.132 s | 995 |
-| 2 | highs | 6/6 | 0.089 s | 0.141 s | 933 |
-| 3 | cpsat | 6/6 | 0.046 s | 0.148 s | - |
-| 4 | scip | 6/6 | 0.057 s | 0.648 s | 10,893 |
-| 5 | glpk | 5/6 | 0.030 s | 3.304 s | 31,904 |
-| 6 | wingopt | 4/6 | 0.101 s | 4.923 s | 24,381 |
-| 7 | wingopt-lp | 0/6 | - | 20.0 s | - |
-| 8 | glop | 0/6 | - | 20.0 s | - |
-| 9 | pdlp | 0/6 | - | 20.0 s | - |
-| 10 | clp | 0/6 | - | 20.0 s | - |
+| 1 | cbc | 6/6 | 0.079 s | 0.135 s | 995 |
+| 2 | cpsat | 6/6 | 0.046 s | 0.151 s | - |
+| 3 | highs | 6/6 | 0.111 s | 0.166 s | 933 |
+| 4 | scip | 6/6 | 0.058 s | 0.704 s | 10,893 |
+| 5 | glpk | 5/6 | 0.032 s | 3.420 s | 31,904 |
+| 6 | wingopt | 4/6 | 0.046 s | 4.628 s | 16,456 |
+| 7 | wingopt-nointegrality | 4/6 | 0.070 s | 4.721 s | 23,692 |
+| 8 | wingopt-lp | 0/6 | - | 20.0 s | - |
+| 9 | glop | 0/6 | - | 20.0 s | - |
+| 10 | pdlp | 0/6 | - | 20.0 s | - |
+| 11 | clp | 0/6 | - | 20.0 s | - |
 
 ---
 
@@ -60,11 +61,12 @@ style: |
 | 方式 | 系統 | 定式化 | ソルバー | 設定 | 状態 |
 | --- | --- | --- | --- | --- | --- |
 | cbc | COIN-OR | `assignment/pulp` | cbc | 既定 | ✓最適 6 |
-| highs | HiGHS | `assignment/highspy` | highs | 既定 | ✓最適 6 |
 | cpsat | Google | `assignment/cpsat` | cpsat | 既定 | ✓最適 6 |
+| highs | HiGHS | `assignment/highspy` | highs | 既定 | ✓最適 6 |
 | scip | SCIP | `assignment/pyscipopt` | scip | 既定 | ✓最適 6 |
 | glpk | GLPK | `assignment/glpk` | glpk | 既定 | ✓最適 5 △実行可能(最適と未証明) 1 |
 | wingopt | wingopt | `assignment/wingopt` | wingopt.mip | mip.node_selection=best_first | ✓最適 4 △実行可能(最適と未証明) 2 |
+| wingopt-nointegrality | wingopt | `assignment/wingopt` | wingopt.mip | mip.node_selection=best_first, mip.objective_integrality=False | ✓最適 4 △実行可能(最適と未証明) 2 |
 | wingopt-lp | wingopt | `assignment/wingopt` | wingopt.lp | 既定 | —非対応 6 |
 | glop | Google | `assignment/ortools` | glop | 既定 | —非対応 6 |
 | pdlp | Google | `assignment/ortools` | pdlp | 既定 | —非対応 6 |
@@ -104,12 +106,13 @@ style: |
 
 | 方式 | items6 | items10 | items14 |
 | --- | ---: | ---: | ---: |
-| cbc | ✓ 0.020 s(2/2) | ✓ 0.091 s(2/2) | ✓ 0.251 s(2/2) |
-| highs | ✓ 0.039 s(2/2) | ✓ 0.059 s(2/2) | ✓ 0.308 s(2/2) |
-| cpsat | ✓ 0.014 s(2/2) | ✓ 0.021 s(2/2) | ✓ 0.329 s(2/2) |
-| scip | ✓ 0.014 s(2/2) | ✓ 0.017 s(2/2) | ✓ 0.805 s(2/2) |
-| glpk | ✓ 1.64 ms(2/2) | ✓ 0.034 s(2/2) | △ 8.349 s(1/2) |
-| wingopt | ✓ 9.65 ms(2/2) | ✓ 1.063 s(2/2) | △実行可能(最適と未証明) |
+| cbc | ✓ 0.022 s(2/2) | ✓ 0.086 s(2/2) | ✓ 0.260 s(2/2) |
+| cpsat | ✓ 0.012 s(2/2) | ✓ 0.023 s(2/2) | ✓ 0.343 s(2/2) |
+| highs | ✓ 0.042 s(2/2) | ✓ 0.093 s(2/2) | ✓ 0.350 s(2/2) |
+| scip | ✓ 0.014 s(2/2) | ✓ 0.016 s(2/2) | ✓ 0.887 s(2/2) |
+| glpk | ✓ 1.59 ms(2/2) | ✓ 0.039 s(2/2) | △ 9.313 s(1/2) |
+| wingopt | ✓ 4.83 ms(2/2) | ✓ 0.429 s(2/2) | △実行可能(最適と未証明) |
+| wingopt-nointegrality | ✓ 7.85 ms(2/2) | ✓ 0.623 s(2/2) | △実行可能(最適と未証明) |
 | wingopt-lp | —非対応 | —非対応 | —非対応 |
 | glop | —非対応 | —非対応 | —非対応 |
 | pdlp | —非対応 | —非対応 | —非対応 |
@@ -130,10 +133,10 @@ style: |
 | seed | 0, 1(繰り返し 1 回) |
 | インスタンス | items6・items10・items14 |
 | 時間の測り方 | ソルバー自身の時間(取れなければ求解の呼び出しの壁時計)。モデルの構築・受け渡しは含めない |
-| 実行した期間 | 2026-11-01T11:49:04+00:00 〜 2026-11-01T15:51:32+00:00 |
+| 実行した期間 | 2026-11-02T11:49:32+00:00 〜 2026-11-02T11:54:13+00:00 |
 | OS | Windows-11-10.0.26300-SP0 |
 | CPU | AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD(16 論理コア) |
 | Python | 3.14.6 |
 | パッケージ | wingopt-bench 0.0.0・pulp 4.2.0・cbcbox 2.929・pyscipopt 6.3.0・ortools 9.15.6755・highspy 1.15.1・swiglpk 5.0.13・wingopt 0.0.0 |
-| 測った wingopt | 306ae9b1c883a37142930bc059212c9b3054c0a7(release)(`just wingopt-wheel` で作った wheel) |
-| commit | wingopt-bench `5501190f951b515bd0e9c4e238403f3f99550a45+dirty`・wingopt `306ae9b1c883a37142930bc059212c9b3054c0a7(release)` |
+| 測った wingopt | 1674ef52e7e1273639fb60a53464be55312db940(release)(`just wingopt-wheel` で作った wheel) |
+| commit | wingopt-bench `437f7a25e70909c13bffacca0154814d553ed09d+dirty`・wingopt `1674ef52e7e1273639fb60a53464be55312db940(release)` |

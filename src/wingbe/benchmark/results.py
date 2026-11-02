@@ -126,6 +126,8 @@ def _row(record: RunRecord, best: dict[tuple[int, int], float]) -> dict[str, obj
         # ソルバー自身が報告した時間の合計(モデルの受け渡しを含まない。取れなければ None)
         "solver_time_sec": _total(s.solver_time_sec for s in log.stages),
         "iterations": _total(s.iterations for s in log.stages),
+        # 分枝限定法のノード数の合計(MIP だけ。取れなければ None)
+        "nodes": _total(s.nodes for s in log.stages),
         "wall_time_sec": record.wall_time_sec,
         "timelimit_sec": config.timelimit,
         "num_vars": log.num_vars,

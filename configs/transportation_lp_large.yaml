@@ -30,6 +30,21 @@ variants:
   - { name: wingopt-ipm, formulation: route/wingopt, solver: wingopt.lp,
       solver_params: { lp.algorithm: ipm } }
   - { name: wingopt-mip, formulation: route/wingopt, solver: wingopt.mip }
+  # wingopt 1674ef5 の工夫を 1 つずつ以前の方式に戻して(または auto で使わない方式にして)効果を比べる
+  # 既定(auto)は、双対単体法:双対の最急辺・被約費用の更新・疎な LU 分解・教科書どおりの比の検定、
+  # 内点法:疎な Cholesky 分解・上限を対角の項で扱う
+  - { name: wingopt-largest-infeasibility, formulation: route/wingopt, solver: wingopt.lp,
+      solver_params: { lp.simplex.dual_pricing: largest_infeasibility } }
+  - { name: wingopt-recompute, formulation: route/wingopt, solver: wingopt.lp,
+      solver_params: { lp.simplex.reduced_costs: recompute } }
+  - { name: wingopt-dense-inverse, formulation: route/wingopt, solver: wingopt.lp,
+      solver_params: { lp.simplex.factorization: dense_inverse } }
+  - { name: wingopt-bound-flipping, formulation: route/wingopt, solver: wingopt.lp,
+      solver_params: { lp.simplex.dual_ratio: bound_flipping } }
+  - { name: wingopt-ipm-dense, formulation: route/wingopt, solver: wingopt.lp,
+      solver_params: { lp.algorithm: ipm, lp.ipm.linear_solver: dense } }
+  - { name: wingopt-ipm-rows, formulation: route/wingopt, solver: wingopt.lp,
+      solver_params: { lp.algorithm: ipm, lp.ipm.upper_bounds: rows } }
   # 単体法
   - { name: cbc, formulation: route/pulp, solver: cbc }
   - { name: clp, formulation: route/ortools, solver: clp }

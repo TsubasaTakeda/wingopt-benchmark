@@ -120,13 +120,15 @@ class PyscipoptOptimizer[In: Any, Out: Any](StagedOptimizerBase[In, Out]):
             has = self.model.getNSols() > 0
             status = OptimizationStatus.FEASIBLE if has else OptimizationStatus.NOT_FOUND
         iterations = self.model.getNLPIterations()
+        # 分枝限定法のノード数(LP でも根の 1 個を数える)
+        nodes = self.model.getNNodes()
         if not status.has_solution:
             return StageOutcome(
-                status, rows=rows, iterations=iterations, solver_time_sec=solver_time
+                status, rows=rows, iterations=iterations, solver_time_sec=solver_time, nodes=nodes
             )
         bound = _finite(self.model.getDualbound())
         value = self._value_of(objective)
-        return StageOutcome(status, value, bound, rows, iterations, solver_time)
+        return StageOutcome(status, value, bound, rows, iterations, solver_time, nodes=nodes)
 
     def _add_objective_upper_bound(self, objective: Expr, upper_bound: float) -> None:
         self.model.freeTransform()

@@ -98,6 +98,8 @@ class WingoptOptimizer[In: Any, Out: Any](StagedOptimizerBase[In, Out]):
         iterations = raw.get("work")
         solver_time = raw["run_info"]["solve_secs"]
         reason = raw.get("reason")
+        # 分枝限定法のノード数(wingopt.mip だけ)
+        nodes = raw.get("nodes")
         if not status.has_solution or solution is None:
             return StageOutcome(
                 status,
@@ -105,11 +107,14 @@ class WingoptOptimizer[In: Any, Out: Any](StagedOptimizerBase[In, Out]):
                 iterations=iterations,
                 solver_time_sec=solver_time,
                 reason=reason,
+                nodes=nodes,
             )
         self.values = list(solution["values"])
         level = (raw.get("levels") or [{}])[0]
         value, bound = level.get("value"), level.get("bound")
-        return StageOutcome(status, value, bound, rows, iterations, solver_time, reason)
+        return StageOutcome(
+            status, value, bound, rows, iterations, solver_time, reason=reason, nodes=nodes
+        )
 
     def _add_objective_upper_bound(self, objective: Expr, upper_bound: float) -> None:
         # 作り直したモデルに _prepare_next_level で足す(このモデルは build 済みで変更できない)
