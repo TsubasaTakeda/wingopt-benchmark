@@ -25,6 +25,9 @@ instances:
 variants:
   # wingopt:既定(双対単体法)と、主単体法・内点法・MIP のエンジン・尺度の調整なし
   - { name: wingopt, formulation: mixture/wingopt, solver: wingopt.lp }
+  # 双対単体法の退化したときの費用の摂動を切ったもの(ADR 0027)
+  - { name: wingopt-noperturbation, formulation: mixture/wingopt, solver: wingopt.lp,
+      solver_params: { lp.simplex.dual_perturbation: false } }
   - { name: wingopt-primal, formulation: mixture/wingopt, solver: wingopt.lp,
       solver_params: { lp.algorithm: simplex, lp.simplex.method: primal } }
   - { name: wingopt-noscale, formulation: mixture/wingopt, solver: wingopt.lp,

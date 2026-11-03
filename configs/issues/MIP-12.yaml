@@ -1,0 +1,26 @@
+# 課題 MIP-12(../wingopt/docs/issues.md):ロットサイジングの暫定解が最適から遠く、限界も弱い。
+# 返答の確かめ用(just bench-issue MIP-12。数分)。ロットサイジング 6×15・10×20 を、wingopt.mip と HiGHS・SCIP で解く。
+name: issue_MIP-12
+description: 課題 MIP-12 の確かめ(ロットサイジングの暫定解が最適から遠く、限界も弱い)
+problem: lot_sizing
+
+run:
+  timelimit: 30
+  timelimit_scope: total
+  threads: 1
+  seeds: [0, 1]
+  repeat: 1
+
+defaults:
+  constraints: [balance, capacity, setup]
+  objective:
+    - { setup_cost: 1, holding_cost: 1 }
+
+instances:
+  - { name: 6x15, loader: random, params: { num_products: 6, num_periods: 15 } }
+  - { name: 10x20, loader: random, params: { num_products: 10, num_periods: 20 } }
+
+variants:
+  - { name: wingopt, formulation: setup/wingopt, solver: wingopt.mip }
+  - { name: highs, formulation: setup/highspy, solver: highs }
+  - { name: scip, formulation: setup/pyscipopt, solver: scip }

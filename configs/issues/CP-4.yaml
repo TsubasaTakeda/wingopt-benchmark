@@ -1,0 +1,26 @@
+# 課題 CP-4(../wingopt/docs/issues.md):再始動が最適性の証明を遅くする。
+# 返答の確かめ用(just bench-issue CP-4。数分)。グラフ彩色の頂点 40 の色型を、wingopt.cp の再始動あり・なしと CP-SAT で解く。
+name: issue_CP-4
+description: 課題 CP-4 の確かめ(再始動が最適性の証明を遅くする)
+problem: graph_coloring
+
+run:
+  timelimit: 60
+  timelimit_scope: total
+  threads: 1
+  seeds: [0, 1]
+  repeat: 1
+
+defaults:
+  constraints: [adjacent_differ, color_limit]
+  objective:
+    - { num_colors: 1 }
+
+instances:
+  - { name: v40, loader: random, params: { num_vertices: 40, density: 0.5 } }
+
+variants:
+  - { name: wingopt-cp, formulation: color/wingopt, solver: wingopt.cp }
+  - { name: wingopt-cp-norestarts, formulation: color/wingopt, solver: wingopt.cp,
+      solver_params: { cp.restarts: false } }
+  - { name: cpsat, formulation: color/cpsat, solver: cpsat }

@@ -38,6 +38,11 @@ variants:
       solver_params: { mip.node_selection: depth_first } }
   - { name: wingopt-nowarm, formulation: assignment/wingopt, solver: wingopt.mip,
       solver_params: { mip.warm_start: false } }
+  # 分枝変数の選び方(既定 auto は reliability。ADR 0030)
+  - { name: wingopt-most-fractional, formulation: assignment/wingopt, solver: wingopt.mip,
+      solver_params: { mip.branching: most_fractional } }
+  - { name: wingopt-pseudocost, formulation: assignment/wingopt, solver: wingopt.mip,
+      solver_params: { mip.branching: pseudocost } }
   - { name: wingopt-lp, formulation: assignment/wingopt, solver: wingopt.lp }
   # wingopt c6f2cca の CP・局所探索のエンジン(整数・0-1 変数だけ。連続変数を持つモデルは UNSUPPORTED)。
   # 局所探索は最適性を示さないので、反復回数の上限を大きくして時間制限で止める

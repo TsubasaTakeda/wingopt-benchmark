@@ -37,6 +37,18 @@ variants:
       solver_params: { mip.node_selection: depth_first } }
   - { name: wingopt-nowarm, formulation: setup/wingopt, solver: wingopt.mip,
       solver_params: { mip.warm_start: false } }
+  # 分枝変数の選び方(既定 auto は reliability。ADR 0030)
+  - { name: wingopt-most-fractional, formulation: setup/wingopt, solver: wingopt.mip,
+      solver_params: { mip.branching: most_fractional } }
+  - { name: wingopt-pseudocost, formulation: setup/wingopt, solver: wingopt.mip,
+      solver_params: { mip.branching: pseudocost } }
+  # 暫定解を探す工夫を 1 つずつ切ったもの(ADR 0029)
+  - { name: wingopt-nofixresolve, formulation: setup/wingopt, solver: wingopt.mip,
+      solver_params: { mip.fix_and_resolve: false } }
+  - { name: wingopt-nolockrounding, formulation: setup/wingopt, solver: wingopt.mip,
+      solver_params: { mip.lock_rounding: false } }
+  - { name: wingopt-nooneopt, formulation: setup/wingopt, solver: wingopt.mip,
+      solver_params: { mip.one_opt: false } }
   - { name: wingopt-lp, formulation: setup/wingopt, solver: wingopt.lp }
   # 段取りの制約を弱い大きな M(x <= C_t y)に替えたもの
   - { name: wingopt-big-m, formulation: setup/wingopt, solver: wingopt.mip,

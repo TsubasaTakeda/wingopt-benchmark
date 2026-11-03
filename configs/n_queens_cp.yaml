@@ -39,6 +39,12 @@ variants:
       solver_params: { ls.iterations: 1000000000000, ls.weighting: false } }
   # wingopt の MIP の定式化(線形制約だけ)を、MIP・CP・局所探索のエンジンで解く(LP は UNSUPPORTED)
   - { name: wingopt-mip, formulation: binary/wingopt, solver: wingopt.mip }
+  # 双対単体法の退化したときの費用の摂動を切ったもの(ADR 0027)
+  - { name: wingopt-mip-noperturbation, formulation: binary/wingopt, solver: wingopt.mip,
+      solver_params: { lp.simplex.dual_perturbation: false } }
+  # 分枝変数の選び方(既定 auto は reliability。ADR 0030)
+  - { name: wingopt-mip-pseudocost, formulation: binary/wingopt, solver: wingopt.mip,
+      solver_params: { mip.branching: pseudocost } }
   - { name: wingopt-cp-linear, formulation: binary/wingopt, solver: wingopt.cp }
   - { name: wingopt-ls-linear, formulation: binary/wingopt, solver: wingopt.ls,
       solver_params: { ls.iterations: 1000000000000 } }

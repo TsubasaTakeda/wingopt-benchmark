@@ -1,0 +1,26 @@
+# 課題 CP-5(../wingopt/docs/issues.md):0-1 の MIP のモデルで CP の暫定解が悪い。
+# 返答の確かめ用(just bench-issue CP-5。数分)。集合被覆 200×1000 の 0-1 型を、wingopt.cp・wingopt.ls・wingopt.mip で解く。
+name: issue_CP-5
+description: 課題 CP-5 の確かめ(0-1 の MIP のモデルで CP の暫定解が悪い)
+problem: set_cover
+
+run:
+  timelimit: 30
+  timelimit_scope: total
+  threads: 1
+  seeds: [0]
+  repeat: 1
+
+defaults:
+  constraints: [cover]
+  objective:
+    - { set_cost: 1 }
+
+instances:
+  - { name: 200x1000, loader: random, params: { num_elements: 200, num_sets: 1000 } }
+
+variants:
+  - { name: wingopt-cp, formulation: binary/wingopt, solver: wingopt.cp }
+  - { name: wingopt-ls, formulation: binary/wingopt, solver: wingopt.ls,
+      solver_params: { ls.iterations: 1000000000000 } }
+  - { name: wingopt-mip, formulation: binary/wingopt, solver: wingopt.mip }
