@@ -1,0 +1,25 @@
+# 課題 MIP-8(../wingopt/docs/issues.md):多次元ナップサックでノード数が多い(切除平面が無い)。
+# 返答の確かめ用(just bench-issue MIP-8。数分)。100×5 のノード数・時間を CBC・SCIP と比べる。
+name: issue_MIP-8
+description: 課題 MIP-8 の確かめ(多次元ナップサック 100×5 のノード数)
+problem: multi_knapsack
+
+run:
+  timelimit: 60
+  timelimit_scope: total
+  threads: 1
+  seeds: [0, 1]
+  repeat: 1
+
+defaults:
+  constraints: [capacity]
+  objective:
+    - { total_value: -1 }
+
+instances:
+  - { name: 100x5, loader: random, params: { num_items: 100, num_resources: 5 } }
+
+variants:
+  - { name: wingopt, formulation: binary/wingopt, solver: wingopt.mip }
+  - { name: cbc, formulation: binary/pulp, solver: cbc }
+  - { name: scip, formulation: binary/pyscipopt, solver: scip }

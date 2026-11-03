@@ -150,12 +150,23 @@ def _small_multiples(
     )
     drawn = 0
     for ax, (name, series) in zip(axes.flat, groups, strict=False):
-        for variant in series:
-            drawn += int(draw(ax, variant, styles[variant]))
+        in_panel = sum(int(draw(ax, variant, styles[variant])) for variant in series)
+        drawn += in_panel
         ax.set_title(name, fontsize=10, loc="left")
         if log_y:
             ax.set_yscale("log")
-        ax.legend(fontsize=8, loc="best")
+        if in_panel:
+            ax.legend(fontsize=8, loc="best")
+        else:
+            # この系統の方式は 1 本も描けなかった(全て未解決など)
+            ax.text(
+                0.5,
+                0.5,
+                "描ける値なし",
+                transform=ax.transAxes,
+                ha="center",
+                color=style.TEXT_PRIMARY,
+            )
     for ax in axes.flat[len(groups) :]:
         ax.set_visible(False)
     for ax in axes[-1]:
