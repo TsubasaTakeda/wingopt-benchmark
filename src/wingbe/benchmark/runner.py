@@ -1,6 +1,7 @@
 """実験の実行:Run を 1 回ずつ子プロセス(worker.py)で解き、壁時計で強制終了を監視する。
 
-結果のファイルが既にある Run は飛ばす(途中から再開できる)。強制終了・異常終了は ERROR の
+結果のファイルが既にある Run は飛ばす(途中から再開できる)。rerun に挙げた方式の名前のパターン
+(fnmatch。"*" なら全て)に合う Run だけは解き直す。強制終了・異常終了は ERROR の
 RunRecord を書く。子プロセスはソルバーの外部プロセス(cbc.exe など)ごと終了させる。
 関連:worker.py、records.py。
 """
@@ -14,6 +15,7 @@ import sys
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
+from fnmatch import fnmatchcase
 from pathlib import Path
 
 from wingbe.benchmark.experiment import Experiment, Run, expand
@@ -46,9 +48,9 @@ def run_experiment(
     root: Path,
     on_progress: Callable[[Progress], None] = lambda _: None,
     worker: Sequence[str] = WORKER,
-    rerun: bool = False,
+    rerun: Sequence[str] = (),
 ) -> list[RunRecord]:
-    """全 Run を順に解く。rerun なら、結果があっても解き直す(コードを直したときなど)。"""
+    """全 Run を順に解く。方式の名前が rerun のパターンに合う Run は、結果があっても解き直す。"""
     out_dir = results_dir(root, experiment)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "experiment.json").write_text(experiment.model_dump_json(indent=2), "utf-8")
@@ -56,7 +58,8 @@ def run_experiment(
     records: list[RunRecord] = []
     for index, run in enumerate(runs, start=1):
         record_path, _ = run_paths(out_dir, run.key())
-        skipped = record_path.exists() and not rerun
+        again = any(fnmatchcase(run.variant, pattern) for pattern in rerun)
+        skipped = record_path.exists() and not again
         record = read_record(record_path) if skipped else run_one(run, out_dir, worker)
         records.append(record)
         on_progress(Progress(index, len(runs), run, record, skipped))

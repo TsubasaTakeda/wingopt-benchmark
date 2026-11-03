@@ -29,9 +29,32 @@ def variant(**override: Any) -> list[dict[str, Any]]:
     return [{"name": "a", "formulation": "assignment/pulp", "solver": "cbc", **override}]
 
 
-@pytest.mark.parametrize("path", sorted(CONFIGS.glob("*.yaml")), ids=lambda p: p.stem)
+@pytest.mark.parametrize(
+    "path", sorted([*CONFIGS.glob("*.yaml"), *CONFIGS.glob("issues/*.yaml")]), ids=lambda p: p.stem
+)
 def test_every_config_is_valid(path: Path) -> None:
     assert expand(load_experiment(path))
+
+
+def test_issue_configs_are_named_after_the_issue() -> None:
+    # configs/issues/<ID>.yaml の実験名は issue_<ID>(結果の置き場所が本番と混ざらない)
+    for path in CONFIGS.glob("issues/*.yaml"):
+        assert load_experiment(path).name == f"issue_{path.stem}"
+
+
+def test_quick_keeps_the_smallest_instance_and_the_first_seed() -> None:
+    raw = experiment(
+        run={"timelimit": 60, "seeds": [3, 4], "repeat": 2},
+        instances=[
+            {"loader": "random", "params": {"num_items": 4}},
+            {"loader": "random", "params": {"num_items": 8}},
+        ],
+    )
+    quick = Experiment.model_validate(raw).quick()
+    assert quick.name == "t_quick"
+    assert [i.params["num_items"] for i in quick.instances] == [4]
+    assert (quick.run.timelimit, quick.run.seeds, quick.run.repeat) == (10, (3,), 1)
+    assert [r.request.seed for r in expand(quick)] == [3]
 
 
 @pytest.mark.parametrize(

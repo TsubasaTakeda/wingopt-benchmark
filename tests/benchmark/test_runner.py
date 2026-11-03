@@ -42,6 +42,13 @@ def test_runs_are_saved_and_resumed(tmp_path: Path) -> None:
     seen: list[Progress] = []
     run_experiment(EXPERIMENT, tmp_path, seen.append)
     assert sorted(p.skipped for p in seen) == [False, True]
+    # 方式の名前のパターンに合うものだけを解き直す
+    seen.clear()
+    run_experiment(EXPERIMENT, tmp_path, seen.append, rerun=["wingopt*"])
+    assert [p.skipped for p in seen] == [True, True]
+    seen.clear()
+    run_experiment(EXPERIMENT, tmp_path, seen.append, rerun=["c*"])
+    assert [p.skipped for p in seen] == [False, False]
 
     frame = to_frame(load_records(EXPERIMENT, results_dir(tmp_path, EXPERIMENT)))
     assert frame.height == 2

@@ -1,0 +1,31 @@
+# 課題 LP-14(../wingopt/docs/issues.md):主単体法の Devex の 1 反復が重い。
+# 返答の確かめ用(just bench-issue LP-14。数分)。1 反復の時間を部分 pricing・Dantzig・Clp と比べる。
+name: issue_LP-14
+description: 課題 LP-14 の確かめ(輸送問題の主単体法、pricing ごとの 1 反復の時間)
+problem: transportation
+
+run:
+  timelimit: 60
+  timelimit_scope: total
+  threads: 1
+  seeds: [0, 1, 2]
+  repeat: 1
+
+defaults:
+  constraints: [supply, demand]
+  objective:
+    - { transport_cost: 1 }
+
+instances:
+  - { name: 100x100, loader: random, params: { num_sources: 100, num_sinks: 100 } }
+  - { name: 300x300, loader: random, params: { num_sources: 300, num_sinks: 300 } }
+
+variants:
+  # 主単体法の既定(部分 pricing)・Dantzig・Devex
+  - { name: wingopt-primal, formulation: route/wingopt, solver: wingopt.lp,
+      solver_params: { lp.algorithm: simplex, lp.simplex.method: primal } }
+  - { name: wingopt-primal-dantzig, formulation: route/wingopt, solver: wingopt.lp,
+      solver_params: { lp.algorithm: simplex, lp.simplex.method: primal, lp.simplex.pricing: dantzig } }
+  - { name: wingopt-primal-devex, formulation: route/wingopt, solver: wingopt.lp,
+      solver_params: { lp.algorithm: simplex, lp.simplex.method: primal, lp.simplex.pricing: devex } }
+  - { name: clp, formulation: route/ortools, solver: clp }

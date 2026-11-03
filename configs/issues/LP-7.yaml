@@ -1,0 +1,26 @@
+# 課題 LP-7(../wingopt/docs/issues.md):内点法の残りの差。配合は HiGHS の内点法と比べる。
+# 返答の確かめ用(just bench-issue LP-7。数分)。輸送 1000×1000 以上は transportation_lp_large(本番)で測る。
+name: issue_LP-7
+description: 課題 LP-7 の確かめ(配合の内点法を HiGHS の内点法と比べる)
+problem: blending
+
+run:
+  timelimit: 60
+  timelimit_scope: total
+  threads: 1
+  seeds: [0, 1]
+  repeat: 1
+
+defaults:
+  constraints: [nutrient_min, nutrient_max, total]
+  objective:
+    - { ingredient_cost: 1 }
+
+instances:
+  - { name: 2000x400, loader: random, params: { num_ingredients: 2000, num_nutrients: 400 } }
+  - { name: 3000x600, loader: random, params: { num_ingredients: 3000, num_nutrients: 600 } }
+
+variants:
+  - { name: wingopt-ipm, formulation: mixture/wingopt, solver: wingopt.lp,
+      solver_params: { lp.algorithm: ipm } }
+  - { name: highs-ipm, formulation: mixture/highspy, solver: highs, solver_params: { solver: ipm } }

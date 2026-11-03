@@ -9,6 +9,25 @@ wingopt(../wingopt)と、ライセンスの要らない他のソルバー(CBC・
 - 環境構築は mise install → just wingopt-wheel → just sync。Rust は wingopt を maturin でビルドするために要る。
 - Windows では just のレシピは pwsh で動く。長いコマンドは標準入力を閉じて(< /dev/null)実行する。
 
+## ベンチの回し方(3 段)
+
+測る目的ごとに分け、普段のやり取りは段 1 だけで回す。
+
+| 段 | いつ | レシピ | 中身・目安 |
+| --- | --- | --- | --- |
+| 1 課題の確かめ | wingopt から返答が来たとき | `just bench-issue <ID>` | configs/issues/<ID>.yaml(その課題のインスタンス・wingopt と関係する方式・比べる相手 1〜2 本)を全て解き直す。数分 |
+| 2 回帰の確かめ | 返答を何件か片付けたとき | `just bench-quick` | configs/ の全ての実験を、最も小さいインスタンス・seed 1 つ・10 秒までに縮めて回す(結果は results/<実験>_quick)。15〜30 分 |
+| 3 本番の測定 | 夜間・週末など作業しない時間 | `just bench-all` | configs/ の全ての実験。数時間。レポート・スライドはこの結果から作る |
+
+- 課題を書くときは configs/issues/<ID>.yaml も足し、issues.md の再現の方法に `just bench-issue <ID>` と書く。
+  課題が解消したら YAML も消す。数分で終わる大きさ・方式に絞る(大きいインスタンスは段 3 で測る)。
+- 段 1・2 は工夫の効果をノード数・反復回数で判断する(時間帯に左右されない)。秒数を比べて結論にするのは
+  段 3(または、比べる相手を同じ回に並べた段 1)だけ。
+- 派生(ablation)の方式は、既定の wingopt が時間内に解けるサイズで比べる。既定が時間切れになる
+  インスタンスでは派生も全て時間切れになり、差が出ない。
+- wingopt だけを作り直したときは `--rerun 'wingopt*'` で wingopt の方式だけを解き直せる
+  (秒数を比べる段 3 では、規則どおり全ソルバーを解き直す)。
+
 ## 規則
 
 - 問題を足すときは、dtos・ローダー・Validator・View・定式化・解説 Markdown・spec.py を同時に足す。
@@ -30,7 +49,8 @@ wingopt(../wingopt)と、ライセンスの要らない他のソルバー(CBC・
   同じものどうしで比べる。wingopt を作り直す(just wingopt-wheel)のは、ベンチが動いていないときだけ。
 - **ベンチが動いている間は、重い処理(レポート・スライド・サイトの生成、ビルド、別のベンチ)を動かさない。**
   時間が揺れる(2026-11-01 の測定は、どのソルバーも反復回数は同じまま最大 2.7 倍遅く出た)。
-  別の時間帯に測った結果どうしを比べるときは、比べる相手のソルバーも同じ時間帯に測り直す。
+  別の時間帯に測った結果どうしの秒数を比べるときは、比べる相手のソルバーも同じ時間帯に測り直す。
+  段 1・2 は数分〜30 分で終わるので、終わるまで待つ。段 3 は作業しない時間に回し、その間は作業を止める。
 - 外部のソルバーのコードを wingopt へ持ち込まない(wingopt の方針。ベンチは比べるだけ)。
 - wingopt の不具合や不足(例:wingopt.mip に lp.* のパラメータを渡せない)は、wingopt 側の課題として記録し、ベンチ側で回避しない。
 - **wingopt とのやり取りは ../wingopt/docs/issues.md だけで行う。** 決まりはそのファイルの「決まり」の表:
@@ -104,7 +124,8 @@ wingopt(../wingopt)と、ライセンスの要らない他のソルバー(CBC・
   1e-4 程度ずれ、Validator(1e-6)の違反になる。それも結果として残し、許容誤差を 1e-8 に絞った
   pdlp-tight を並べる。OR-Tools の solver_params の入れ子の項目は点で区切って書く
   (例 termination_criteria.simple_optimality_criteria.eps_optimal_relative)。
-- Run.key() は設定と入力(ローダーが作ったデータ)のハッシュ。コードを直しただけでは解き直されない
-  ので、just bench --rerun を使う。
+- Run.key() は設定と入力(ローダーが作ったデータ)のハッシュで、wingopt の commit を含まない。
+  コードや wingopt の wheel を直しただけでは解き直されないので、--rerun(全て)か
+  --rerun 'wingopt*'(方式の名前のパターン)を使う。just bench-issue は常に全て解き直す。
 - 1 回の求解は子プロセス(benchmark/worker.py)で動く。worker の中で例外を握りつぶさず、
   SolveLog の ERROR と理由として記録する。

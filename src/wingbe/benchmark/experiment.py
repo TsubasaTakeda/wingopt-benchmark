@@ -1,7 +1,8 @@
 """実験の YAML の読み込み・検証と、Variant × Instance × seed × repeat の Run への展開。
 
 未知のキー・存在しない問題・定式化・ローダー・制約・目的項、非対応のソルバーの組を実行前にエラーにする。
-Run.key() は設定と入力のハッシュで、再開と重複排除に使う(Variant の名前は含めない)。関連:runner.py。
+Run.key() は設定と入力のハッシュで、再開と重複排除に使う(Variant の名前は含めない)。
+Experiment.quick() は回帰の確かめ(just bench-quick)用に縮めた実験。関連:runner.py。
 """
 
 from __future__ import annotations
@@ -25,6 +26,8 @@ from wingbe.optimization.common.problem_spec import ProblemSpec, get_problem
 from wingbe.optimization.usecases.solve_usecase import SolveRequest
 
 _STRICT = ConfigDict(extra="forbid", frozen=True)
+# 回帰の確かめ(Experiment.quick)の時間制限の上限
+QUICK_TIMELIMIT_SEC = 10.0
 
 
 class RunSettings(BaseModel):
@@ -120,6 +123,19 @@ class Experiment(BaseModel):
     @property
     def spec(self) -> ProblemSpec:
         return get_problem(self.problem)
+
+    def quick(self) -> Experiment:
+        """回帰の確かめ用に縮めた実験:最初の(最も小さい)インスタンス・最初の seed・1 回だけ、
+        時間制限は 10 秒まで。結果は <名前>_quick に置き、本番の結果と混ぜない。"""
+        run = self.run.model_copy(
+            update={
+                "timelimit": min(self.run.timelimit, QUICK_TIMELIMIT_SEC),
+                "seeds": self.run.seeds[:1],
+                "repeat": 1,
+            }
+        )
+        update = {"name": f"{self.name}_quick", "run": run, "instances": self.instances[:1]}
+        return self.model_copy(update=update)
 
     def constraints_of(self, variant: VariantSpec) -> tuple[str, ...]:
         if variant.constraints is not None:

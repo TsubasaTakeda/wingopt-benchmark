@@ -32,9 +32,22 @@ check: sync
     uv run --locked ty check
     uv run --locked pytest -q
 
-# configs/ から実験を選んで実行する(--config configs/x.yaml で指定、--rerun で結果があっても解き直す)
+# configs/ から実験を選んで実行する(--config configs/x.yaml で指定、--rerun で結果があっても解き直す。
+# --rerun 'wingopt*' のように方式の名前のパターンを挙げると、それだけを解き直す)
 bench *args: sync
     uv run --locked python -m wingbe.benchmark {{ args }}
+
+# 段 1 課題の確かめ:configs/issues/<ID>.yaml を全て解き直す(例:just bench-issue MIP-3。数分)
+bench-issue id: sync
+    uv run --locked python -m wingbe.benchmark --config configs/issues/{{ id }}.yaml --rerun
+
+# 段 2 回帰の確かめ:configs/ の全ての実験を、最も小さいインスタンス・seed 1 つ・10 秒までに縮めて回す
+bench-quick *args: sync
+    uv run --locked python -m wingbe.benchmark --all --quick {{ args }}
+
+# 段 3 本番の測定:configs/ の全ての実験(数時間。作業しない時間に回し、その間は重い処理を動かさない)
+bench-all *args: sync
+    uv run --locked python -m wingbe.benchmark --all {{ args }}
 
 # ===== レポート・サイト・スライド(規則は docs/reports/README.md) =====
 
