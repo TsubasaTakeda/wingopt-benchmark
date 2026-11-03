@@ -1,0 +1,49 @@
+# 一般化割当問題(0-1 だけの MIP。型 D)で、全ソルバーと wingopt の MIP の工夫を比べる(主に効く工夫:上下限の伝播と実行可能解の探索)。
+# wingopt は既定から工夫を 1 つ切った方式を並べ、既定の何が効いているかを見る(wingopt の依頼)。
+# 大きさは CBC が 1 秒以内のものから 10〜60 秒程度のものまで。LP 専用のソルバーは UNSUPPORTED になる。
+name: generalized_assignment_mip
+description: 一般化割当問題(0-1 だけの MIP。型 D)で、全ソルバーと wingopt の MIP の工夫を大きさごとに比べる
+problem: generalized_assignment
+
+run:
+  timelimit: 60
+  timelimit_scope: total
+  threads: 1
+  seeds: [0, 1]
+  repeat: 1
+
+defaults:
+  constraints: [job_is_assigned, capacity]
+  objective:
+    - { assignment_cost: 1 }
+
+instances:
+  - { name: 5x15, loader: random, params: { num_agents: 5, num_jobs: 15 } }
+  - { name: 5x20, loader: random, params: { num_agents: 5, num_jobs: 20 } }
+  - { name: 5x25, loader: random, params: { num_agents: 5, num_jobs: 25 } }
+
+variants:
+  # wingopt:既定と、工夫を 1 つずつ切ったもの(MIP のパラメータは ../wingopt の mip/src/params.rs)
+  - { name: wingopt, formulation: assignment/wingopt, solver: wingopt.mip }
+  - { name: wingopt-nopropagation, formulation: assignment/wingopt, solver: wingopt.mip,
+      solver_params: { mip.propagation: false } }
+  - { name: wingopt-nointegrality, formulation: assignment/wingopt, solver: wingopt.mip,
+      solver_params: { mip.objective_integrality: false } }
+  - { name: wingopt-norounding, formulation: assignment/wingopt, solver: wingopt.mip,
+      solver_params: { mip.rounding: false } }
+  - { name: wingopt-first, formulation: assignment/wingopt, solver: wingopt.mip,
+      solver_params: { mip.branching: first } }
+  - { name: wingopt-depth-first, formulation: assignment/wingopt, solver: wingopt.mip,
+      solver_params: { mip.node_selection: depth_first } }
+  - { name: wingopt-nowarm, formulation: assignment/wingopt, solver: wingopt.mip,
+      solver_params: { mip.warm_start: false } }
+  - { name: wingopt-lp, formulation: assignment/wingopt, solver: wingopt.lp }
+  # 他のソルバー
+  - { name: cbc, formulation: assignment/pulp, solver: cbc }
+  - { name: scip, formulation: assignment/pyscipopt, solver: scip }
+  - { name: highs, formulation: assignment/highspy, solver: highs }
+  - { name: glpk, formulation: assignment/glpk, solver: glpk }
+  - { name: cpsat, formulation: assignment/cpsat, solver: cpsat }
+  - { name: glop, formulation: assignment/ortools, solver: glop }
+  - { name: pdlp, formulation: assignment/ortools, solver: pdlp }
+  - { name: clp, formulation: assignment/ortools, solver: clp }

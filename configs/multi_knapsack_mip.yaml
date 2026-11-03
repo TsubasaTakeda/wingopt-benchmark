@@ -1,0 +1,49 @@
+# 多次元ナップサック問題(0-1 だけの MIP)で、全ソルバーと wingopt の MIP の工夫を比べる(主に効く工夫:切除平面(被覆)と分枝の選び方)。
+# wingopt は既定から工夫を 1 つ切った方式を並べ、既定の何が効いているかを見る(wingopt の依頼)。
+# 大きさは CBC が 1 秒以内のものから 10〜60 秒程度のものまで。LP 専用のソルバーは UNSUPPORTED になる。
+name: multi_knapsack_mip
+description: 多次元ナップサック問題(0-1 だけの MIP)で、全ソルバーと wingopt の MIP の工夫を大きさごとに比べる
+problem: multi_knapsack
+
+run:
+  timelimit: 60
+  timelimit_scope: total
+  threads: 1
+  seeds: [0, 1]
+  repeat: 1
+
+defaults:
+  constraints: [capacity]
+  objective:
+    - { total_value: -1 }
+
+instances:
+  - { name: 50x5, loader: random, params: { num_items: 50, num_resources: 5 } }
+  - { name: 100x5, loader: random, params: { num_items: 100, num_resources: 5 } }
+  - { name: 100x10, loader: random, params: { num_items: 100, num_resources: 10 } }
+
+variants:
+  # wingopt:既定と、工夫を 1 つずつ切ったもの(MIP のパラメータは ../wingopt の mip/src/params.rs)
+  - { name: wingopt, formulation: binary/wingopt, solver: wingopt.mip }
+  - { name: wingopt-nopropagation, formulation: binary/wingopt, solver: wingopt.mip,
+      solver_params: { mip.propagation: false } }
+  - { name: wingopt-nointegrality, formulation: binary/wingopt, solver: wingopt.mip,
+      solver_params: { mip.objective_integrality: false } }
+  - { name: wingopt-norounding, formulation: binary/wingopt, solver: wingopt.mip,
+      solver_params: { mip.rounding: false } }
+  - { name: wingopt-first, formulation: binary/wingopt, solver: wingopt.mip,
+      solver_params: { mip.branching: first } }
+  - { name: wingopt-depth-first, formulation: binary/wingopt, solver: wingopt.mip,
+      solver_params: { mip.node_selection: depth_first } }
+  - { name: wingopt-nowarm, formulation: binary/wingopt, solver: wingopt.mip,
+      solver_params: { mip.warm_start: false } }
+  - { name: wingopt-lp, formulation: binary/wingopt, solver: wingopt.lp }
+  # 他のソルバー
+  - { name: cbc, formulation: binary/pulp, solver: cbc }
+  - { name: scip, formulation: binary/pyscipopt, solver: scip }
+  - { name: highs, formulation: binary/highspy, solver: highs }
+  - { name: glpk, formulation: binary/glpk, solver: glpk }
+  - { name: cpsat, formulation: binary/cpsat, solver: cpsat }
+  - { name: glop, formulation: binary/ortools, solver: glop }
+  - { name: pdlp, formulation: binary/ortools, solver: pdlp }
+  - { name: clp, formulation: binary/ortools, solver: clp }

@@ -36,6 +36,10 @@ flowchart LR
 | 施設配置問題 | 0-1 と連続の混ざった MIP | [facility_location.md](problems/facility_location.md) |
 | 生産計画問題 | LP(疎・期間でつながる・等式が多い) | [production_planning.md](problems/production_planning.md) |
 | 配合問題 | LP(制約行列が密) | [blending.md](problems/blending.md) |
+| 多次元ナップサック問題 | 純粋な 0-1 の MIP(制約が密で少ない) | [multi_knapsack.md](problems/multi_knapsack.md) |
+| 集合被覆問題 | 純粋な 0-1 の MIP(制約が疎) | [set_cover.md](problems/set_cover.md) |
+| 一般化割当問題 | 純粋な 0-1 の MIP(割り当ての等式と容量) | [generalized_assignment.md](problems/generalized_assignment.md) |
+| ロットサイジング | 0-1 と連続の混ざった MIP(大きな M) | [lot_sizing.md](problems/lot_sizing.md) |
 
 ## 使い方
 

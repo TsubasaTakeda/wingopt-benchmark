@@ -8,7 +8,13 @@ from pathlib import Path
 import pytest
 
 from wingbe.benchmark.experiment import Experiment
-from wingbe.benchmark.results import load_records, primal_integral, shifted_geomean, to_frame
+from wingbe.benchmark.results import (
+    first_solution_time,
+    load_records,
+    primal_integral,
+    shifted_geomean,
+    to_frame,
+)
 from wingbe.benchmark.runner import Progress, results_dir, run_experiment
 from wingbe.optimization.common.solve_log import LogRow
 
@@ -78,3 +84,13 @@ def test_primal_integral_rewards_early_good_solutions() -> None:
     # 遅い方:1 秒まで 1、1〜8 秒は 0.5
     assert late == pytest.approx(1.0 + 0.5 * 7)
     assert primal_integral([], best=None, timelimit=10, end=0) is None
+
+
+def test_first_solution_time_skips_rows_without_a_value() -> None:
+    rows = [
+        LogRow(time_sec=0.5, objective=None, bound=3.0, source="callback"),
+        LogRow(time_sec=2.0, objective=9.0, bound=3.0, source="callback"),
+        LogRow(time_sec=4.0, objective=7.0, bound=5.0, source="callback"),
+    ]
+    assert first_solution_time(rows) == pytest.approx(2.0)
+    assert first_solution_time(rows[:1]) is None

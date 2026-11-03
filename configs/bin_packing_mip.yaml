@@ -1,0 +1,50 @@
+# 箱詰め問題(箱の数 → 最大の積載量の辞書式。品物 14〜20 個)で、全ソルバーと wingopt の MIP の工夫を比べる(主に効く工夫:前処理・暫定解のあとの切除平面・対称性)。
+# wingopt は既定から工夫を 1 つ切った方式を並べ、既定の何が効いているかを見る(wingopt の依頼)。
+# 大きさは CBC が 1 秒以内のものから 10〜60 秒程度のものまで。LP 専用のソルバーは UNSUPPORTED になる。
+name: bin_packing_mip
+description: 箱詰め問題(箱の数 → 最大の積載量の辞書式。品物 14〜20 個)で、全ソルバーと wingopt の MIP の工夫を大きさごとに比べる
+problem: bin_packing
+
+run:
+  timelimit: 60
+  timelimit_scope: total
+  threads: 1
+  seeds: [0, 1]
+  repeat: 1
+
+defaults:
+  constraints: [item_is_assigned, capacity]
+  objective:
+    - { num_bins: 1 }
+    - { max_load: 1 }
+
+instances:
+  - { name: items14, loader: random, params: { num_items: 14, capacity: 50, min_size: 5, max_size: 30 } }
+  - { name: items17, loader: random, params: { num_items: 17, capacity: 50, min_size: 5, max_size: 30 } }
+  - { name: items20, loader: random, params: { num_items: 20, capacity: 50, min_size: 5, max_size: 30 } }
+
+variants:
+  # wingopt:既定と、工夫を 1 つずつ切ったもの(MIP のパラメータは ../wingopt の mip/src/params.rs)
+  - { name: wingopt, formulation: assignment/wingopt, solver: wingopt.mip }
+  - { name: wingopt-nopropagation, formulation: assignment/wingopt, solver: wingopt.mip,
+      solver_params: { mip.propagation: false } }
+  - { name: wingopt-nointegrality, formulation: assignment/wingopt, solver: wingopt.mip,
+      solver_params: { mip.objective_integrality: false } }
+  - { name: wingopt-norounding, formulation: assignment/wingopt, solver: wingopt.mip,
+      solver_params: { mip.rounding: false } }
+  - { name: wingopt-first, formulation: assignment/wingopt, solver: wingopt.mip,
+      solver_params: { mip.branching: first } }
+  - { name: wingopt-depth-first, formulation: assignment/wingopt, solver: wingopt.mip,
+      solver_params: { mip.node_selection: depth_first } }
+  - { name: wingopt-nowarm, formulation: assignment/wingopt, solver: wingopt.mip,
+      solver_params: { mip.warm_start: false } }
+  - { name: wingopt-lp, formulation: assignment/wingopt, solver: wingopt.lp }
+  # 他のソルバー
+  - { name: cbc, formulation: assignment/pulp, solver: cbc }
+  - { name: scip, formulation: assignment/pyscipopt, solver: scip }
+  - { name: highs, formulation: assignment/highspy, solver: highs }
+  - { name: glpk, formulation: assignment/glpk, solver: glpk }
+  - { name: cpsat, formulation: assignment/cpsat, solver: cpsat }
+  - { name: glop, formulation: assignment/ortools, solver: glop }
+  - { name: pdlp, formulation: assignment/ortools, solver: pdlp }
+  - { name: clp, formulation: assignment/ortools, solver: clp }

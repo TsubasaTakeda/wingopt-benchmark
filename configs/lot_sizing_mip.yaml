@@ -1,0 +1,54 @@
+# ロットサイジング(0-1 と連続の MIP)で、全ソルバーと wingopt の MIP の工夫を比べる(主に効く工夫:切除平面(MIR)と大きな M の強さ)。
+# wingopt は既定から工夫を 1 つ切った方式を並べ、既定の何が効いているかを見る(wingopt の依頼)。
+# 大きさは CBC が 1 秒以内のものから 10〜60 秒程度のものまで。LP 専用のソルバーは UNSUPPORTED になる。
+name: lot_sizing_mip
+description: ロットサイジング(0-1 と連続の MIP)で、全ソルバーと wingopt の MIP の工夫を大きさごとに比べる
+problem: lot_sizing
+
+run:
+  timelimit: 60
+  timelimit_scope: total
+  threads: 1
+  seeds: [0, 1]
+  repeat: 1
+
+defaults:
+  constraints: [balance, capacity, setup]
+  objective:
+    - { setup_cost: 1, holding_cost: 1 }
+
+instances:
+  - { name: 4x10, loader: random, params: { num_products: 4, num_periods: 10 } }
+  - { name: 6x15, loader: random, params: { num_products: 6, num_periods: 15 } }
+  - { name: 10x20, loader: random, params: { num_products: 10, num_periods: 20 } }
+
+variants:
+  # wingopt:既定と、工夫を 1 つずつ切ったもの(MIP のパラメータは ../wingopt の mip/src/params.rs)
+  - { name: wingopt, formulation: setup/wingopt, solver: wingopt.mip }
+  - { name: wingopt-nopropagation, formulation: setup/wingopt, solver: wingopt.mip,
+      solver_params: { mip.propagation: false } }
+  - { name: wingopt-nointegrality, formulation: setup/wingopt, solver: wingopt.mip,
+      solver_params: { mip.objective_integrality: false } }
+  - { name: wingopt-norounding, formulation: setup/wingopt, solver: wingopt.mip,
+      solver_params: { mip.rounding: false } }
+  - { name: wingopt-first, formulation: setup/wingopt, solver: wingopt.mip,
+      solver_params: { mip.branching: first } }
+  - { name: wingopt-depth-first, formulation: setup/wingopt, solver: wingopt.mip,
+      solver_params: { mip.node_selection: depth_first } }
+  - { name: wingopt-nowarm, formulation: setup/wingopt, solver: wingopt.mip,
+      solver_params: { mip.warm_start: false } }
+  - { name: wingopt-lp, formulation: setup/wingopt, solver: wingopt.lp }
+  # 段取りの制約を弱い大きな M(x <= C_t y)に替えたもの
+  - { name: wingopt-big-m, formulation: setup/wingopt, solver: wingopt.mip,
+      constraints: [balance, capacity, setup_big_m] }
+  - { name: highs-big-m, formulation: setup/highspy, solver: highs,
+      constraints: [balance, capacity, setup_big_m] }
+  # 他のソルバー
+  - { name: cbc, formulation: setup/pulp, solver: cbc }
+  - { name: scip, formulation: setup/pyscipopt, solver: scip }
+  - { name: highs, formulation: setup/highspy, solver: highs }
+  - { name: glpk, formulation: setup/glpk, solver: glpk }
+  - { name: cpsat, formulation: setup/cpsat, solver: cpsat }
+  - { name: glop, formulation: setup/ortools, solver: glop }
+  - { name: pdlp, formulation: setup/ortools, solver: pdlp }
+  - { name: clp, formulation: setup/ortools, solver: clp }

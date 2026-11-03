@@ -1,0 +1,49 @@
+# 容量のきつい施設配置問題(0-1 と連続の MIP。容量の合計は需要の 1.5 倍)で、全ソルバーと wingopt の MIP の工夫を比べる(主に効く工夫:切除平面(流れの被覆・MIR)と前処理)。
+# wingopt は既定から工夫を 1 つ切った方式を並べ、既定の何が効いているかを見る(wingopt の依頼)。
+# 大きさは CBC が 1 秒以内のものから 10〜60 秒程度のものまで。LP 専用のソルバーは UNSUPPORTED になる。
+name: facility_location_capacitated_mip
+description: 容量のきつい施設配置問題(0-1 と連続の MIP。容量の合計は需要の 1.5 倍)で、全ソルバーと wingopt の MIP の工夫を大きさごとに比べる
+problem: facility_location
+
+run:
+  timelimit: 60
+  timelimit_scope: total
+  threads: 1
+  seeds: [0, 1]
+  repeat: 1
+
+defaults:
+  constraints: [demand, capacity, strong_linking]
+  objective:
+    - { fixed_cost: 1, transport_cost: 1 }
+
+instances:
+  - { name: 20x60, loader: random, params: { num_facilities: 20, num_customers: 60, capacity_ratio: 1.5 } }
+  - { name: 50x150, loader: random, params: { num_facilities: 50, num_customers: 150, capacity_ratio: 1.5 } }
+  - { name: 80x200, loader: random, params: { num_facilities: 80, num_customers: 200, capacity_ratio: 1.5 } }
+
+variants:
+  # wingopt:既定と、工夫を 1 つずつ切ったもの(MIP のパラメータは ../wingopt の mip/src/params.rs)
+  - { name: wingopt, formulation: flow/wingopt, solver: wingopt.mip }
+  - { name: wingopt-nopropagation, formulation: flow/wingopt, solver: wingopt.mip,
+      solver_params: { mip.propagation: false } }
+  - { name: wingopt-nointegrality, formulation: flow/wingopt, solver: wingopt.mip,
+      solver_params: { mip.objective_integrality: false } }
+  - { name: wingopt-norounding, formulation: flow/wingopt, solver: wingopt.mip,
+      solver_params: { mip.rounding: false } }
+  - { name: wingopt-first, formulation: flow/wingopt, solver: wingopt.mip,
+      solver_params: { mip.branching: first } }
+  - { name: wingopt-depth-first, formulation: flow/wingopt, solver: wingopt.mip,
+      solver_params: { mip.node_selection: depth_first } }
+  - { name: wingopt-nowarm, formulation: flow/wingopt, solver: wingopt.mip,
+      solver_params: { mip.warm_start: false } }
+  - { name: wingopt-lp, formulation: flow/wingopt, solver: wingopt.lp }
+  # 他のソルバー
+  - { name: cbc, formulation: flow/pulp, solver: cbc }
+  - { name: scip, formulation: flow/pyscipopt, solver: scip }
+  - { name: highs, formulation: flow/highspy, solver: highs }
+  - { name: glpk, formulation: flow/glpk, solver: glpk }
+  - { name: cpsat, formulation: flow/cpsat, solver: cpsat }
+  - { name: glop, formulation: flow/ortools, solver: glop }
+  - { name: pdlp, formulation: flow/ortools, solver: pdlp }
+  - { name: clp, formulation: flow/ortools, solver: clp }

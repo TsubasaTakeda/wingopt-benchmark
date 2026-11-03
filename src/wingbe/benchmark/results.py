@@ -3,7 +3,7 @@
 「解けた」= 時間制限内に OPTIMAL(丸め誤差を申告した OPTIMAL_INEXACT を含む)で、Validator が
 実行可能と判定した回(時間制限を超えて解いた回は数えない)。
 指標(docs/design.md 3.9):解けた数、時間のシフト付き幾何平均、ギャップ、
-主ギャップ積分、正しさ。
+主ギャップ積分、最初の暫定解までの時間、正しさ。
 値・限界・ギャップは最優先のレベルのもの。名前(variant・instance)は今の実験の定義から付け直す。
 関連:runner.py、reporting/。
 """
@@ -120,6 +120,8 @@ def _row(record: RunRecord, best: dict[tuple[int, int], float]) -> dict[str, obj
             config.timelimit,
             first.solve_time_sec if first else 0,
         ),
+        # 最初の暫定解が見つかった時間(1 段目。経過の記録に暫定値が無ければ None)
+        "first_solution_sec": first_solution_time(first.rows if first else []),
         "build_time_sec": log.build_time_sec,
         "solve_time_sec": log.solve_time_sec,
         "time_sec": log.solve_time_sec if solved else config.timelimit,
@@ -178,6 +180,12 @@ def primal_integral(
         total += gap * (t - last_time)
         last_time, gap = t, primal_gap(value, best)
     return total + gap * (timelimit - last_time)
+
+
+def first_solution_time(rows: Sequence[LogRow]) -> float | None:
+    """経過の記録のうち、暫定値を持つ最初の行の時間(無ければ None)。"""
+    times = [r.time_sec for r in rows if r.objective is not None]
+    return min(times) if times else None
 
 
 def summary(frame: pl.DataFrame) -> pl.DataFrame:

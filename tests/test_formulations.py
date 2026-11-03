@@ -37,6 +37,16 @@ SMALL: dict[str, tuple[dict[str, Any], tuple[ObjectiveLevel, ...]]] = {
         {"num_facilities": 4, "num_customers": 8},
         ({"fixed_cost": 1.0, "transport_cost": 1.0},),
     ),
+    "multi_knapsack": ({"num_items": 12, "num_resources": 3}, ({"total_value": -1.0},)),
+    "set_cover": (
+        {"num_elements": 15, "num_sets": 30, "density": 0.15},
+        ({"set_cost": 1.0},),
+    ),
+    "generalized_assignment": ({"num_agents": 3, "num_jobs": 8}, ({"assignment_cost": 1.0},)),
+    "lot_sizing": (
+        {"num_products": 3, "num_periods": 5},
+        ({"setup_cost": 1.0, "holding_cost": 1.0},),
+    ),
 }
 # LP 専用のソルバー(整数変数を持つモデルでは UNSUPPORTED になるのが正しい)
 LP_ONLY = {SolverName.WINGOPT_LP, SolverName.GLOP, SolverName.PDLP, SolverName.CLP}
