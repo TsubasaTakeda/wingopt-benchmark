@@ -30,6 +30,8 @@ FAMILY_COLORS: dict[str, str] = {
 FAMILY_OF: dict[SolverName, str] = {
     SolverName.WINGOPT_LP: "wingopt",
     SolverName.WINGOPT_MIP: "wingopt",
+    SolverName.WINGOPT_CP: "wingopt",
+    SolverName.WINGOPT_LS: "wingopt",
     SolverName.CBC: "COIN-OR",
     SolverName.CLP: "COIN-OR",
     SolverName.HIGHS: "HiGHS",

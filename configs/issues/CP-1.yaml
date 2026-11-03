@@ -1,0 +1,29 @@
+# 課題 CP-1(../wingopt/docs/issues.md):wingopt.cp が n クイーン 100・200 で置き方を 1 つも見つけない。
+# 返答の確かめ用(just bench-issue CP-1。数分)。n クイーン 100・200(費用 0)の列型を、wingopt.cp・wingopt.ls・CP-SAT で解く。
+name: issue_CP-1
+description: 課題 CP-1 の確かめ(wingopt.cp が n クイーン 100・200 で置き方を 1 つも見つけない)
+problem: n_queens
+
+run:
+  timelimit: 30
+  timelimit_scope: total
+  threads: 1
+  seeds: [0]
+  repeat: 1
+
+defaults:
+  constraints: [column, diagonal]
+  objective:
+    - { placement_cost: 1 }
+
+instances:
+  - { name: n100, loader: random, params: { n: 100 } }
+  - { name: n200, loader: random, params: { n: 200 } }
+
+variants:
+  - { name: wingopt-cp, formulation: column/wingopt, solver: wingopt.cp }
+  - { name: wingopt-cp-first-fail, formulation: column/wingopt, solver: wingopt.cp,
+      solver_params: { cp.variable_selection: first_fail } }
+  - { name: wingopt-ls, formulation: column/wingopt, solver: wingopt.ls,
+      solver_params: { ls.iterations: 1000000000000 } }
+  - { name: cpsat, formulation: column/cpsat, solver: cpsat }

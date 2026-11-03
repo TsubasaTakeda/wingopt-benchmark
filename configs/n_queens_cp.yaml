@@ -1,0 +1,56 @@
+# n クイーン問題(置き方を 1 つ見つける(費用 0)と、費用付きで最適な置き方を探すもの)で、wingopt の CP・局所探索と、CP-SAT・MIP のソルバーを比べる(wingopt の依頼)。
+# 見たいこと:伝播と変数の選び方、局所探索の規模の伸び。
+# 大域制約の定式化(column)は CP-SAT と wingopt だけが持つ。全ソルバーは MIP の定式化(binary)で並べる。
+name: n_queens_cp
+description: n クイーン問題(置き方を 1 つ見つける(費用 0)と、費用付きで最適な置き方を探すもの)で、wingopt の CP・局所探索と CP-SAT・MIP のソルバーを大きさごとに比べる
+problem: n_queens
+
+run:
+  timelimit: 60
+  timelimit_scope: total
+  threads: 1
+  seeds: [0, 1]
+  repeat: 1
+
+defaults:
+  constraints: [column, diagonal]
+  objective:
+    - { placement_cost: 1 }
+
+instances:
+  - { name: n8, loader: random, params: { n: 8 } }
+  - { name: n50, loader: random, params: { n: 50 } }
+  - { name: n200, loader: random, params: { n: 200 } }
+  - { name: cost-n16, loader: random, params: { n: 16, max_cost: 9 } }
+
+variants:
+  # wingopt の CP(大域制約の定式化)。既定と、工夫を 1 つずつ切り替えたもの(../wingopt の cp/src/params.rs)
+  - { name: wingopt-cp, formulation: column/wingopt, solver: wingopt.cp }
+  - { name: wingopt-cp-input-order, formulation: column/wingopt, solver: wingopt.cp,
+      solver_params: { cp.variable_selection: input_order } }
+  - { name: wingopt-cp-first-fail, formulation: column/wingopt, solver: wingopt.cp,
+      solver_params: { cp.variable_selection: first_fail } }
+  - { name: wingopt-cp-norestarts, formulation: column/wingopt, solver: wingopt.cp,
+      solver_params: { cp.restarts: false } }
+  # wingopt の局所探索。最適性を示さないので、反復回数の上限を大きくして時間制限で止める
+  - { name: wingopt-ls, formulation: column/wingopt, solver: wingopt.ls,
+      solver_params: { ls.iterations: 1000000000000 } }
+  - { name: wingopt-ls-noweighting, formulation: column/wingopt, solver: wingopt.ls,
+      solver_params: { ls.iterations: 1000000000000, ls.weighting: false } }
+  # wingopt の MIP の定式化(線形制約だけ)を、MIP・CP・局所探索のエンジンで解く(LP は UNSUPPORTED)
+  - { name: wingopt-mip, formulation: binary/wingopt, solver: wingopt.mip }
+  - { name: wingopt-cp-linear, formulation: binary/wingopt, solver: wingopt.cp }
+  - { name: wingopt-ls-linear, formulation: binary/wingopt, solver: wingopt.ls,
+      solver_params: { ls.iterations: 1000000000000 } }
+  - { name: wingopt-lp, formulation: binary/wingopt, solver: wingopt.lp }
+  # CP-SAT(大域制約の定式化と、MIP の定式化)
+  - { name: cpsat, formulation: column/cpsat, solver: cpsat }
+  - { name: cpsat-mip, formulation: binary/cpsat, solver: cpsat }
+  # MIP のソルバー(LP 専用の GLOP・PDLP・CLP は UNSUPPORTED)
+  - { name: cbc, formulation: binary/pulp, solver: cbc }
+  - { name: scip, formulation: binary/pyscipopt, solver: scip }
+  - { name: highs, formulation: binary/highspy, solver: highs }
+  - { name: glpk, formulation: binary/glpk, solver: glpk }
+  - { name: glop, formulation: binary/ortools, solver: glop }
+  - { name: pdlp, formulation: binary/ortools, solver: pdlp }
+  - { name: clp, formulation: binary/ortools, solver: clp }

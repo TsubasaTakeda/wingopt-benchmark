@@ -34,6 +34,11 @@ variants:
   - { name: wingopt-nopropagation, formulation: assignment/wingopt, solver: wingopt.mip,
       solver_params: { mip.node_selection: best_first, mip.propagation: false } }
   - { name: wingopt-lp, formulation: assignment/wingopt, solver: wingopt.lp }
+  # wingopt c6f2cca の CP・局所探索のエンジン(整数・0-1 変数だけ。連続変数を持つモデルは UNSUPPORTED)。
+  # 局所探索は最適性を示さないので、反復回数の上限を大きくして時間制限で止める
+  - { name: wingopt-cp, formulation: assignment/wingopt, solver: wingopt.cp }
+  - { name: wingopt-ls, formulation: assignment/wingopt, solver: wingopt.ls,
+      solver_params: { ls.iterations: 1000000000000 } }
   - { name: cbc, formulation: assignment/pulp, solver: cbc }
   - { name: scip, formulation: assignment/pyscipopt, solver: scip }
   - { name: highs, formulation: assignment/highspy, solver: highs }

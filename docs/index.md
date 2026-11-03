@@ -4,8 +4,8 @@ wingopt(Rust で 0 から作っている最適化ソルバー)と、ライセン
 
 ```mermaid
 flowchart LR
-    problems["問題<br/>箱詰め・輸送・施設配置・生産計画・配合"] --> formulations["定式化<br/>モデラーごと"]
-    formulations --> solvers["ソルバー<br/>11 種"]
+    problems["問題<br/>LP・MIP・CP・スケジューリング"] --> formulations["定式化<br/>モデラーごと"]
+    formulations --> solvers["ソルバー<br/>13 種"]
     solvers --> validate["検証<br/>制約と目的値を出力から再計算"]
     validate --> report["レポート<br/>サイト・スライド"]
 ```
@@ -18,6 +18,8 @@ flowchart LR
 | --- | --- | --- | --- | --- |
 | wingopt.lp | wingopt | LP(単体法・内点法) | wingopt | 未定(開発中) |
 | wingopt.mip | wingopt | MIP(分枝限定法) | wingopt | 未定(開発中) |
+| wingopt.cp | wingopt | 制約プログラミング(整数。伝播と深さ優先の探索) | wingopt | 未定(開発中) |
+| wingopt.ls | wingopt | 局所探索(整数。最適性は示さない) | wingopt | 未定(開発中) |
 | CBC | COIN-OR | MIP | PuLP | EPL-2.0 |
 | CLP | COIN-OR | LP(単体法) | OR-Tools(pywraplp) | EPL-2.0 |
 | HiGHS | HiGHS | LP(単体法・内点法・PDLP)・MIP | highspy | MIT |
@@ -40,6 +42,10 @@ flowchart LR
 | 集合被覆問題 | 純粋な 0-1 の MIP(制約が疎) | [set_cover.md](problems/set_cover.md) |
 | 一般化割当問題 | 純粋な 0-1 の MIP(割り当ての等式と容量) | [generalized_assignment.md](problems/generalized_assignment.md) |
 | ロットサイジング | 0-1 と連続の混ざった MIP(大きな M) | [lot_sizing.md](problems/lot_sizing.md) |
+| n クイーン問題 | all_different(列型)と 0-1 の MIP(費用付きなら element) | [n_queens.md](problems/n_queens.md) |
+| グラフ彩色問題 | ≠(色型)と 0-1 の MIP(対称性が強い) | [graph_coloring.md](problems/graph_coloring.md) |
+| ジョブショップ | no_overlap(区間型)と大きな M の MIP | [job_shop.md](problems/job_shop.md) |
+| RCPSP | cumulative(区間型)と時刻添字の MIP | [rcpsp.md](problems/rcpsp.md) |
 
 ## 使い方
 

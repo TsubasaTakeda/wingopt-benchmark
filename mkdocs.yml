@@ -34,6 +34,10 @@ nav:
       - 集合被覆問題: problems/set_cover.md
       - 一般化割当問題: problems/generalized_assignment.md
       - ロットサイジング: problems/lot_sizing.md
+      - n クイーン問題(CP): problems/n_queens.md
+      - グラフ彩色問題(CP): problems/graph_coloring.md
+      - ジョブショップ(スケジューリング): problems/job_shop.md
+      - RCPSP(スケジューリング): problems/rcpsp.md
   - レポート:
       - レポートの作り方: reports/README.md
       - 輸送問題(LP): reports/transportation_lp.md

@@ -1,0 +1,29 @@
+# 課題 CP-2(../wingopt/docs/issues.md):no_overlap の伝播が弱く、ジョブショップ 8×8 から最適性を示せない。
+# 返答の確かめ用(just bench-issue CP-2。数分)。ジョブショップ 6×6・8×8 の区間型を、wingopt.cp の方式と CP-SAT で解く。
+name: issue_CP-2
+description: 課題 CP-2 の確かめ(no_overlap の伝播が弱く、ジョブショップ 8×8 から最適性を示せない)
+problem: job_shop
+
+run:
+  timelimit: 30
+  timelimit_scope: total
+  threads: 1
+  seeds: [0, 1]
+  repeat: 1
+
+defaults:
+  constraints: [precedence, no_overlap, completion]
+  objective:
+    - { makespan: 1 }
+
+instances:
+  - { name: 6x6, loader: random, params: { num_jobs: 6, num_machines: 6 } }
+  - { name: 8x8, loader: random, params: { num_jobs: 8, num_machines: 8 } }
+
+variants:
+  - { name: wingopt-cp, formulation: interval/wingopt, solver: wingopt.cp }
+  - { name: wingopt-cp-input-order, formulation: interval/wingopt, solver: wingopt.cp,
+      solver_params: { cp.variable_selection: input_order } }
+  - { name: wingopt-cp-first-fail, formulation: interval/wingopt, solver: wingopt.cp,
+      solver_params: { cp.variable_selection: first_fail } }
+  - { name: cpsat, formulation: interval/cpsat, solver: cpsat }

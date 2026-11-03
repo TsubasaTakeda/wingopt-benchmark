@@ -15,11 +15,11 @@ wingopt(../wingopt)と、ライセンスの要らない他のソルバー(CBC・
 
 | 段 | いつ | レシピ | 中身・目安 |
 | --- | --- | --- | --- |
-| 1 課題の確かめ | wingopt から返答が来たとき | `just bench-issue <ID>` | configs/issues/<ID>.yaml(その課題のインスタンス・wingopt と関係する方式・比べる相手 1〜2 本)を全て解き直す。数分 |
-| 2 回帰の確かめ | 返答を何件か片付けたとき | `just bench-quick` | configs/ の全ての実験を、最も小さいインスタンス・seed 1 つ・10 秒までに縮めて回す(結果は results/<実験>_quick)。15〜30 分 |
+| 1 課題の確かめ | wingopt から返答が来たとき | `just bench-issue <ID>` | `configs/issues/<ID>.yaml`(その課題のインスタンス・wingopt と関係する方式・比べる相手 1〜2 本)を全て解き直す。数分 |
+| 2 回帰の確かめ | 返答を何件か片付けたとき | `just bench-quick` | configs/ の全ての実験を、最も小さいインスタンス・seed 1 つ・10 秒までに縮めて回す(結果は `results/<実験>_quick`)。15〜30 分 |
 | 3 本番の測定 | 夜間・週末など作業しない時間 | `just bench-all` | configs/ の全ての実験。数時間。レポート・スライドはこの結果から作る |
 
-- 課題を書くときは configs/issues/<ID>.yaml も足し、issues.md の再現の方法に `just bench-issue <ID>` と書く。
+- 課題を書くときは `configs/issues/<ID>.yaml` も足し、issues.md の再現の方法に `just bench-issue <ID>` と書く。
   課題が解消したら YAML も消す。数分で終わる大きさ・方式に絞る(大きいインスタンスは段 3 で測る)。
 - 段 1・2 は工夫の効果をノード数・反復回数で判断する(時間帯に左右されない)。秒数を比べて結論にするのは
   段 3(または、比べる相手を同じ回に並べた段 1)だけ。
@@ -124,6 +124,13 @@ wingopt(../wingopt)と、ライセンスの要らない他のソルバー(CBC・
   1e-4 程度ずれ、Validator(1e-6)の違反になる。それも結果として残し、許容誤差を 1e-8 に絞った
   pdlp-tight を並べる。OR-Tools の solver_params の入れ子の項目は点で区切って書く
   (例 termination_criteria.simple_optimality_criteria.eps_optimal_relative)。
+- wingopt.cp・wingopt.ls は整数・0-1 変数だけを扱う(連続変数を持つモデルは UNSUPPORTED)。wingopt.mip・
+  wingopt.lp は大域制約(all_different・element・no_overlap・cumulative など)を断る。大域制約を使う
+  定式化は別の定式化 ID(例 interval/cpsat・interval/wingopt)にし、全モデラーの MIP の定式化も必ず持つ。
+  wingopt.ls は最適性を示さず ls.iterations(既定 10 万回)で止まるので、実験では大きくして時間制限で止める。
+- makespan・色の数のように「全てがこの値以内」を表す目的は、出力にその値を持ち、Validator は制約
+  (completion・color_limit)で確かめ、目的項は出力の値を読む。暫定解で変数が緩くても、目的値の食い違いに
+  しない(出力から求め直すと、申告した目的値より小さくなる)。
 - Run.key() は設定と入力(ローダーが作ったデータ)のハッシュで、wingopt の commit を含まない。
   コードや wingopt の wheel を直しただけでは解き直されないので、--rerun(全て)か
   --rerun 'wingopt*'(方式の名前のパターン)を使う。just bench-issue は常に全て解き直す。

@@ -1,0 +1,55 @@
+# RCPSP(makespan の最小化)で、wingopt の CP・局所探索と、CP-SAT・MIP のソルバーを比べる(wingopt の依頼)。
+# 見たいこと:cumulative の伝播(今は必ず使う部分の山だけ)。
+# 大域制約の定式化(interval)は CP-SAT と wingopt だけが持つ。全ソルバーは MIP の定式化(time_indexed)で並べる。
+name: rcpsp_cp
+description: RCPSP(makespan の最小化)で、wingopt の CP・局所探索と CP-SAT・MIP のソルバーを大きさごとに比べる
+problem: rcpsp
+
+run:
+  timelimit: 60
+  timelimit_scope: total
+  threads: 1
+  seeds: [0, 1]
+  repeat: 1
+
+defaults:
+  constraints: [precedence, resource, completion]
+  objective:
+    - { makespan: 1 }
+
+instances:
+  - { name: j30, loader: random, params: { num_tasks: 30 } }
+  - { name: j60, loader: random, params: { num_tasks: 60 } }
+  - { name: j120, loader: random, params: { num_tasks: 120 } }
+
+variants:
+  # wingopt の CP(大域制約の定式化)。既定と、工夫を 1 つずつ切り替えたもの(../wingopt の cp/src/params.rs)
+  - { name: wingopt-cp, formulation: interval/wingopt, solver: wingopt.cp }
+  - { name: wingopt-cp-input-order, formulation: interval/wingopt, solver: wingopt.cp,
+      solver_params: { cp.variable_selection: input_order } }
+  - { name: wingopt-cp-first-fail, formulation: interval/wingopt, solver: wingopt.cp,
+      solver_params: { cp.variable_selection: first_fail } }
+  - { name: wingopt-cp-norestarts, formulation: interval/wingopt, solver: wingopt.cp,
+      solver_params: { cp.restarts: false } }
+  # wingopt の局所探索。最適性を示さないので、反復回数の上限を大きくして時間制限で止める
+  - { name: wingopt-ls, formulation: interval/wingopt, solver: wingopt.ls,
+      solver_params: { ls.iterations: 1000000000000 } }
+  - { name: wingopt-ls-noweighting, formulation: interval/wingopt, solver: wingopt.ls,
+      solver_params: { ls.iterations: 1000000000000, ls.weighting: false } }
+  # wingopt の MIP の定式化(線形制約だけ)を、MIP・CP・局所探索のエンジンで解く(LP は UNSUPPORTED)
+  - { name: wingopt-mip, formulation: time_indexed/wingopt, solver: wingopt.mip }
+  - { name: wingopt-cp-linear, formulation: time_indexed/wingopt, solver: wingopt.cp }
+  - { name: wingopt-ls-linear, formulation: time_indexed/wingopt, solver: wingopt.ls,
+      solver_params: { ls.iterations: 1000000000000 } }
+  - { name: wingopt-lp, formulation: time_indexed/wingopt, solver: wingopt.lp }
+  # CP-SAT(大域制約の定式化と、MIP の定式化)
+  - { name: cpsat, formulation: interval/cpsat, solver: cpsat }
+  - { name: cpsat-mip, formulation: time_indexed/cpsat, solver: cpsat }
+  # MIP のソルバー(LP 専用の GLOP・PDLP・CLP は UNSUPPORTED)
+  - { name: cbc, formulation: time_indexed/pulp, solver: cbc }
+  - { name: scip, formulation: time_indexed/pyscipopt, solver: scip }
+  - { name: highs, formulation: time_indexed/highspy, solver: highs }
+  - { name: glpk, formulation: time_indexed/glpk, solver: glpk }
+  - { name: glop, formulation: time_indexed/ortools, solver: glop }
+  - { name: pdlp, formulation: time_indexed/ortools, solver: pdlp }
+  - { name: clp, formulation: time_indexed/ortools, solver: clp }

@@ -1,0 +1,55 @@
+# ジョブショップ(makespan の最小化)で、wingopt の CP・局所探索と、CP-SAT・MIP のソルバーを比べる(wingopt の依頼)。
+# 見たいこと:no_overlap の伝播(今は 2 つずつの順序だけで edge finding が無い)。
+# 大域制約の定式化(interval)は CP-SAT と wingopt だけが持つ。全ソルバーは MIP の定式化(disjunctive)で並べる。
+name: job_shop_cp
+description: ジョブショップ(makespan の最小化)で、wingopt の CP・局所探索と CP-SAT・MIP のソルバーを大きさごとに比べる
+problem: job_shop
+
+run:
+  timelimit: 60
+  timelimit_scope: total
+  threads: 1
+  seeds: [0, 1]
+  repeat: 1
+
+defaults:
+  constraints: [precedence, no_overlap, completion]
+  objective:
+    - { makespan: 1 }
+
+instances:
+  - { name: 6x6, loader: random, params: { num_jobs: 6, num_machines: 6 } }
+  - { name: 8x8, loader: random, params: { num_jobs: 8, num_machines: 8 } }
+  - { name: 10x10, loader: random, params: { num_jobs: 10, num_machines: 10 } }
+
+variants:
+  # wingopt の CP(大域制約の定式化)。既定と、工夫を 1 つずつ切り替えたもの(../wingopt の cp/src/params.rs)
+  - { name: wingopt-cp, formulation: interval/wingopt, solver: wingopt.cp }
+  - { name: wingopt-cp-input-order, formulation: interval/wingopt, solver: wingopt.cp,
+      solver_params: { cp.variable_selection: input_order } }
+  - { name: wingopt-cp-first-fail, formulation: interval/wingopt, solver: wingopt.cp,
+      solver_params: { cp.variable_selection: first_fail } }
+  - { name: wingopt-cp-norestarts, formulation: interval/wingopt, solver: wingopt.cp,
+      solver_params: { cp.restarts: false } }
+  # wingopt の局所探索。最適性を示さないので、反復回数の上限を大きくして時間制限で止める
+  - { name: wingopt-ls, formulation: interval/wingopt, solver: wingopt.ls,
+      solver_params: { ls.iterations: 1000000000000 } }
+  - { name: wingopt-ls-noweighting, formulation: interval/wingopt, solver: wingopt.ls,
+      solver_params: { ls.iterations: 1000000000000, ls.weighting: false } }
+  # wingopt の MIP の定式化(線形制約だけ)を、MIP・CP・局所探索のエンジンで解く(LP は UNSUPPORTED)
+  - { name: wingopt-mip, formulation: disjunctive/wingopt, solver: wingopt.mip }
+  - { name: wingopt-cp-linear, formulation: disjunctive/wingopt, solver: wingopt.cp }
+  - { name: wingopt-ls-linear, formulation: disjunctive/wingopt, solver: wingopt.ls,
+      solver_params: { ls.iterations: 1000000000000 } }
+  - { name: wingopt-lp, formulation: disjunctive/wingopt, solver: wingopt.lp }
+  # CP-SAT(大域制約の定式化と、MIP の定式化)
+  - { name: cpsat, formulation: interval/cpsat, solver: cpsat }
+  - { name: cpsat-mip, formulation: disjunctive/cpsat, solver: cpsat }
+  # MIP のソルバー(LP 専用の GLOP・PDLP・CLP は UNSUPPORTED)
+  - { name: cbc, formulation: disjunctive/pulp, solver: cbc }
+  - { name: scip, formulation: disjunctive/pyscipopt, solver: scip }
+  - { name: highs, formulation: disjunctive/highspy, solver: highs }
+  - { name: glpk, formulation: disjunctive/glpk, solver: glpk }
+  - { name: glop, formulation: disjunctive/ortools, solver: glop }
+  - { name: pdlp, formulation: disjunctive/ortools, solver: pdlp }
+  - { name: clp, formulation: disjunctive/ortools, solver: clp }

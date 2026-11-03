@@ -1,0 +1,55 @@
+# グラフ彩色問題(色の数の最小化)で、wingopt の CP・局所探索と、CP-SAT・MIP のソルバーを比べる(wingopt の依頼)。
+# 見たいこと:最適化(目的の上限の締め方)と対称性。
+# 大域制約の定式化(color)は CP-SAT と wingopt だけが持つ。全ソルバーは MIP の定式化(assignment)で並べる。
+name: graph_coloring_cp
+description: グラフ彩色問題(色の数の最小化)で、wingopt の CP・局所探索と CP-SAT・MIP のソルバーを大きさごとに比べる
+problem: graph_coloring
+
+run:
+  timelimit: 60
+  timelimit_scope: total
+  threads: 1
+  seeds: [0, 1]
+  repeat: 1
+
+defaults:
+  constraints: [adjacent_differ, color_limit]
+  objective:
+    - { num_colors: 1 }
+
+instances:
+  - { name: v20, loader: random, params: { num_vertices: 20, density: 0.5 } }
+  - { name: v30, loader: random, params: { num_vertices: 30, density: 0.5 } }
+  - { name: v40, loader: random, params: { num_vertices: 40, density: 0.5 } }
+
+variants:
+  # wingopt の CP(大域制約の定式化)。既定と、工夫を 1 つずつ切り替えたもの(../wingopt の cp/src/params.rs)
+  - { name: wingopt-cp, formulation: color/wingopt, solver: wingopt.cp }
+  - { name: wingopt-cp-input-order, formulation: color/wingopt, solver: wingopt.cp,
+      solver_params: { cp.variable_selection: input_order } }
+  - { name: wingopt-cp-first-fail, formulation: color/wingopt, solver: wingopt.cp,
+      solver_params: { cp.variable_selection: first_fail } }
+  - { name: wingopt-cp-norestarts, formulation: color/wingopt, solver: wingopt.cp,
+      solver_params: { cp.restarts: false } }
+  # wingopt の局所探索。最適性を示さないので、反復回数の上限を大きくして時間制限で止める
+  - { name: wingopt-ls, formulation: color/wingopt, solver: wingopt.ls,
+      solver_params: { ls.iterations: 1000000000000 } }
+  - { name: wingopt-ls-noweighting, formulation: color/wingopt, solver: wingopt.ls,
+      solver_params: { ls.iterations: 1000000000000, ls.weighting: false } }
+  # wingopt の MIP の定式化(線形制約だけ)を、MIP・CP・局所探索のエンジンで解く(LP は UNSUPPORTED)
+  - { name: wingopt-mip, formulation: assignment/wingopt, solver: wingopt.mip }
+  - { name: wingopt-cp-linear, formulation: assignment/wingopt, solver: wingopt.cp }
+  - { name: wingopt-ls-linear, formulation: assignment/wingopt, solver: wingopt.ls,
+      solver_params: { ls.iterations: 1000000000000 } }
+  - { name: wingopt-lp, formulation: assignment/wingopt, solver: wingopt.lp }
+  # CP-SAT(大域制約の定式化と、MIP の定式化)
+  - { name: cpsat, formulation: color/cpsat, solver: cpsat }
+  - { name: cpsat-mip, formulation: assignment/cpsat, solver: cpsat }
+  # MIP のソルバー(LP 専用の GLOP・PDLP・CLP は UNSUPPORTED)
+  - { name: cbc, formulation: assignment/pulp, solver: cbc }
+  - { name: scip, formulation: assignment/pyscipopt, solver: scip }
+  - { name: highs, formulation: assignment/highspy, solver: highs }
+  - { name: glpk, formulation: assignment/glpk, solver: glpk }
+  - { name: glop, formulation: assignment/ortools, solver: glop }
+  - { name: pdlp, formulation: assignment/ortools, solver: pdlp }
+  - { name: clp, formulation: assignment/ortools, solver: clp }

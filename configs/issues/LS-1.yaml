@@ -1,0 +1,27 @@
+# 課題 LS-1(../wingopt/docs/issues.md):局所探索が、目的が定数の問題で解を見つけても止まらない・費用付きで解が悪い。
+# 返答の確かめ用(just bench-issue LS-1。数分)。n クイーン 8(費用 0)と費用付き 10 の列型を wingopt.ls で解く(反復の上限は既定の 10 万回)。
+name: issue_LS-1
+description: 課題 LS-1 の確かめ(局所探索が、目的が定数の問題で解を見つけても止まらない・費用付きで解が悪い)
+problem: n_queens
+
+run:
+  timelimit: 30
+  timelimit_scope: total
+  threads: 1
+  seeds: [0]
+  repeat: 1
+
+defaults:
+  constraints: [column, diagonal]
+  objective:
+    - { placement_cost: 1 }
+
+instances:
+  - { name: n8, loader: random, params: { n: 8 } }
+  - { name: cost-n10, loader: random, params: { n: 10, max_cost: 9 } }
+
+variants:
+  - { name: wingopt-ls, formulation: column/wingopt, solver: wingopt.ls }
+  - { name: wingopt-ls-noweighting, formulation: column/wingopt, solver: wingopt.ls,
+      solver_params: { ls.weighting: false } }
+  - { name: wingopt-cp, formulation: column/wingopt, solver: wingopt.cp }

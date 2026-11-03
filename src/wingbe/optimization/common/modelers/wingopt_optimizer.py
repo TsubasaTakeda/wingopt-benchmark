@@ -1,9 +1,11 @@
-"""wingopt のモデラー基底 WingoptOptimizer。wingopt.lp / wingopt.mip を NativeBackend で解く。
+"""wingopt のモデラー基底 WingoptOptimizer。wingopt.lp / mip / cp / ls を NativeBackend で解く。
 
 Model.build() の後は変更できないため、辞書式目的はレベルごとにモデルを作り直し、固定した目的を
 制約として足す(_prepare_next_level)。
 探索の途中経過は Log の events(incumbent・bound_update)から作る。
-work は LP の反復回数なので iteration に、MIP のノード数(nodes)は node に入れる。
+work(LP の反復回数・CP の伝播の手間・局所探索の反復回数)は iteration に、MIP・CP の探索の
+ノード数(nodes)は node に入れる。扱えない変数・制約(LP に整数変数、MIP に大域制約、CP・局所
+探索に連続変数)は UnsupportedError を UNSUPPORTED として残す。
 関連:optimizer_base.py、docs/design.md 3.5。
 """
 
@@ -88,17 +90,17 @@ class WingoptOptimizer[In: Any, Out: Any](StagedOptimizerBase[In, Out]):
         try:
             raw = NativeBackend(self.config.solver.value).solve(self.ir, config)
         except UnsupportedError as error:
-            # 例:wingopt.lp に整数変数(LP のエンジンは整数変数を扱えない)
+            # 例:wingopt.lp に整数変数、wingopt.mip に all_different、wingopt.cp に連続変数
             raise UnsupportedModelError(f"{self.config.solver}: {error}") from error
         self._append_log(raw)
         rows = [_row(event) for event in raw.get("events", []) if event["kind"].get("levels")]
         status = _STATUS[raw["status"]]
         solution = raw.get("solution")
-        # work は LP の反復回数(単体法のピボット・内点法の反復)
+        # work は LP の反復回数(単体法のピボット・内点法の反復)、CP の伝播の手間、局所探索の反復回数
         iterations = raw.get("work")
         solver_time = raw["run_info"]["solve_secs"]
         reason = raw.get("reason")
-        # 分枝限定法のノード数(wingopt.mip だけ)
+        # 探索のノード数(wingopt.mip の分枝限定法・wingopt.cp の探索)
         nodes = raw.get("nodes")
         if not status.has_solution or solution is None:
             return StageOutcome(
@@ -147,7 +149,7 @@ def _row(event: dict[str, Any]) -> LogRow:
         objective=level.get("value"),
         bound=level.get("bound"),
         iteration=event["work"],
-        # 分枝限定法のノード数(wingopt.mip のみ。LP のエンジンのイベントには無い)
+        # 探索のノード数(wingopt.mip・wingopt.cp のみ。LP・局所探索のイベントには無い)
         node=event.get("nodes"),
         source="callback",
     )

@@ -2,7 +2,8 @@
 - 制約・目的項の名前(_add_<名前>_constraint / _add_<名前>_objective)が Validator と一致する
 - 全問題が全モデラーの定式化を持つ
 - 小さなインスタンスを全ソルバーで解き、最適で、Validator を通り、目的値の再計算が一致する
-  (LP 専用のソルバーが整数変数を断る UNSUPPORTED は正しい結果として認める)
+  (LP 専用のソルバーが整数変数を、CP・局所探索が連続変数を、MIP が大域制約を断る UNSUPPORTED は
+  正しい結果として認める。局所探索は最適性を示さないので、解が検証を通ることだけを確かめる)
 """
 
 from __future__ import annotations
@@ -47,9 +48,32 @@ SMALL: dict[str, tuple[dict[str, Any], tuple[ObjectiveLevel, ...]]] = {
         {"num_products": 3, "num_periods": 5},
         ({"setup_cost": 1.0, "holding_cost": 1.0},),
     ),
+    "n_queens": ({"n": 6, "max_cost": 9}, ({"placement_cost": 1.0},)),
+    "graph_coloring": ({"num_vertices": 10, "density": 0.4}, ({"num_colors": 1.0},)),
+    "rcpsp": ({"num_tasks": 8, "num_resources": 2, "max_duration": 5}, ({"makespan": 1.0},)),
+    "job_shop": (
+        {"num_jobs": 3, "num_machines": 3, "max_duration": 9},
+        ({"makespan": 1.0},),
+    ),
 }
 # LP 専用のソルバー(整数変数を持つモデルでは UNSUPPORTED になるのが正しい)
 LP_ONLY = {SolverName.WINGOPT_LP, SolverName.GLOP, SolverName.PDLP, SolverName.CLP}
+# 整数・0-1 変数だけを扱うソルバー(連続変数を持つモデルでは UNSUPPORTED になるのが正しい)
+INTEGER_ONLY = {SolverName.WINGOPT_CP, SolverName.WINGOPT_LS}
+# 線形制約だけを扱う MIP のソルバー(大域制約を持つモデルでは UNSUPPORTED になるのが正しい)
+LINEAR_ONLY = {SolverName.WINGOPT_MIP}
+# wingopt が断るときの理由に出る、大域制約・論理制約・スケジューリングの名前
+GLOBAL_CONSTRAINTS = (
+    "all_different",
+    "element",
+    "table",
+    "節",
+    "指示制約",
+    "no_overlap",
+    "cumulative",
+)
+# 最適性を示さないソルバー(局所探索)。見つけた解が検証を通ることだけを確かめる
+HEURISTIC = {SolverName.WINGOPT_LS}
 # 近似解を返すソルバー。PDLP は一次法で精度が 1e-4 程度のため、Validator の許容誤差(1e-6)の
 # 違反は起こりうる(ベンチの結果では違反として残す)。ここでは目的値の再計算の一致だけを確かめる
 APPROXIMATE = {SolverName.PDLP}
@@ -118,10 +142,14 @@ def test_small_instance_is_solved_and_validated(
     if result.log.status == OptimizationStatus.UNAVAILABLE:
         pytest.skip(result.log.reason or "")
     if result.log.status == OptimizationStatus.UNSUPPORTED:
-        # LP 専用のソルバーが整数変数を断る、またはそのモデラーで表せない定式化なら正しい
-        assert solver in LP_ONLY or formulation.unsupported is not None, result.log.reason
+        assert is_expected_refusal(solver, formulation, result.log.reason or ""), result.log.reason
         return
-    assert result.log.status.is_optimal, result.log.reason
+    if solver in HEURISTIC:
+        if not result.log.status.has_solution:
+            # 局所探索が解を見つけないのは定式化の誤りではない(ベンチでは NOT_FOUND として残す)
+            pytest.skip(f"局所探索が実行可能解を見つけなかった({result.log.status.value})")
+    else:
+        assert result.log.status.is_optimal, result.log.reason
     assert result.validation is not None
     if solver in APPROXIMATE:
         assert not result.validation.objective_mismatches, result.validation
@@ -129,3 +157,14 @@ def test_small_instance_is_solved_and_validated(
         assert result.validation.ok, result.validation
     assert set(result.log.objective_terms) == {name for level in objective for name in level}
     assert all(s.solver_time_sec is not None for s in result.log.stages)
+
+
+def is_expected_refusal(solver: SolverName, formulation: Formulation, reason: str) -> bool:
+    """UNSUPPORTED が正しい組み合わせか(ソルバーが扱えない変数・制約を持つモデル)。"""
+    if formulation.unsupported is not None or solver in LP_ONLY:
+        return True
+    if solver in INTEGER_ONLY:
+        return "連続変数" in reason or any(name in reason for name in GLOBAL_CONSTRAINTS)
+    if solver in LINEAR_ONLY:
+        return any(name in reason for name in GLOBAL_CONSTRAINTS)
+    return False

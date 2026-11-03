@@ -21,6 +21,9 @@ class SolverName(StrEnum):
     CPSAT = "cpsat"
     WINGOPT_LP = "wingopt.lp"
     WINGOPT_MIP = "wingopt.mip"
+    # wingopt の CP(伝播と深さ優先の探索)と局所探索。整数・0-1 変数だけを扱う
+    WINGOPT_CP = "wingopt.cp"
+    WINGOPT_LS = "wingopt.ls"
     HIGHS = "highs"
     GLPK = "glpk"
     # OR-Tools の LP ソルバー(pywraplp 経由):GLOP(単体法)・PDLP(一次法)・CLP(Clp を直接)
@@ -47,7 +50,14 @@ MODELER_SOLVERS: dict[ModelerName, frozenset[SolverName]] = {
     ModelerName.PULP: frozenset({SolverName.CBC}),
     ModelerName.PYSCIPOPT: frozenset({SolverName.SCIP}),
     ModelerName.CPSAT: frozenset({SolverName.CPSAT}),
-    ModelerName.WINGOPT: frozenset({SolverName.WINGOPT_LP, SolverName.WINGOPT_MIP}),
+    ModelerName.WINGOPT: frozenset(
+        {
+            SolverName.WINGOPT_LP,
+            SolverName.WINGOPT_MIP,
+            SolverName.WINGOPT_CP,
+            SolverName.WINGOPT_LS,
+        }
+    ),
     ModelerName.HIGHSPY: frozenset({SolverName.HIGHS}),
     ModelerName.ORTOOLS: frozenset({SolverName.GLOP, SolverName.PDLP, SolverName.CLP}),
     ModelerName.GLPK: frozenset({SolverName.GLPK}),

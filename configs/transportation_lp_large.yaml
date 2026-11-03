@@ -50,6 +50,11 @@ variants:
       solver_params: { lp.presolve.parallel_rows: false } }
   - { name: wingopt-ipm-noparallel-rows, formulation: route/wingopt, solver: wingopt.lp,
       solver_params: { lp.algorithm: ipm, lp.presolve.parallel_rows: false } }
+  # wingopt c6f2cca の CP・局所探索のエンジン(整数・0-1 変数だけ。連続変数を持つモデルは UNSUPPORTED)。
+  # 局所探索は最適性を示さないので、反復回数の上限を大きくして時間制限で止める
+  - { name: wingopt-cp, formulation: route/wingopt, solver: wingopt.cp }
+  - { name: wingopt-ls, formulation: route/wingopt, solver: wingopt.ls,
+      solver_params: { ls.iterations: 1000000000000 } }
   # 単体法
   - { name: cbc, formulation: route/pulp, solver: cbc }
   - { name: clp, formulation: route/ortools, solver: clp }
