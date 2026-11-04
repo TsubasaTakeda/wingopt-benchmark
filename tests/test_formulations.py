@@ -55,6 +55,10 @@ SMALL: dict[str, tuple[dict[str, Any], tuple[ObjectiveLevel, ...]]] = {
         {"num_jobs": 3, "num_machines": 3, "max_duration": 9},
         ({"makespan": 1.0},),
     ),
+    "shift_scheduling": (
+        {"num_members": 4, "num_days": 7, "max_consecutive_work": 3, "min_rest_days": 2},
+        ({"labor_cost": 1.0, "preference_violation": 50.0}, {"fairness_workload": 1.0}),
+    ),
 }
 # LP 専用のソルバー(整数変数を持つモデルでは UNSUPPORTED になるのが正しい)
 LP_ONLY = {SolverName.WINGOPT_LP, SolverName.GLOP, SolverName.PDLP, SolverName.CLP}

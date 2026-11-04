@@ -1,0 +1,246 @@
+# シフト計画問題で、制約の候補を 1 つずつ足し(c1〜c7)、続けて目的項の候補を 1 つずつ足して(o1〜o5)、
+# どの候補が探索を遅くするかを比べる。方式の名前は <ソルバー>-<段>。大きさは既定の構成が数秒で解けるもの
+# (既定が時間切れになる大きさでは、候補を足しても差が出ない)。
+name: shift_scheduling_constraints
+description: シフト計画問題で制約・目的項の候補を 1 つずつ足し、どの候補が探索を遅くするかを MIP・CP のソルバーで比べる
+problem: shift_scheduling
+
+run:
+  timelimit: 30
+  timelimit_scope: total
+  threads: 1
+  seeds: [0]
+  repeat: 1
+
+defaults:
+  constraints: [coverage, unavailable, max_consecutive_work, min_rest_days]
+  objective:
+    - { labor_cost: 1, preference_violation: 50 }
+    - { fairness_workload: 1 }
+
+instances:
+  - { name: 8x14, loader: random, params: { num_members: 8, num_days: 14, num_roles: 2, num_shift_types: 2 } }
+
+variants:
+  # c1-base:制約 coverage, unavailable を足す(目的は既定)
+  - { name: wingopt-c1-base, formulation: daily_assignment/wingopt, solver: wingopt.mip,
+      constraints: [coverage, unavailable] }
+  - { name: wingopt-cp-c1-base, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable] }
+  - { name: cbc-c1-base, formulation: daily_assignment/pulp, solver: cbc,
+      constraints: [coverage, unavailable] }
+  - { name: scip-c1-base, formulation: daily_assignment/pyscipopt, solver: scip,
+      constraints: [coverage, unavailable] }
+  - { name: highs-c1-base, formulation: daily_assignment/highspy, solver: highs,
+      constraints: [coverage, unavailable] }
+  - { name: glpk-c1-base, formulation: daily_assignment/glpk, solver: glpk,
+      constraints: [coverage, unavailable] }
+  - { name: cpsat-c1-base, formulation: daily_assignment/cpsat, solver: cpsat,
+      constraints: [coverage, unavailable] }
+  # c2-consecutive:制約 max_consecutive_work を足す(目的は既定)
+  - { name: wingopt-c2-consecutive, formulation: daily_assignment/wingopt, solver: wingopt.mip,
+      constraints: [coverage, unavailable, max_consecutive_work] }
+  - { name: wingopt-cp-c2-consecutive, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work] }
+  - { name: cbc-c2-consecutive, formulation: daily_assignment/pulp, solver: cbc,
+      constraints: [coverage, unavailable, max_consecutive_work] }
+  - { name: scip-c2-consecutive, formulation: daily_assignment/pyscipopt, solver: scip,
+      constraints: [coverage, unavailable, max_consecutive_work] }
+  - { name: highs-c2-consecutive, formulation: daily_assignment/highspy, solver: highs,
+      constraints: [coverage, unavailable, max_consecutive_work] }
+  - { name: glpk-c2-consecutive, formulation: daily_assignment/glpk, solver: glpk,
+      constraints: [coverage, unavailable, max_consecutive_work] }
+  - { name: cpsat-c2-consecutive, formulation: daily_assignment/cpsat, solver: cpsat,
+      constraints: [coverage, unavailable, max_consecutive_work] }
+  # c3-rest-days:制約 min_rest_days を足す(目的は既定)
+  - { name: wingopt-c3-rest-days, formulation: daily_assignment/wingopt, solver: wingopt.mip,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days] }
+  - { name: wingopt-cp-c3-rest-days, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days] }
+  - { name: cbc-c3-rest-days, formulation: daily_assignment/pulp, solver: cbc,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days] }
+  - { name: scip-c3-rest-days, formulation: daily_assignment/pyscipopt, solver: scip,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days] }
+  - { name: highs-c3-rest-days, formulation: daily_assignment/highspy, solver: highs,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days] }
+  - { name: glpk-c3-rest-days, formulation: daily_assignment/glpk, solver: glpk,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days] }
+  - { name: cpsat-c3-rest-days, formulation: daily_assignment/cpsat, solver: cpsat,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days] }
+  # c4-forbidden-pair:制約 forbidden_pair を足す(目的は既定)
+  - { name: wingopt-c4-forbidden-pair, formulation: daily_assignment/wingopt, solver: wingopt.mip,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair] }
+  - { name: wingopt-cp-c4-forbidden-pair, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair] }
+  - { name: cbc-c4-forbidden-pair, formulation: daily_assignment/pulp, solver: cbc,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair] }
+  - { name: scip-c4-forbidden-pair, formulation: daily_assignment/pyscipopt, solver: scip,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair] }
+  - { name: highs-c4-forbidden-pair, formulation: daily_assignment/highspy, solver: highs,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair] }
+  - { name: glpk-c4-forbidden-pair, formulation: daily_assignment/glpk, solver: glpk,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair] }
+  - { name: cpsat-c4-forbidden-pair, formulation: daily_assignment/cpsat, solver: cpsat,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair] }
+  # c5-rest-interval:制約 rest_interval を足す(目的は既定)
+  - { name: wingopt-c5-rest-interval, formulation: daily_assignment/wingopt, solver: wingopt.mip,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval] }
+  - { name: wingopt-cp-c5-rest-interval, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval] }
+  - { name: cbc-c5-rest-interval, formulation: daily_assignment/pulp, solver: cbc,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval] }
+  - { name: scip-c5-rest-interval, formulation: daily_assignment/pyscipopt, solver: scip,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval] }
+  - { name: highs-c5-rest-interval, formulation: daily_assignment/highspy, solver: highs,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval] }
+  - { name: glpk-c5-rest-interval, formulation: daily_assignment/glpk, solver: glpk,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval] }
+  - { name: cpsat-c5-rest-interval, formulation: daily_assignment/cpsat, solver: cpsat,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval] }
+  # c6-work-range:制約 monthly_work_range を足す(目的は既定)
+  - { name: wingopt-c6-work-range, formulation: daily_assignment/wingopt, solver: wingopt.mip,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range] }
+  - { name: wingopt-cp-c6-work-range, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range] }
+  - { name: cbc-c6-work-range, formulation: daily_assignment/pulp, solver: cbc,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range] }
+  - { name: scip-c6-work-range, formulation: daily_assignment/pyscipopt, solver: scip,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range] }
+  - { name: highs-c6-work-range, formulation: daily_assignment/highspy, solver: highs,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range] }
+  - { name: glpk-c6-work-range, formulation: daily_assignment/glpk, solver: glpk,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range] }
+  - { name: cpsat-c6-work-range, formulation: daily_assignment/cpsat, solver: cpsat,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range] }
+  # c7-locked:制約 locked_assignment を足す(目的は既定)
+  - { name: wingopt-c7-locked, formulation: daily_assignment/wingopt, solver: wingopt.mip,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment] }
+  - { name: wingopt-cp-c7-locked, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment] }
+  - { name: cbc-c7-locked, formulation: daily_assignment/pulp, solver: cbc,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment] }
+  - { name: scip-c7-locked, formulation: daily_assignment/pyscipopt, solver: scip,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment] }
+  - { name: highs-c7-locked, formulation: daily_assignment/highspy, solver: highs,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment] }
+  - { name: glpk-c7-locked, formulation: daily_assignment/glpk, solver: glpk,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment] }
+  - { name: cpsat-c7-locked, formulation: daily_assignment/cpsat, solver: cpsat,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment] }
+  # o1-pattern:全ての制約の上に、目的項 pattern_penalty をレベル 1 に足す
+  - { name: wingopt-o1-pattern, formulation: daily_assignment/wingopt, solver: wingopt.mip,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10 }, { fairness_workload: 1 }] }
+  - { name: wingopt-cp-o1-pattern, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10 }, { fairness_workload: 1 }] }
+  - { name: cbc-o1-pattern, formulation: daily_assignment/pulp, solver: cbc,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10 }, { fairness_workload: 1 }] }
+  - { name: scip-o1-pattern, formulation: daily_assignment/pyscipopt, solver: scip,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10 }, { fairness_workload: 1 }] }
+  - { name: highs-o1-pattern, formulation: daily_assignment/highspy, solver: highs,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10 }, { fairness_workload: 1 }] }
+  - { name: glpk-o1-pattern, formulation: daily_assignment/glpk, solver: glpk,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10 }, { fairness_workload: 1 }] }
+  - { name: cpsat-o1-pattern, formulation: daily_assignment/cpsat, solver: cpsat,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10 }, { fairness_workload: 1 }] }
+  # o2-preferred-pair:全ての制約の上に、目的項 preferred_pair をレベル 1 に足す
+  - { name: wingopt-o2-preferred-pair, formulation: daily_assignment/wingopt, solver: wingopt.mip,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10 }, { fairness_workload: 1 }] }
+  - { name: wingopt-cp-o2-preferred-pair, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10 }, { fairness_workload: 1 }] }
+  - { name: cbc-o2-preferred-pair, formulation: daily_assignment/pulp, solver: cbc,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10 }, { fairness_workload: 1 }] }
+  - { name: scip-o2-preferred-pair, formulation: daily_assignment/pyscipopt, solver: scip,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10 }, { fairness_workload: 1 }] }
+  - { name: highs-o2-preferred-pair, formulation: daily_assignment/highspy, solver: highs,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10 }, { fairness_workload: 1 }] }
+  - { name: glpk-o2-preferred-pair, formulation: daily_assignment/glpk, solver: glpk,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10 }, { fairness_workload: 1 }] }
+  - { name: cpsat-o2-preferred-pair, formulation: daily_assignment/cpsat, solver: cpsat,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10 }, { fairness_workload: 1 }] }
+  # o3-overstaffing:全ての制約の上に、目的項 overstaffing_penalty をレベル 1 に足す
+  - { name: wingopt-o3-overstaffing, formulation: daily_assignment/wingopt, solver: wingopt.mip,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5 }, { fairness_workload: 1 }] }
+  - { name: wingopt-cp-o3-overstaffing, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5 }, { fairness_workload: 1 }] }
+  - { name: cbc-o3-overstaffing, formulation: daily_assignment/pulp, solver: cbc,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5 }, { fairness_workload: 1 }] }
+  - { name: scip-o3-overstaffing, formulation: daily_assignment/pyscipopt, solver: scip,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5 }, { fairness_workload: 1 }] }
+  - { name: highs-o3-overstaffing, formulation: daily_assignment/highspy, solver: highs,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5 }, { fairness_workload: 1 }] }
+  - { name: glpk-o3-overstaffing, formulation: daily_assignment/glpk, solver: glpk,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5 }, { fairness_workload: 1 }] }
+  - { name: cpsat-o3-overstaffing, formulation: daily_assignment/cpsat, solver: cpsat,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5 }, { fairness_workload: 1 }] }
+  # o4-deviation:全ての制約の上に、目的項 schedule_deviation をレベル 1 に足す
+  - { name: wingopt-o4-deviation, formulation: daily_assignment/wingopt, solver: wingopt.mip,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1 }] }
+  - { name: wingopt-cp-o4-deviation, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1 }] }
+  - { name: cbc-o4-deviation, formulation: daily_assignment/pulp, solver: cbc,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1 }] }
+  - { name: scip-o4-deviation, formulation: daily_assignment/pyscipopt, solver: scip,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1 }] }
+  - { name: highs-o4-deviation, formulation: daily_assignment/highspy, solver: highs,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1 }] }
+  - { name: glpk-o4-deviation, formulation: daily_assignment/glpk, solver: glpk,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1 }] }
+  - { name: cpsat-o4-deviation, formulation: daily_assignment/cpsat, solver: cpsat,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1 }] }
+  # o5-shift-fairness:全ての制約の上に、目的項 fairness_shift_type をレベル 2 に足す
+  - { name: wingopt-o5-shift-fairness, formulation: daily_assignment/wingopt, solver: wingopt.mip,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1, fairness_shift_type: 1 }] }
+  - { name: wingopt-cp-o5-shift-fairness, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1, fairness_shift_type: 1 }] }
+  - { name: cbc-o5-shift-fairness, formulation: daily_assignment/pulp, solver: cbc,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1, fairness_shift_type: 1 }] }
+  - { name: scip-o5-shift-fairness, formulation: daily_assignment/pyscipopt, solver: scip,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1, fairness_shift_type: 1 }] }
+  - { name: highs-o5-shift-fairness, formulation: daily_assignment/highspy, solver: highs,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1, fairness_shift_type: 1 }] }
+  - { name: glpk-o5-shift-fairness, formulation: daily_assignment/glpk, solver: glpk,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1, fairness_shift_type: 1 }] }
+  - { name: cpsat-o5-shift-fairness, formulation: daily_assignment/cpsat, solver: cpsat,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1, fairness_shift_type: 1 }] }
+  # 局所探索と LP 専用のソルバーは、既定の構成だけ(LP 専用は UNSUPPORTED)
+  - { name: wingopt-ls, formulation: daily_assignment/wingopt, solver: wingopt.ls,
+      solver_params: { ls.iterations: 1000000000000 } }
+  - { name: wingopt-lp, formulation: daily_assignment/wingopt, solver: wingopt.lp }
+  - { name: glop, formulation: daily_assignment/ortools, solver: glop }
+  - { name: pdlp, formulation: daily_assignment/ortools, solver: pdlp }
+  - { name: clp, formulation: daily_assignment/ortools, solver: clp }

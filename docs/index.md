@@ -46,6 +46,7 @@ flowchart LR
 | グラフ彩色問題 | ≠(色型)と 0-1 の MIP(対称性が強い) | [graph_coloring.md](problems/graph_coloring.md) |
 | ジョブショップ | no_overlap(区間型)と大きな M の MIP | [job_shop.md](problems/job_shop.md) |
 | RCPSP | cumulative(区間型)と時刻添字の MIP | [rcpsp.md](problems/rcpsp.md) |
+| シフト計画問題 | 純粋な 0-1 の MIP(割当+候補の多いハード制約・辞書式目的) | [shift_scheduling.md](problems/shift_scheduling.md) |
 
 ## 使い方
 

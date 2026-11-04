@@ -1,0 +1,49 @@
+# シフト計画問題のタイトネス(必要人数 ÷ 基準のシフト表の出勤者数)を 0.6〜1.0 で振り、全ソルバーを比べる。
+# 見たいこと:1 に近いほど実行可能解が少なくなるときの、最初の解を見つける速さと解けた数。
+name: shift_scheduling_tightness
+description: シフト計画問題のタイトネスを 0.6〜1.0 で振り、実行可能解を見つける速さと解けた数を全ソルバーで比べる
+problem: shift_scheduling
+
+run:
+  timelimit: 30
+  timelimit_scope: total
+  threads: 1
+  seeds: [0, 1]
+  repeat: 1
+
+defaults:
+  constraints: [coverage, unavailable, max_consecutive_work, min_rest_days]
+  objective:
+    - { labor_cost: 1, preference_violation: 50 }
+    - { fairness_workload: 1 }
+
+instances:
+  - { name: t60, loader: random, params: { num_members: 12, num_days: 28, tightness: 0.6, num_roles: 2, num_shift_types: 2 } }
+  - { name: t80, loader: random, params: { num_members: 12, num_days: 28, tightness: 0.8, num_roles: 2, num_shift_types: 2 } }
+  - { name: t90, loader: random, params: { num_members: 12, num_days: 28, tightness: 0.9, num_roles: 2, num_shift_types: 2 } }
+  - { name: t100, loader: random, params: { num_members: 12, num_days: 28, tightness: 1.0, num_roles: 2, num_shift_types: 2 } }
+
+variants:
+  # wingopt:MIP の既定と分枝の選び方(既定 auto は reliability。ADR 0030)
+  - { name: wingopt, formulation: daily_assignment/wingopt, solver: wingopt.mip }
+  - { name: wingopt-pseudocost, formulation: daily_assignment/wingopt, solver: wingopt.mip,
+      solver_params: { mip.branching: pseudocost } }
+  - { name: wingopt-most-fractional, formulation: daily_assignment/wingopt, solver: wingopt.mip,
+      solver_params: { mip.branching: most_fractional } }
+  - { name: wingopt-lp, formulation: daily_assignment/wingopt, solver: wingopt.lp }
+  # wingopt の CP・局所探索(線形制約と 0-1・整数変数だけなので、同じ定式化を解ける)。
+  # 局所探索は最適性を示さないので、反復回数の上限を大きくして時間制限で止める
+  - { name: wingopt-cp, formulation: daily_assignment/wingopt, solver: wingopt.cp }
+  - { name: wingopt-cp-norestarts, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      solver_params: { cp.restarts: false } }
+  - { name: wingopt-ls, formulation: daily_assignment/wingopt, solver: wingopt.ls,
+      solver_params: { ls.iterations: 1000000000000 } }
+  # 他のソルバー(LP 専用の GLOP・PDLP・CLP は UNSUPPORTED)
+  - { name: cbc, formulation: daily_assignment/pulp, solver: cbc }
+  - { name: scip, formulation: daily_assignment/pyscipopt, solver: scip }
+  - { name: highs, formulation: daily_assignment/highspy, solver: highs }
+  - { name: glpk, formulation: daily_assignment/glpk, solver: glpk }
+  - { name: cpsat, formulation: daily_assignment/cpsat, solver: cpsat }
+  - { name: glop, formulation: daily_assignment/ortools, solver: glop }
+  - { name: pdlp, formulation: daily_assignment/ortools, solver: pdlp }
+  - { name: clp, formulation: daily_assignment/ortools, solver: clp }

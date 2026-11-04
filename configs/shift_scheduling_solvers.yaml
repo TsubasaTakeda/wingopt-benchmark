@@ -1,0 +1,60 @@
+# シフト計画問題の既定の構成(10 名・30 日・役職 3)で全ソルバーを比べ、候補のオン・オフの効き方も見る
+# (docs/problems/shift_scheduling.md の YAML の例)。
+name: shift_scheduling_solvers
+description: シフト計画問題の既定の構成での全ソルバー比較と、候補のオン・オフ(公平性を外す・制約を足す)による比較
+problem: shift_scheduling
+
+run:
+  timelimit: 30
+  timelimit_scope: total
+  threads: 1
+  seeds: [0, 1, 2]
+  repeat: 1
+
+defaults:
+  constraints: [coverage, unavailable, max_consecutive_work, min_rest_days]
+  objective:
+    - { labor_cost: 1, preference_violation: 50 }
+    - { fairness_workload: 1 }
+
+instances:
+  - { name: 10x30, loader: random, params: { num_members: 10, num_days: 30, num_roles: 3, num_shift_types: 2, tightness: 0.9 } }
+
+variants:
+  # wingopt:MIP の既定と分枝の選び方(既定 auto は reliability。ADR 0030)
+  - { name: wingopt, formulation: daily_assignment/wingopt, solver: wingopt.mip }
+  - { name: wingopt-pseudocost, formulation: daily_assignment/wingopt, solver: wingopt.mip,
+      solver_params: { mip.branching: pseudocost } }
+  - { name: wingopt-most-fractional, formulation: daily_assignment/wingopt, solver: wingopt.mip,
+      solver_params: { mip.branching: most_fractional } }
+  - { name: wingopt-lp, formulation: daily_assignment/wingopt, solver: wingopt.lp }
+  # wingopt の CP・局所探索(線形制約と 0-1・整数変数だけなので、同じ定式化を解ける)。
+  # 局所探索は最適性を示さないので、反復回数の上限を大きくして時間制限で止める
+  - { name: wingopt-cp, formulation: daily_assignment/wingopt, solver: wingopt.cp }
+  - { name: wingopt-cp-norestarts, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      solver_params: { cp.restarts: false } }
+  - { name: wingopt-ls, formulation: daily_assignment/wingopt, solver: wingopt.ls,
+      solver_params: { ls.iterations: 1000000000000 } }
+  # 他のソルバー(LP 専用の GLOP・PDLP・CLP は UNSUPPORTED)
+  - { name: cbc, formulation: daily_assignment/pulp, solver: cbc }
+  - { name: scip, formulation: daily_assignment/pyscipopt, solver: scip }
+  - { name: highs, formulation: daily_assignment/highspy, solver: highs }
+  - { name: glpk, formulation: daily_assignment/glpk, solver: glpk }
+  - { name: cpsat, formulation: daily_assignment/cpsat, solver: cpsat }
+  - { name: glop, formulation: daily_assignment/ortools, solver: glop }
+  - { name: pdlp, formulation: daily_assignment/ortools, solver: pdlp }
+  - { name: clp, formulation: daily_assignment/ortools, solver: clp }
+  # 公平性(レベル 2)を外し、代わりに過剰人員のペナルティをレベル 1 に足す
+  - { name: wingopt-no-fairness, formulation: daily_assignment/wingopt, solver: wingopt.mip,
+      objective: [{ labor_cost: 1, preference_violation: 50, overstaffing_penalty: 5 }] }
+  - { name: cpsat-no-fairness, formulation: daily_assignment/cpsat, solver: cpsat,
+      objective: [{ labor_cost: 1, preference_violation: 50, overstaffing_penalty: 5 }] }
+  - { name: highs-no-fairness, formulation: daily_assignment/highspy, solver: highs,
+      objective: [{ labor_cost: 1, preference_violation: 50, overstaffing_penalty: 5 }] }
+  # NG ペア・勤務間インターバルも足した厳しい版
+  - { name: wingopt-strict, formulation: daily_assignment/wingopt, solver: wingopt.mip,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval] }
+  - { name: cpsat-strict, formulation: daily_assignment/cpsat, solver: cpsat,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval] }
+  - { name: highs-strict, formulation: daily_assignment/highspy, solver: highs,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval] }
