@@ -34,6 +34,9 @@ variants:
   # no_overlap の伝播を 2 つずつの比較だけにしたもの(既定は edge finding。ADR 0031)
   - { name: wingopt-cp-pairwise, formulation: interval/wingopt, solver: wingopt.cp,
       solver_params: { cp.no_overlap: pairwise } }
+  # 順序の 0-1 変数で先に分ける探索(既定 on。ADR 0032)を切ったもの
+  - { name: wingopt-cp-noprecedence, formulation: interval/wingopt, solver: wingopt.cp,
+      solver_params: { cp.precedence_branching: false } }
   # wingopt の局所探索。最適性を示さないので、反復回数の上限を大きくして時間制限で止める
   - { name: wingopt-ls, formulation: interval/wingopt, solver: wingopt.ls,
       solver_params: { ls.iterations: 1000000000000 } }

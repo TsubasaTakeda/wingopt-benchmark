@@ -31,6 +31,11 @@ variants:
       solver_params: { cp.variable_selection: first_fail } }
   - { name: wingopt-cp-norestarts, formulation: color/wingopt, solver: wingopt.cp,
       solver_params: { cp.restarts: false } }
+  # 値の選び方(既定 lower)と all_different の伝播の強さ(既定 forward_checking。ADR 0033)
+  - { name: wingopt-cp-middle, formulation: color/wingopt, solver: wingopt.cp,
+      solver_params: { cp.value_selection: middle } }
+  - { name: wingopt-cp-hall, formulation: color/wingopt, solver: wingopt.cp,
+      solver_params: { cp.all_different: hall_intervals } }
   # wingopt の局所探索。最適性を示さないので、反復回数の上限を大きくして時間制限で止める
   - { name: wingopt-ls, formulation: color/wingopt, solver: wingopt.ls,
       solver_params: { ls.iterations: 1000000000000 } }

@@ -32,6 +32,11 @@ variants:
       solver_params: { cp.variable_selection: first_fail } }
   - { name: wingopt-cp-norestarts, formulation: column/wingopt, solver: wingopt.cp,
       solver_params: { cp.restarts: false } }
+  # 値の選び方(既定 lower)と all_different の伝播の強さ(既定 forward_checking。ADR 0033)
+  - { name: wingopt-cp-middle, formulation: column/wingopt, solver: wingopt.cp,
+      solver_params: { cp.value_selection: middle } }
+  - { name: wingopt-cp-hall, formulation: column/wingopt, solver: wingopt.cp,
+      solver_params: { cp.all_different: hall_intervals } }
   # wingopt の局所探索。最適性を示さないので、反復回数の上限を大きくして時間制限で止める
   - { name: wingopt-ls, formulation: column/wingopt, solver: wingopt.ls,
       solver_params: { ls.iterations: 1000000000000 } }
@@ -45,6 +50,9 @@ variants:
   # 分枝変数の選び方(既定 auto は reliability。ADR 0030)
   - { name: wingopt-mip-pseudocost, formulation: binary/wingopt, solver: wingopt.mip,
       solver_params: { mip.branching: pseudocost } }
+  # 飛び込み(既定 on。ADR 0034)を切ったもの
+  - { name: wingopt-mip-nodiving, formulation: binary/wingopt, solver: wingopt.mip,
+      solver_params: { mip.diving: false } }
   - { name: wingopt-cp-linear, formulation: binary/wingopt, solver: wingopt.cp }
   - { name: wingopt-ls-linear, formulation: binary/wingopt, solver: wingopt.ls,
       solver_params: { ls.iterations: 1000000000000 } }

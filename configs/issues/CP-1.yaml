@@ -17,6 +17,7 @@ defaults:
     - { placement_cost: 1 }
 
 instances:
+  - { name: n50, loader: random, params: { n: 50 } }
   - { name: n100, loader: random, params: { n: 100 } }
   - { name: n200, loader: random, params: { n: 200 } }
 
@@ -24,6 +25,11 @@ variants:
   - { name: wingopt-cp, formulation: column/wingopt, solver: wingopt.cp }
   - { name: wingopt-cp-first-fail, formulation: column/wingopt, solver: wingopt.cp,
       solver_params: { cp.variable_selection: first_fail } }
+  # 値の選び方(cp.value_selection)と all_different の伝播の強さ(cp.all_different。ADR 0033)
+  - { name: wingopt-cp-middle, formulation: column/wingopt, solver: wingopt.cp,
+      solver_params: { cp.value_selection: middle } }
+  - { name: wingopt-cp-hall, formulation: column/wingopt, solver: wingopt.cp,
+      solver_params: { cp.all_different: hall_intervals } }
   - { name: wingopt-ls, formulation: column/wingopt, solver: wingopt.ls,
       solver_params: { ls.iterations: 1000000000000 } }
   - { name: cpsat, formulation: column/cpsat, solver: cpsat }

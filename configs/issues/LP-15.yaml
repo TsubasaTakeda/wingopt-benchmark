@@ -1,0 +1,29 @@
+# 課題 LP-15(../wingopt/docs/issues.md):RCPSP の時刻添字型で、根の LP の双対単体法が停滞する(MIP-11 から分けた)。
+# 返答の確かめ用(just bench-issue LP-15。数分)。RCPSP 30・60 タスクの時刻添字型を、wingopt.mip(既定・スケーリングなし・飛び込みなし)と HiGHS で解く。
+name: issue_LP-15
+description: 課題 LP-15 の確かめ(RCPSP の時刻添字型で根の LP が停滞する)
+problem: rcpsp
+
+run:
+  timelimit: 60
+  timelimit_scope: total
+  threads: 1
+  seeds: [0, 1]
+  repeat: 1
+
+defaults:
+  constraints: [precedence, resource, completion]
+  objective:
+    - { makespan: 1 }
+
+instances:
+  - { name: j30, loader: random, params: { num_tasks: 30 } }
+  - { name: j60, loader: random, params: { num_tasks: 60 } }
+
+variants:
+  - { name: wingopt-mip, formulation: time_indexed/wingopt, solver: wingopt.mip }
+  - { name: wingopt-mip-noscaling, formulation: time_indexed/wingopt, solver: wingopt.mip,
+      solver_params: { lp.scaling: "off" } }
+  - { name: wingopt-mip-nodiving, formulation: time_indexed/wingopt, solver: wingopt.mip,
+      solver_params: { mip.diving: false } }
+  - { name: highs, formulation: time_indexed/highspy, solver: highs }
