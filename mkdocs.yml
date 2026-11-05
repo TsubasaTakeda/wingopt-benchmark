@@ -53,6 +53,11 @@ nav:
       - ロットサイジング(MIP): reports/lot_sizing_mip.md
       - 容量のある施設配置(MIP): reports/facility_location_capacitated_mip.md
       - 箱詰め問題・大きさごと(MIP): reports/bin_packing_mip.md
+      - シフト計画・全ソルバー: reports/shift_scheduling_solvers.md
+      - シフト計画・大きさごと: reports/shift_scheduling_mip.md
+      - シフト計画・必要人数のきつさ: reports/shift_scheduling_tightness.md
+      - シフト計画・制約と目的項の候補: reports/shift_scheduling_constraints.md
+      - シフト計画・最小構成: reports/shift_scheduling_smoke.md
   - 分析:
       - wingopt の LP の弱点: findings/wingopt_lp_weaknesses.md
   - 設計: design.md

@@ -241,7 +241,7 @@ variants:
 | --- | --- |
 | `configs/shift_scheduling_smoke.yaml` | 最小構成(4・6 名・1 週間)で全ソルバーが時間内に解けることの確認 |
 | `configs/shift_scheduling_mip.yaml` | 既定の制約・目的で、人数をスケールした比較(12・30・50 名 × 28 日。既定の構成は MIP のソルバーには易しく、根ノードで解けることが多い) |
-| `configs/shift_scheduling_solvers.yaml` | 既定の構成での全ソルバー比較(上の YAML 例) |
+| `configs/shift_scheduling_solvers.yaml` | 既定の構成での全ソルバー比較と、候補のオン・オフ(公平性を外す・制約を足す)を 0-1 変数を扱える全ソルバーで比べる(上の YAML 例はその一部) |
 | `configs/shift_scheduling_tightness.yaml` | タイトネスを 0.6〜1.0 で振った比較(実行可能解を見つける速さ) |
 | `configs/shift_scheduling_constraints.yaml` | 8 名 × 14 日で、候補の制約(c1〜c7)、続けて目的項(o1〜o5)を 1 つずつ足していく比較(どの候補が探索を遅くするか。方式の名前は `<ソルバー>-<段>`) |
 

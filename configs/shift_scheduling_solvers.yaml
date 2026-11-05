@@ -45,16 +45,37 @@ variants:
   - { name: pdlp, formulation: daily_assignment/ortools, solver: pdlp }
   - { name: clp, formulation: daily_assignment/ortools, solver: clp }
   # 公平性(レベル 2)を外し、代わりに過剰人員のペナルティをレベル 1 に足す
+  # (0-1 変数を扱える全ソルバー。LP 専用の GLOP・PDLP・CLP は既定の構成で UNSUPPORTED を残している)
   - { name: wingopt-no-fairness, formulation: daily_assignment/wingopt, solver: wingopt.mip,
       objective: [{ labor_cost: 1, preference_violation: 50, overstaffing_penalty: 5 }] }
-  - { name: cpsat-no-fairness, formulation: daily_assignment/cpsat, solver: cpsat,
+  - { name: wingopt-cp-no-fairness, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      objective: [{ labor_cost: 1, preference_violation: 50, overstaffing_penalty: 5 }] }
+  - { name: wingopt-ls-no-fairness, formulation: daily_assignment/wingopt, solver: wingopt.ls, solver_params: { ls.iterations: 1000000000000 },
+      objective: [{ labor_cost: 1, preference_violation: 50, overstaffing_penalty: 5 }] }
+  - { name: cbc-no-fairness, formulation: daily_assignment/pulp, solver: cbc,
+      objective: [{ labor_cost: 1, preference_violation: 50, overstaffing_penalty: 5 }] }
+  - { name: scip-no-fairness, formulation: daily_assignment/pyscipopt, solver: scip,
       objective: [{ labor_cost: 1, preference_violation: 50, overstaffing_penalty: 5 }] }
   - { name: highs-no-fairness, formulation: daily_assignment/highspy, solver: highs,
       objective: [{ labor_cost: 1, preference_violation: 50, overstaffing_penalty: 5 }] }
-  # NG ペア・勤務間インターバルも足した厳しい版
+  - { name: glpk-no-fairness, formulation: daily_assignment/glpk, solver: glpk,
+      objective: [{ labor_cost: 1, preference_violation: 50, overstaffing_penalty: 5 }] }
+  - { name: cpsat-no-fairness, formulation: daily_assignment/cpsat, solver: cpsat,
+      objective: [{ labor_cost: 1, preference_violation: 50, overstaffing_penalty: 5 }] }
+  # NG ペア・勤務間インターバルも足した厳しい版(同じく 0-1 変数を扱える全ソルバー)
   - { name: wingopt-strict, formulation: daily_assignment/wingopt, solver: wingopt.mip,
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval] }
-  - { name: cpsat-strict, formulation: daily_assignment/cpsat, solver: cpsat,
+  - { name: wingopt-cp-strict, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval] }
+  - { name: wingopt-ls-strict, formulation: daily_assignment/wingopt, solver: wingopt.ls, solver_params: { ls.iterations: 1000000000000 },
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval] }
+  - { name: cbc-strict, formulation: daily_assignment/pulp, solver: cbc,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval] }
+  - { name: scip-strict, formulation: daily_assignment/pyscipopt, solver: scip,
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval] }
   - { name: highs-strict, formulation: daily_assignment/highspy, solver: highs,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval] }
+  - { name: glpk-strict, formulation: daily_assignment/glpk, solver: glpk,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval] }
+  - { name: cpsat-strict, formulation: daily_assignment/cpsat, solver: cpsat,
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval] }
