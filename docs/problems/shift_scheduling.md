@@ -245,4 +245,6 @@ variants:
 | `configs/shift_scheduling_tightness.yaml` | タイトネスを 0.6〜1.0 で振った比較(実行可能解を見つける速さ) |
 | `configs/shift_scheduling_constraints.yaml` | 8 名 × 14 日で、候補の制約(c1〜c7)、続けて目的項(o1〜o5)を 1 つずつ足していく比較(どの候補が探索を遅くするか。方式の名前は `<ソルバー>-<段>`) |
 
+5 つの実験の結果から、どのソルバーが強いかを [シフト計画問題:どのソルバーが強いか](../findings/shift_scheduling.md) にまとめています。
+
 `sequence/cpsat` のようにソルバーごとに大域制約の持ち方が異なる定式化を足す場合は、他の問題と同じく定式化ごとに Validator を通す小さなインスタンスのテストを付けます。

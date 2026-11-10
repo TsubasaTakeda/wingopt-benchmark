@@ -27,6 +27,21 @@ variants:
       constraints: [coverage, unavailable] }
   - { name: wingopt-cp-c1-base, formulation: daily_assignment/wingopt, solver: wingopt.cp,
       constraints: [coverage, unavailable] }
+  - { name: wingopt-cp-cardinality-c1-base, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable],
+      solver_params: { cp.cost_bound: cardinality } }
+  - { name: wingopt-cp-linear-bound-c1-base, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable],
+      solver_params: { cp.cost_bound: linear } }
+  - { name: wingopt-cp-noshift-c1-base, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable],
+      solver_params: { cp.shift_costs: false } }
+  - { name: wingopt-cp-lower-c1-base, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable],
+      solver_params: { cp.value_selection: lower } }
+  - { name: wingopt-cp-nolns-c1-base, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable],
+      solver_params: { cp.lns: "off" } }
   - { name: cbc-c1-base, formulation: daily_assignment/pulp, solver: cbc,
       constraints: [coverage, unavailable] }
   - { name: scip-c1-base, formulation: daily_assignment/pyscipopt, solver: scip,
@@ -42,6 +57,21 @@ variants:
       constraints: [coverage, unavailable, max_consecutive_work] }
   - { name: wingopt-cp-c2-consecutive, formulation: daily_assignment/wingopt, solver: wingopt.cp,
       constraints: [coverage, unavailable, max_consecutive_work] }
+  - { name: wingopt-cp-cardinality-c2-consecutive, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work],
+      solver_params: { cp.cost_bound: cardinality } }
+  - { name: wingopt-cp-linear-bound-c2-consecutive, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work],
+      solver_params: { cp.cost_bound: linear } }
+  - { name: wingopt-cp-noshift-c2-consecutive, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work],
+      solver_params: { cp.shift_costs: false } }
+  - { name: wingopt-cp-lower-c2-consecutive, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work],
+      solver_params: { cp.value_selection: lower } }
+  - { name: wingopt-cp-nolns-c2-consecutive, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work],
+      solver_params: { cp.lns: "off" } }
   - { name: cbc-c2-consecutive, formulation: daily_assignment/pulp, solver: cbc,
       constraints: [coverage, unavailable, max_consecutive_work] }
   - { name: scip-c2-consecutive, formulation: daily_assignment/pyscipopt, solver: scip,
@@ -57,6 +87,21 @@ variants:
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days] }
   - { name: wingopt-cp-c3-rest-days, formulation: daily_assignment/wingopt, solver: wingopt.cp,
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days] }
+  - { name: wingopt-cp-cardinality-c3-rest-days, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days],
+      solver_params: { cp.cost_bound: cardinality } }
+  - { name: wingopt-cp-linear-bound-c3-rest-days, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days],
+      solver_params: { cp.cost_bound: linear } }
+  - { name: wingopt-cp-noshift-c3-rest-days, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days],
+      solver_params: { cp.shift_costs: false } }
+  - { name: wingopt-cp-lower-c3-rest-days, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days],
+      solver_params: { cp.value_selection: lower } }
+  - { name: wingopt-cp-nolns-c3-rest-days, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days],
+      solver_params: { cp.lns: "off" } }
   - { name: cbc-c3-rest-days, formulation: daily_assignment/pulp, solver: cbc,
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days] }
   - { name: scip-c3-rest-days, formulation: daily_assignment/pyscipopt, solver: scip,
@@ -72,6 +117,21 @@ variants:
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair] }
   - { name: wingopt-cp-c4-forbidden-pair, formulation: daily_assignment/wingopt, solver: wingopt.cp,
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair] }
+  - { name: wingopt-cp-cardinality-c4-forbidden-pair, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair],
+      solver_params: { cp.cost_bound: cardinality } }
+  - { name: wingopt-cp-linear-bound-c4-forbidden-pair, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair],
+      solver_params: { cp.cost_bound: linear } }
+  - { name: wingopt-cp-noshift-c4-forbidden-pair, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair],
+      solver_params: { cp.shift_costs: false } }
+  - { name: wingopt-cp-lower-c4-forbidden-pair, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair],
+      solver_params: { cp.value_selection: lower } }
+  - { name: wingopt-cp-nolns-c4-forbidden-pair, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair],
+      solver_params: { cp.lns: "off" } }
   - { name: cbc-c4-forbidden-pair, formulation: daily_assignment/pulp, solver: cbc,
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair] }
   - { name: scip-c4-forbidden-pair, formulation: daily_assignment/pyscipopt, solver: scip,
@@ -87,6 +147,21 @@ variants:
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval] }
   - { name: wingopt-cp-c5-rest-interval, formulation: daily_assignment/wingopt, solver: wingopt.cp,
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval] }
+  - { name: wingopt-cp-cardinality-c5-rest-interval, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval],
+      solver_params: { cp.cost_bound: cardinality } }
+  - { name: wingopt-cp-linear-bound-c5-rest-interval, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval],
+      solver_params: { cp.cost_bound: linear } }
+  - { name: wingopt-cp-noshift-c5-rest-interval, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval],
+      solver_params: { cp.shift_costs: false } }
+  - { name: wingopt-cp-lower-c5-rest-interval, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval],
+      solver_params: { cp.value_selection: lower } }
+  - { name: wingopt-cp-nolns-c5-rest-interval, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval],
+      solver_params: { cp.lns: "off" } }
   - { name: cbc-c5-rest-interval, formulation: daily_assignment/pulp, solver: cbc,
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval] }
   - { name: scip-c5-rest-interval, formulation: daily_assignment/pyscipopt, solver: scip,
@@ -102,6 +177,21 @@ variants:
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range] }
   - { name: wingopt-cp-c6-work-range, formulation: daily_assignment/wingopt, solver: wingopt.cp,
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range] }
+  - { name: wingopt-cp-cardinality-c6-work-range, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range],
+      solver_params: { cp.cost_bound: cardinality } }
+  - { name: wingopt-cp-linear-bound-c6-work-range, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range],
+      solver_params: { cp.cost_bound: linear } }
+  - { name: wingopt-cp-noshift-c6-work-range, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range],
+      solver_params: { cp.shift_costs: false } }
+  - { name: wingopt-cp-lower-c6-work-range, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range],
+      solver_params: { cp.value_selection: lower } }
+  - { name: wingopt-cp-nolns-c6-work-range, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range],
+      solver_params: { cp.lns: "off" } }
   - { name: cbc-c6-work-range, formulation: daily_assignment/pulp, solver: cbc,
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range] }
   - { name: scip-c6-work-range, formulation: daily_assignment/pyscipopt, solver: scip,
@@ -117,6 +207,21 @@ variants:
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment] }
   - { name: wingopt-cp-c7-locked, formulation: daily_assignment/wingopt, solver: wingopt.cp,
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment] }
+  - { name: wingopt-cp-cardinality-c7-locked, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      solver_params: { cp.cost_bound: cardinality } }
+  - { name: wingopt-cp-linear-bound-c7-locked, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      solver_params: { cp.cost_bound: linear } }
+  - { name: wingopt-cp-noshift-c7-locked, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      solver_params: { cp.shift_costs: false } }
+  - { name: wingopt-cp-lower-c7-locked, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      solver_params: { cp.value_selection: lower } }
+  - { name: wingopt-cp-nolns-c7-locked, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      solver_params: { cp.lns: "off" } }
   - { name: cbc-c7-locked, formulation: daily_assignment/pulp, solver: cbc,
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment] }
   - { name: scip-c7-locked, formulation: daily_assignment/pyscipopt, solver: scip,
@@ -134,6 +239,26 @@ variants:
   - { name: wingopt-cp-o1-pattern, formulation: daily_assignment/wingopt, solver: wingopt.cp,
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
       objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10 }, { fairness_workload: 1 }] }
+  - { name: wingopt-cp-cardinality-o1-pattern, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10 }, { fairness_workload: 1 }],
+      solver_params: { cp.cost_bound: cardinality } }
+  - { name: wingopt-cp-linear-bound-o1-pattern, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10 }, { fairness_workload: 1 }],
+      solver_params: { cp.cost_bound: linear } }
+  - { name: wingopt-cp-noshift-o1-pattern, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10 }, { fairness_workload: 1 }],
+      solver_params: { cp.shift_costs: false } }
+  - { name: wingopt-cp-lower-o1-pattern, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10 }, { fairness_workload: 1 }],
+      solver_params: { cp.value_selection: lower } }
+  - { name: wingopt-cp-nolns-o1-pattern, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10 }, { fairness_workload: 1 }],
+      solver_params: { cp.lns: "off" } }
   - { name: cbc-o1-pattern, formulation: daily_assignment/pulp, solver: cbc,
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
       objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10 }, { fairness_workload: 1 }] }
@@ -156,6 +281,26 @@ variants:
   - { name: wingopt-cp-o2-preferred-pair, formulation: daily_assignment/wingopt, solver: wingopt.cp,
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
       objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10 }, { fairness_workload: 1 }] }
+  - { name: wingopt-cp-cardinality-o2-preferred-pair, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10 }, { fairness_workload: 1 }],
+      solver_params: { cp.cost_bound: cardinality } }
+  - { name: wingopt-cp-linear-bound-o2-preferred-pair, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10 }, { fairness_workload: 1 }],
+      solver_params: { cp.cost_bound: linear } }
+  - { name: wingopt-cp-noshift-o2-preferred-pair, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10 }, { fairness_workload: 1 }],
+      solver_params: { cp.shift_costs: false } }
+  - { name: wingopt-cp-lower-o2-preferred-pair, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10 }, { fairness_workload: 1 }],
+      solver_params: { cp.value_selection: lower } }
+  - { name: wingopt-cp-nolns-o2-preferred-pair, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10 }, { fairness_workload: 1 }],
+      solver_params: { cp.lns: "off" } }
   - { name: cbc-o2-preferred-pair, formulation: daily_assignment/pulp, solver: cbc,
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
       objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10 }, { fairness_workload: 1 }] }
@@ -178,6 +323,26 @@ variants:
   - { name: wingopt-cp-o3-overstaffing, formulation: daily_assignment/wingopt, solver: wingopt.cp,
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
       objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5 }, { fairness_workload: 1 }] }
+  - { name: wingopt-cp-cardinality-o3-overstaffing, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5 }, { fairness_workload: 1 }],
+      solver_params: { cp.cost_bound: cardinality } }
+  - { name: wingopt-cp-linear-bound-o3-overstaffing, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5 }, { fairness_workload: 1 }],
+      solver_params: { cp.cost_bound: linear } }
+  - { name: wingopt-cp-noshift-o3-overstaffing, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5 }, { fairness_workload: 1 }],
+      solver_params: { cp.shift_costs: false } }
+  - { name: wingopt-cp-lower-o3-overstaffing, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5 }, { fairness_workload: 1 }],
+      solver_params: { cp.value_selection: lower } }
+  - { name: wingopt-cp-nolns-o3-overstaffing, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5 }, { fairness_workload: 1 }],
+      solver_params: { cp.lns: "off" } }
   - { name: cbc-o3-overstaffing, formulation: daily_assignment/pulp, solver: cbc,
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
       objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5 }, { fairness_workload: 1 }] }
@@ -200,6 +365,26 @@ variants:
   - { name: wingopt-cp-o4-deviation, formulation: daily_assignment/wingopt, solver: wingopt.cp,
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
       objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1 }] }
+  - { name: wingopt-cp-cardinality-o4-deviation, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1 }],
+      solver_params: { cp.cost_bound: cardinality } }
+  - { name: wingopt-cp-linear-bound-o4-deviation, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1 }],
+      solver_params: { cp.cost_bound: linear } }
+  - { name: wingopt-cp-noshift-o4-deviation, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1 }],
+      solver_params: { cp.shift_costs: false } }
+  - { name: wingopt-cp-lower-o4-deviation, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1 }],
+      solver_params: { cp.value_selection: lower } }
+  - { name: wingopt-cp-nolns-o4-deviation, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1 }],
+      solver_params: { cp.lns: "off" } }
   - { name: cbc-o4-deviation, formulation: daily_assignment/pulp, solver: cbc,
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
       objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1 }] }
@@ -222,6 +407,26 @@ variants:
   - { name: wingopt-cp-o5-shift-fairness, formulation: daily_assignment/wingopt, solver: wingopt.cp,
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
       objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1, fairness_shift_type: 1 }] }
+  - { name: wingopt-cp-cardinality-o5-shift-fairness, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1, fairness_shift_type: 1 }],
+      solver_params: { cp.cost_bound: cardinality } }
+  - { name: wingopt-cp-linear-bound-o5-shift-fairness, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1, fairness_shift_type: 1 }],
+      solver_params: { cp.cost_bound: linear } }
+  - { name: wingopt-cp-noshift-o5-shift-fairness, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1, fairness_shift_type: 1 }],
+      solver_params: { cp.shift_costs: false } }
+  - { name: wingopt-cp-lower-o5-shift-fairness, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1, fairness_shift_type: 1 }],
+      solver_params: { cp.value_selection: lower } }
+  - { name: wingopt-cp-nolns-o5-shift-fairness, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
+      objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1, fairness_shift_type: 1 }],
+      solver_params: { cp.lns: "off" } }
   - { name: cbc-o5-shift-fairness, formulation: daily_assignment/pulp, solver: cbc,
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval, monthly_work_range, locked_assignment],
       objective: [{ labor_cost: 1, preference_violation: 50, pattern_penalty: 10, preferred_pair: 10, overstaffing_penalty: 5, schedule_deviation: 20 }, { fairness_workload: 1, fairness_shift_type: 1 }] }

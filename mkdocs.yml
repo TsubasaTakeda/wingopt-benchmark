@@ -60,6 +60,7 @@ nav:
       - シフト計画・最小構成: reports/shift_scheduling_smoke.md
   - 分析:
       - wingopt の LP の弱点: findings/wingopt_lp_weaknesses.md
+      - シフト計画問題:どのソルバーが強いか: findings/shift_scheduling.md
   - 設計: design.md
 
 markdown_extensions:

@@ -36,6 +36,18 @@ variants:
   - { name: wingopt-cp, formulation: daily_assignment/wingopt, solver: wingopt.cp }
   - { name: wingopt-cp-norestarts, formulation: daily_assignment/wingopt, solver: wingopt.cp,
       solver_params: { cp.restarts: false } }
+  # CP の工夫を 1 つずつ外した方式(既定は cost_bound=shared・shift_costs・value_selection=objective・lns=mixed。
+  # ADR 0035〜0038。cardinality・linear は下限の作り方を前のものに戻す)
+  - { name: wingopt-cp-cardinality, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      solver_params: { cp.cost_bound: cardinality } }
+  - { name: wingopt-cp-linear-bound, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      solver_params: { cp.cost_bound: linear } }
+  - { name: wingopt-cp-noshift, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      solver_params: { cp.shift_costs: false } }
+  - { name: wingopt-cp-lower, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      solver_params: { cp.value_selection: lower } }
+  - { name: wingopt-cp-nolns, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      solver_params: { cp.lns: "off" } }
   - { name: wingopt-ls, formulation: daily_assignment/wingopt, solver: wingopt.ls,
       solver_params: { ls.iterations: 1000000000000 } }
   # 他のソルバー(LP 専用の GLOP・PDLP・CLP は UNSUPPORTED)
