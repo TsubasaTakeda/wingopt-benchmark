@@ -17,8 +17,9 @@ sync:
     uv sync --locked --all-extras
 
 # wingopt(../wingopt)をリリースビルドの wheel にして wheels/ に置き、入れ直す。ベンチの実行中は止まる
-wingopt-wheel:
-    uv run --no-sync python tools/wingopt_wheel.py
+# (例:just wingopt-wheel --commit 044c435。commit を指定すると、wingopt の作業途中の変更を含めずに作る)
+wingopt-wheel *args:
+    uv run --no-sync python tools/wingopt_wheel.py {{ args }}
 
 # コードを整形する
 fmt: sync

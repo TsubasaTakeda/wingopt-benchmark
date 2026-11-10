@@ -3,14 +3,21 @@
 editable install(デバッグビルドの _core を直接読む)をやめ、測る wingopt を固定するため。
 wheel を作ったときの wingopt の commit・dirty・profile を wheels/wingopt-build.json に書き、
 結果の記録(benchmark/records.py)はそこから読む。wingopt は取り込まない(_core を開いたままにしない)。
+--commit を付けると、その commit のファイルだけを wheels/src に書き出して作る
+(wingopt の作業途中の変更を含めない)。
 関連:justfile、pyproject.toml([tool.uv.sources])、benchmark/records.py。
 """
 
 from __future__ import annotations
 
+import argparse
+import io
 import json
+import os
+import shutil
 import subprocess
 import sys
+import tarfile
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -18,6 +25,10 @@ ROOT = Path(__file__).resolve().parents[1]
 WINGOPT = ROOT.parent / "wingopt"
 WHEELS = ROOT / "wheels"
 BUILD_INFO = WHEELS / "wingopt-build.json"
+# --commit のときの書き出し先と、Rust のビルドの置き場(commit ごとに分ける。git archive は
+# ファイルの時刻を commit の時刻にするので、置き場を共有すると cargo が古いビルドを使い回す)
+EXPORT = WHEELS / "src"
+TARGET = WHEELS / "target"
 
 
 def fail(message: str) -> None:
@@ -51,7 +62,26 @@ def benchmark_running() -> bool:
     return out.returncode == 0
 
 
+def export_commit(commit: str) -> Path:
+    """wingopt の commit のファイルを EXPORT に書き出す(git archive。作業ツリーには触れない)。"""
+    archive = subprocess.run(
+        ["git", "-C", str(WINGOPT), "archive", "--format=tar", commit], capture_output=True
+    )
+    if archive.returncode != 0:
+        fail(f"git archive {commit} が失敗しました\n{archive.stderr.decode(errors='replace')}")
+    shutil.rmtree(EXPORT, ignore_errors=True)
+    EXPORT.mkdir(parents=True)
+    with tarfile.open(fileobj=io.BytesIO(archive.stdout)) as tar:
+        tar.extractall(EXPORT, filter="data")
+    return EXPORT
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--commit", help="作る wingopt の commit(省略すると ../wingopt の作業ツリー)"
+    )
+    args = parser.parse_args()
     if benchmark_running():
         fail(
             "ベンチが実行中か、途中で止まった Run があります(results/*/pending/)。"
@@ -60,12 +90,21 @@ def main() -> None:
     WHEELS.mkdir(exist_ok=True)
     for old in WHEELS.glob("wingopt-*.whl"):
         old.unlink()
-    run("just", "--justfile", str(WINGOPT / "justfile"), "py-build", str(WHEELS))
+    if args.commit:
+        commit = run(
+            "git", "-C", str(WINGOPT), "rev-parse", "--verify", f"{args.commit}^{{commit}}"
+        )
+        source = export_commit(commit)
+        os.environ["CARGO_TARGET_DIR"] = str(TARGET / commit[:12])
+        dirty = False
+    else:
+        source = WINGOPT
+        commit = run("git", "-C", str(WINGOPT), "rev-parse", "HEAD")
+        dirty = bool(run("git", "-C", str(WINGOPT), "status", "--porcelain"))
+    run("just", "--justfile", str(source / "justfile"), "py-build", str(WHEELS), cwd=source)
     wheels = sorted(WHEELS.glob("wingopt-*.whl"))
     if len(wheels) != 1:
         fail(f"wheel が 1 つになりません: {[w.name for w in wheels]}")
-    commit = run("git", "-C", str(WINGOPT), "rev-parse", "HEAD")
-    dirty = bool(run("git", "-C", str(WINGOPT), "status", "--porcelain"))
     info = {
         "commit": commit,
         "dirty": dirty,
