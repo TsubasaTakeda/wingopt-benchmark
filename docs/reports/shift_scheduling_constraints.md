@@ -19,9 +19,9 @@ style: |
 
 ## 結論
 
-- 最も良い方式は wingopt-cp-cardinality-c1-base(解けた数 1/1、時間の幾何平均 1.83 ms)。
-- wingopt の wingopt-cp-cardinality-c1-base が最も良い方式。
-- 最も大きい 8x14 で最速は wingopt-cp-cardinality-c1-base(1.83 ms)。
+- 最も良い方式は wingopt-cp-noshift-c1-base(解けた数 1/1、時間の幾何平均 2.02 ms)。
+- wingopt の wingopt-cp-noshift-c1-base が最も良い方式。
+- 最も大きい 8x14 で最速は wingopt-cp-noshift-c1-base(2.02 ms)。
 
 正しさの食い違いはありません(全ての解が制約を満たし、目的値の再計算が申告と一致)。
 
@@ -32,18 +32,18 @@ style: |
 ## 結論:方式ごとの要約(1/13)
 | 順 | 方式 | 解けた数 | 時間(解けた回) | 時間(シフト 10 秒・未解決は制限値) | 反復回数(平均) |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 1 | wingopt-cp-cardinality-c1-base | 1/1 | 1.83 ms | 1.83 ms | 2,247 |
-| 2 | wingopt-cp-nolns-c1-base | 1/1 | 1.98 ms | 1.98 ms | 2,083 |
-| 3 | wingopt-cp-c1-base | 1/1 | 2.10 ms | 2.10 ms | 2,247 |
-| 4 | wingopt-cp-noshift-c1-base | 1/1 | 2.13 ms | 2.13 ms | 2,247 |
-| 5 | glpk-c1-base | 1/1 | 2.89 ms | 2.89 ms | 483 |
-| 6 | wingopt-cp-cardinality-c2-consecutive | 1/1 | 3.38 ms | 3.38 ms | 7,429 |
-| 7 | wingopt-cp-noshift-c2-consecutive | 1/1 | 3.48 ms | 3.48 ms | 7,429 |
-| 8 | wingopt-cp-c2-consecutive | 1/1 | 3.72 ms | 3.72 ms | 7,429 |
-| 9 | wingopt-cp-nolns-c2-consecutive | 1/1 | 4.10 ms | 4.10 ms | 7,248 |
-| 10 | glpk-c2-consecutive | 1/1 | 4.67 ms | 4.67 ms | 505 |
-| 11 | glpk-c3-rest-days | 1/1 | 4.73 ms | 4.73 ms | 505 |
-| 12 | glpk-c7-locked | 1/1 | 5.77 ms | 5.77 ms | 494 |
+| 1 | wingopt-cp-noshift-c1-base | 1/1 | 2.02 ms | 2.02 ms | 2,247 |
+| 2 | wingopt-cp-nolns-c1-base | 1/1 | 2.09 ms | 2.09 ms | 2,083 |
+| 3 | wingopt-cp-cardinality-c1-base | 1/1 | 2.44 ms | 2.44 ms | 2,247 |
+| 4 | glpk-c1-base | 1/1 | 2.89 ms | 2.89 ms | 483 |
+| 5 | wingopt-cp-cardinality-c2-consecutive | 1/1 | 3.88 ms | 3.87 ms | 7,429 |
+| 6 | wingopt-cp-c2-consecutive | 1/1 | 4.05 ms | 4.06 ms | 7,429 |
+| 7 | wingopt-cp-noshift-c2-consecutive | 1/1 | 4.24 ms | 4.24 ms | 7,429 |
+| 8 | wingopt-cp-nolns-c2-consecutive | 1/1 | 4.26 ms | 4.26 ms | 7,248 |
+| 9 | glpk-c2-consecutive | 1/1 | 4.55 ms | 4.55 ms | 505 |
+| 10 | wingopt-cp-c1-base | 1/1 | 5.14 ms | 5.14 ms | 2,247 |
+| 11 | glpk-c4-forbidden-pair | 1/1 | 5.43 ms | 5.43 ms | 529 |
+| 12 | glpk-c7-locked | 1/1 | 5.68 ms | 5.68 ms | 494 |
 
 ---
 
@@ -52,18 +52,18 @@ style: |
 ## 結論:方式ごとの要約(2/13)
 | 順 | 方式 | 解けた数 | 時間(解けた回) | 時間(シフト 10 秒・未解決は制限値) | 反復回数(平均) |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 13 | glpk-c5-rest-interval | 1/1 | 5.89 ms | 5.89 ms | 530 |
-| 14 | glpk-c6-work-range | 1/1 | 6.02 ms | 6.02 ms | 530 |
-| 15 | glpk-c4-forbidden-pair | 1/1 | 6.13 ms | 6.13 ms | 529 |
-| 16 | wingopt-c1-base | 1/1 | 0.013 s | 0.013 s | 527 |
-| 17 | scip-c1-base | 1/1 | 0.014 s | 0.014 s | 150 |
-| 18 | wingopt-cp-lower-c1-base | 1/1 | 0.014 s | 0.014 s | 29,745 |
-| 19 | wingopt-cp-lower-c2-consecutive | 1/1 | 0.014 s | 0.014 s | 41,254 |
-| 20 | wingopt-c2-consecutive | 1/1 | 0.019 s | 0.019 s | 514 |
-| 21 | highs-c1-base | 1/1 | 0.020 s | 0.020 s | 125 |
-| 22 | wingopt-c4-forbidden-pair | 1/1 | 0.021 s | 0.021 s | 544 |
-| 23 | wingopt-c5-rest-interval | 1/1 | 0.022 s | 0.022 s | 538 |
-| 24 | wingopt-c6-work-range | 1/1 | 0.023 s | 0.023 s | 532 |
+| 13 | glpk-c3-rest-days | 1/1 | 5.88 ms | 5.88 ms | 505 |
+| 14 | glpk-c6-work-range | 1/1 | 6.89 ms | 6.89 ms | 530 |
+| 15 | glpk-c5-rest-interval | 1/1 | 7.83 ms | 7.83 ms | 530 |
+| 16 | wingopt-cp-lower-c1-base | 1/1 | 0.014 s | 0.014 s | 29,745 |
+| 17 | wingopt-cp-lower-c2-consecutive | 1/1 | 0.014 s | 0.014 s | 41,254 |
+| 18 | scip-c1-base | 1/1 | 0.015 s | 0.015 s | 150 |
+| 19 | wingopt-c7-locked | 1/1 | 0.020 s | 0.020 s | 537 |
+| 20 | wingopt-c2-consecutive | 1/1 | 0.020 s | 0.020 s | 518 |
+| 21 | wingopt-c1-base | 1/1 | 0.022 s | 0.022 s | 531 |
+| 22 | highs-c1-base | 1/1 | 0.022 s | 0.022 s | 125 |
+| 23 | wingopt-c3-rest-days | 1/1 | 0.023 s | 0.023 s | 548 |
+| 24 | wingopt-c6-work-range | 1/1 | 0.024 s | 0.024 s | 542 |
 
 ---
 
@@ -72,18 +72,18 @@ style: |
 ## 結論:方式ごとの要約(3/13)
 | 順 | 方式 | 解けた数 | 時間(解けた回) | 時間(シフト 10 秒・未解決は制限値) | 反復回数(平均) |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 25 | wingopt-c3-rest-days | 1/1 | 0.023 s | 0.023 s | 526 |
-| 26 | wingopt-c7-locked | 1/1 | 0.026 s | 0.026 s | 444 |
-| 27 | cbc-c1-base | 1/1 | 0.031 s | 0.031 s | 0 |
-| 28 | highs-c2-consecutive | 1/1 | 0.033 s | 0.033 s | 145 |
-| 29 | highs-c4-forbidden-pair | 1/1 | 0.035 s | 0.035 s | 180 |
-| 30 | scip-c4-forbidden-pair | 1/1 | 0.035 s | 0.035 s | 206 |
-| 31 | glpk-o1-pattern | 1/1 | 0.035 s | 0.035 s | 762 |
-| 32 | scip-c2-consecutive | 1/1 | 0.036 s | 0.036 s | 219 |
-| 33 | cbc-c3-rest-days | 1/1 | 0.039 s | 0.039 s | 0 |
-| 34 | cbc-c2-consecutive | 1/1 | 0.039 s | 0.039 s | 0 |
-| 35 | scip-c3-rest-days | 1/1 | 0.040 s | 0.040 s | 178 |
-| 36 | cbc-c4-forbidden-pair | 1/1 | 0.040 s | 0.040 s | 0 |
+| 25 | wingopt-c5-rest-interval | 1/1 | 0.024 s | 0.024 s | 524 |
+| 26 | wingopt-c4-forbidden-pair | 1/1 | 0.029 s | 0.029 s | 547 |
+| 27 | cbc-c1-base | 1/1 | 0.030 s | 0.030 s | 0 |
+| 28 | glpk-o1-pattern | 1/1 | 0.033 s | 0.033 s | 762 |
+| 29 | highs-c4-forbidden-pair | 1/1 | 0.036 s | 0.036 s | 180 |
+| 30 | cbc-c2-consecutive | 1/1 | 0.039 s | 0.039 s | 0 |
+| 31 | cbc-c4-forbidden-pair | 1/1 | 0.042 s | 0.042 s | 0 |
+| 32 | scip-c4-forbidden-pair | 1/1 | 0.042 s | 0.042 s | 206 |
+| 33 | highs-c2-consecutive | 1/1 | 0.042 s | 0.042 s | 145 |
+| 34 | highs-c3-rest-days | 1/1 | 0.043 s | 0.043 s | 158 |
+| 35 | scip-c2-consecutive | 1/1 | 0.049 s | 0.049 s | 219 |
+| 36 | cbc-c3-rest-days | 1/1 | 0.051 s | 0.051 s | 0 |
 
 ---
 
@@ -92,18 +92,18 @@ style: |
 ## 結論:方式ごとの要約(4/13)
 | 順 | 方式 | 解けた数 | 時間(解けた回) | 時間(シフト 10 秒・未解決は制限値) | 反復回数(平均) |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 37 | highs-c7-locked | 1/1 | 0.042 s | 0.042 s | 285 |
-| 38 | highs-c3-rest-days | 1/1 | 0.047 s | 0.047 s | 158 |
-| 39 | highs-c5-rest-interval | 1/1 | 0.052 s | 0.052 s | 303 |
-| 40 | highs-c6-work-range | 1/1 | 0.056 s | 0.056 s | 335 |
-| 41 | scip-c6-work-range | 1/1 | 0.056 s | 0.056 s | 245 |
-| 42 | cbc-c5-rest-interval | 1/1 | 0.057 s | 0.057 s | 0 |
-| 43 | cbc-c7-locked | 1/1 | 0.057 s | 0.057 s | 0 |
-| 44 | cbc-c6-work-range | 1/1 | 0.061 s | 0.061 s | 0 |
-| 45 | scip-c7-locked | 1/1 | 0.061 s | 0.061 s | 248 |
-| 46 | wingopt-cp-nolns-c5-rest-interval | 1/1 | 0.067 s | 0.067 s | 228,678 |
-| 47 | scip-c5-rest-interval | 1/1 | 0.068 s | 0.068 s | 305 |
-| 48 | wingopt-cp-nolns-c4-forbidden-pair | 1/1 | 0.071 s | 0.071 s | 206,303 |
+| 37 | cbc-c7-locked | 1/1 | 0.052 s | 0.052 s | 0 |
+| 38 | highs-c5-rest-interval | 1/1 | 0.054 s | 0.054 s | 303 |
+| 39 | wingopt-cp-nolns-c5-rest-interval | 1/1 | 0.055 s | 0.055 s | 185,776 |
+| 40 | cbc-c5-rest-interval | 1/1 | 0.056 s | 0.056 s | 0 |
+| 41 | scip-c6-work-range | 1/1 | 0.057 s | 0.057 s | 245 |
+| 42 | highs-c7-locked | 1/1 | 0.060 s | 0.060 s | 285 |
+| 43 | wingopt-cp-nolns-c4-forbidden-pair | 1/1 | 0.062 s | 0.062 s | 149,431 |
+| 44 | cbc-c6-work-range | 1/1 | 0.063 s | 0.063 s | 0 |
+| 45 | scip-c7-locked | 1/1 | 0.063 s | 0.063 s | 248 |
+| 46 | scip-c3-rest-days | 1/1 | 0.066 s | 0.066 s | 178 |
+| 47 | highs-c6-work-range | 1/1 | 0.066 s | 0.066 s | 335 |
+| 48 | scip-c5-rest-interval | 1/1 | 0.069 s | 0.069 s | 305 |
 
 ---
 
@@ -112,18 +112,18 @@ style: |
 ## 結論:方式ごとの要約(5/13)
 | 順 | 方式 | 解けた数 | 時間(解けた回) | 時間(シフト 10 秒・未解決は制限値) | 反復回数(平均) |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 49 | wingopt-cp-noshift-c5-rest-interval | 1/1 | 0.083 s | 0.083 s | 297,438 |
-| 50 | wingopt-cp-c4-forbidden-pair | 1/1 | 0.084 s | 0.084 s | 264,973 |
-| 51 | wingopt-cp-cardinality-c3-rest-days | 1/1 | 0.085 s | 0.085 s | 254,021 |
-| 52 | wingopt-cp-nolns-c3-rest-days | 1/1 | 0.086 s | 0.086 s | 193,230 |
-| 53 | wingopt-cp-cardinality-c4-forbidden-pair | 1/1 | 0.088 s | 0.088 s | 264,973 |
-| 54 | wingopt-cp-lower-c5-rest-interval | 1/1 | 0.098 s | 0.098 s | 370,702 |
-| 55 | wingopt-cp-c3-rest-days | 1/1 | 0.099 s | 0.099 s | 254,021 |
-| 56 | wingopt-cp-lower-c4-forbidden-pair | 1/1 | 0.105 s | 0.105 s | 329,731 |
-| 57 | glpk-o4-deviation | 1/1 | 0.107 s | 0.107 s | 1,070 |
-| 58 | wingopt-o1-pattern | 1/1 | 0.108 s | 0.108 s | 1,002 |
-| 59 | wingopt-cp-noshift-c4-forbidden-pair | 1/1 | 0.110 s | 0.110 s | 264,973 |
-| 60 | wingopt-cp-cardinality-c5-rest-interval | 1/1 | 0.110 s | 0.110 s | 297,438 |
+| 49 | wingopt-cp-c4-forbidden-pair | 1/1 | 0.070 s | 0.070 s | 216,149 |
+| 50 | wingopt-cp-noshift-c4-forbidden-pair | 1/1 | 0.071 s | 0.071 s | 216,149 |
+| 51 | wingopt-cp-lower-c5-rest-interval | 1/1 | 0.084 s | 0.084 s | 305,794 |
+| 52 | wingopt-cp-c3-rest-days | 1/1 | 0.085 s | 0.085 s | 213,426 |
+| 53 | wingopt-cp-noshift-c3-rest-days | 1/1 | 0.088 s | 0.088 s | 213,426 |
+| 54 | wingopt-cp-cardinality-c4-forbidden-pair | 1/1 | 0.091 s | 0.091 s | 216,149 |
+| 55 | wingopt-cp-cardinality-c3-rest-days | 1/1 | 0.091 s | 0.091 s | 213,426 |
+| 56 | wingopt-cp-cardinality-c5-rest-interval | 1/1 | 0.092 s | 0.092 s | 325,258 |
+| 57 | wingopt-cp-noshift-c5-rest-interval | 1/1 | 0.093 s | 0.093 s | 325,258 |
+| 58 | wingopt-cp-lower-c4-forbidden-pair | 1/1 | 0.094 s | 0.094 s | 278,205 |
+| 59 | glpk-o4-deviation | 1/1 | 0.105 s | 0.105 s | 1,070 |
+| 60 | glpk-o5-shift-fairness | 1/1 | 0.107 s | 0.107 s | 1,030 |
 
 ---
 
@@ -132,18 +132,18 @@ style: |
 ## 結論:方式ごとの要約(6/13)
 | 順 | 方式 | 解けた数 | 時間(解けた回) | 時間(シフト 10 秒・未解決は制限値) | 反復回数(平均) |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 61 | glpk-o5-shift-fairness | 1/1 | 0.121 s | 0.121 s | 1,030 |
-| 62 | wingopt-cp-lower-c3-rest-days | 1/1 | 0.131 s | 0.131 s | 335,396 |
-| 63 | wingopt-cp-c5-rest-interval | 1/1 | 0.136 s | 0.136 s | 297,438 |
-| 64 | wingopt-cp-noshift-c3-rest-days | 1/1 | 0.155 s | 0.155 s | 254,021 |
-| 65 | scip-o1-pattern | 1/1 | 0.174 s | 0.174 s | 509 |
-| 66 | highs-o1-pattern | 1/1 | 0.181 s | 0.181 s | 473 |
-| 67 | highs-o5-shift-fairness | 1/1 | 0.254 s | 0.254 s | 814 |
-| 68 | highs-o4-deviation | 1/1 | 0.293 s | 0.293 s | 541 |
-| 69 | scip-o4-deviation | 1/1 | 0.308 s | 0.308 s | 800 |
-| 70 | scip-o5-shift-fairness | 1/1 | 0.355 s | 0.355 s | 820 |
-| 71 | cbc-o1-pattern | 1/1 | 0.374 s | 0.374 s | 6 |
-| 72 | wingopt-o4-deviation | 1/1 | 0.406 s | 0.406 s | 3,610 |
+| 61 | wingopt-cp-c5-rest-interval | 1/1 | 0.116 s | 0.116 s | 325,258 |
+| 62 | wingopt-cp-lower-c3-rest-days | 1/1 | 0.139 s | 0.139 s | 272,148 |
+| 63 | scip-o1-pattern | 1/1 | 0.180 s | 0.180 s | 509 |
+| 64 | wingopt-o1-pattern | 1/1 | 0.184 s | 0.184 s | 1,633 |
+| 65 | wingopt-cp-nolns-c3-rest-days | 1/1 | 0.186 s | 0.186 s | 154,260 |
+| 66 | highs-o1-pattern | 1/1 | 0.208 s | 0.208 s | 473 |
+| 67 | highs-o5-shift-fairness | 1/1 | 0.234 s | 0.234 s | 814 |
+| 68 | scip-o4-deviation | 1/1 | 0.336 s | 0.336 s | 800 |
+| 69 | scip-o5-shift-fairness | 1/1 | 0.352 s | 0.352 s | 820 |
+| 70 | glpk-o2-preferred-pair | 1/1 | 0.507 s | 0.507 s | 3,431 |
+| 71 | cbc-o1-pattern | 1/1 | 0.529 s | 0.529 s | 6 |
+| 72 | cbc-o4-deviation | 1/1 | 0.592 s | 0.592 s | 173 |
 
 ---
 
@@ -152,18 +152,18 @@ style: |
 ## 結論:方式ごとの要約(7/13)
 | 順 | 方式 | 解けた数 | 時間(解けた回) | 時間(シフト 10 秒・未解決は制限値) | 反復回数(平均) |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 73 | wingopt-o5-shift-fairness | 1/1 | 0.470 s | 0.470 s | 4,205 |
-| 74 | glpk-o2-preferred-pair | 1/1 | 0.501 s | 0.501 s | 3,431 |
-| 75 | cbc-o4-deviation | 1/1 | 0.639 s | 0.639 s | 173 |
-| 76 | glpk-o3-overstaffing | 1/1 | 0.646 s | 0.646 s | 5,206 |
-| 77 | cbc-o5-shift-fairness | 1/1 | 0.654 s | 0.654 s | 124 |
-| 78 | highs-o2-preferred-pair | 1/1 | 0.741 s | 0.741 s | 1,138 |
-| 79 | highs-o3-overstaffing | 1/1 | 0.773 s | 0.773 s | 1,099 |
-| 80 | scip-o2-preferred-pair | 1/1 | 0.886 s | 0.886 s | 928 |
-| 81 | scip-o3-overstaffing | 1/1 | 0.964 s | 0.964 s | 1,266 |
-| 82 | wingopt-o3-overstaffing | 1/1 | 1.055 s | 1.055 s | 9,493 |
-| 83 | wingopt-o2-preferred-pair | 1/1 | 1.119 s | 1.119 s | 10,434 |
-| 84 | cbc-o3-overstaffing | 1/1 | 1.229 s | 1.229 s | 2,137 |
+| 73 | highs-o4-deviation | 1/1 | 0.640 s | 0.640 s | 541 |
+| 74 | cbc-o5-shift-fairness | 1/1 | 0.667 s | 0.667 s | 124 |
+| 75 | glpk-o3-overstaffing | 1/1 | 0.700 s | 0.700 s | 5,206 |
+| 76 | wingopt-o4-deviation | 1/1 | 0.734 s | 0.734 s | 5,678 |
+| 77 | highs-o3-overstaffing | 1/1 | 0.751 s | 0.751 s | 1,099 |
+| 78 | highs-o2-preferred-pair | 1/1 | 0.781 s | 0.781 s | 1,138 |
+| 79 | wingopt-o5-shift-fairness | 1/1 | 0.829 s | 0.829 s | 7,057 |
+| 80 | scip-o2-preferred-pair | 1/1 | 0.861 s | 0.861 s | 928 |
+| 81 | scip-o3-overstaffing | 1/1 | 0.944 s | 0.944 s | 1,266 |
+| 82 | cbc-o3-overstaffing | 1/1 | 1.339 s | 1.339 s | 2,137 |
+| 83 | cbc-o2-preferred-pair | 1/1 | 1.373 s | 1.373 s | 2,166 |
+| 84 | wingopt-cp-c7-locked | 1/1 | 1.430 s | 1.430 s | 3,089,222 |
 
 ---
 
@@ -172,18 +172,18 @@ style: |
 ## 結論:方式ごとの要約(8/13)
 | 順 | 方式 | 解けた数 | 時間(解けた回) | 時間(シフト 10 秒・未解決は制限値) | 反復回数(平均) |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 85 | cbc-o2-preferred-pair | 1/1 | 1.255 s | 1.255 s | 2,166 |
-| 86 | cpsat-c1-base | 1/1 | 3.468 s | 3.468 s | - |
-| 87 | cpsat-c4-forbidden-pair | 1/1 | 3.908 s | 3.908 s | - |
-| 88 | cpsat-c3-rest-days | 1/1 | 4.746 s | 4.746 s | - |
-| 89 | cpsat-c2-consecutive | 1/1 | 5.433 s | 5.433 s | - |
-| 90 | wingopt-cp-lower-c7-locked | 1/1 | 8.900 s | 8.900 s | 15,400,773 |
-| 91 | wingopt-cp-c7-locked | 1/1 | 12.4 s | 12.4 s | 24,857,154 |
-| 92 | cpsat-c7-locked | 1/1 | 13.4 s | 13.4 s | - |
-| 93 | cpsat-c5-rest-interval | 1/1 | 23.1 s | 23.1 s | - |
-| 94 | wingopt-cp-noshift-c7-locked | 1/1 | 24.4 s | 24.4 s | 35,453,028 |
-| 95 | wingopt-cp-linear-bound-c1-base | 0/1 | - | 30.0 s | - |
-| 96 | wingopt-cp-linear-bound-c2-consecutive | 0/1 | - | 30.0 s | - |
+| 85 | wingopt-o2-preferred-pair | 1/1 | 1.602 s | 1.602 s | 14,527 |
+| 86 | wingopt-o3-overstaffing | 1/1 | 2.227 s | 2.227 s | 17,946 |
+| 87 | wingopt-cp-lower-c7-locked | 1/1 | 3.295 s | 3.295 s | 6,965,710 |
+| 88 | cpsat-c1-base | 1/1 | 3.982 s | 3.982 s | - |
+| 89 | cpsat-c4-forbidden-pair | 1/1 | 5.248 s | 5.248 s | - |
+| 90 | cpsat-c2-consecutive | 1/1 | 5.685 s | 5.685 s | - |
+| 91 | wingopt-cp-noshift-c7-locked | 1/1 | 5.853 s | 5.853 s | 9,866,709 |
+| 92 | cpsat-c3-rest-days | 1/1 | 7.892 s | 7.892 s | - |
+| 93 | cpsat-c7-locked | 1/1 | 14.9 s | 14.9 s | - |
+| 94 | wingopt-cp-c6-work-range | 1/1 | 17.9 s | 17.9 s | 48,498,002 |
+| 95 | wingopt-cp-noshift-c6-work-range | 1/1 | 18.2 s | 18.2 s | 48,498,002 |
+| 96 | wingopt-cp-nolns-c6-work-range | 1/1 | 22.0 s | 22.0 s | 58,236,192 |
 
 ---
 
@@ -192,15 +192,15 @@ style: |
 ## 結論:方式ごとの要約(9/13)
 | 順 | 方式 | 解けた数 | 時間(解けた回) | 時間(シフト 10 秒・未解決は制限値) | 反復回数(平均) |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 97 | wingopt-cp-linear-bound-c3-rest-days | 0/1 | - | 30.0 s | - |
-| 98 | wingopt-cp-linear-bound-c4-forbidden-pair | 0/1 | - | 30.0 s | - |
-| 99 | wingopt-cp-linear-bound-c5-rest-interval | 0/1 | - | 30.0 s | - |
-| 100 | wingopt-cp-c6-work-range | 0/1 | - | 30.0 s | - |
-| 101 | wingopt-cp-cardinality-c6-work-range | 0/1 | - | 30.0 s | - |
-| 102 | wingopt-cp-linear-bound-c6-work-range | 0/1 | - | 30.0 s | - |
-| 103 | wingopt-cp-noshift-c6-work-range | 0/1 | - | 30.0 s | - |
-| 104 | wingopt-cp-lower-c6-work-range | 0/1 | - | 30.0 s | - |
-| 105 | wingopt-cp-nolns-c6-work-range | 0/1 | - | 30.0 s | - |
+| 97 | wingopt-cp-lower-c6-work-range | 1/1 | 22.4 s | 22.4 s | 58,606,149 |
+| 98 | cpsat-c5-rest-interval | 1/1 | 24.0 s | 24.0 s | - |
+| 99 | wingopt-cp-linear-bound-c1-base | 0/1 | - | 30.0 s | - |
+| 100 | wingopt-cp-linear-bound-c2-consecutive | 0/1 | - | 30.0 s | - |
+| 101 | wingopt-cp-linear-bound-c3-rest-days | 0/1 | - | 30.0 s | - |
+| 102 | wingopt-cp-linear-bound-c4-forbidden-pair | 0/1 | - | 30.0 s | - |
+| 103 | wingopt-cp-linear-bound-c5-rest-interval | 0/1 | - | 30.0 s | - |
+| 104 | wingopt-cp-cardinality-c6-work-range | 0/1 | - | 30.0 s | - |
+| 105 | wingopt-cp-linear-bound-c6-work-range | 0/1 | - | 30.0 s | - |
 | 106 | cpsat-c6-work-range | 0/1 | - | 30.0 s | - |
 | 107 | wingopt-cp-cardinality-c7-locked | 0/1 | - | 30.0 s | - |
 | 108 | wingopt-cp-linear-bound-c7-locked | 0/1 | - | 30.0 s | - |
@@ -294,17 +294,17 @@ style: |
 ## 比べた定式化とソルバー(1/13)
 | 方式 | 系統 | 定式化 | ソルバー | 設定 | 状態 |
 | --- | --- | --- | --- | --- | --- |
-| wingopt-cp-cardinality-c1-base | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.cost_bound=cardinality, 制約=coverage+unavailable | ✓最適 1 |
-| wingopt-cp-nolns-c1-base | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.lns=off, 制約=coverage+unavailable | ✓最適 1 |
-| wingopt-cp-c1-base | wingopt | `daily_assignment/wingopt` | wingopt.cp | 制約=coverage+unavailable | ✓最適 1 |
 | wingopt-cp-noshift-c1-base | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.shift_costs=False, 制約=coverage+unavailable | ✓最適 1 |
+| wingopt-cp-nolns-c1-base | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.lns=off, 制約=coverage+unavailable | ✓最適 1 |
+| wingopt-cp-cardinality-c1-base | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.cost_bound=cardinality, 制約=coverage+unavailable | ✓最適 1 |
 | glpk-c1-base | GLPK | `daily_assignment/glpk` | glpk | 制約=coverage+unavailable | ✓最適 1 |
 | wingopt-cp-cardinality-c2-consecutive | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.cost_bound=cardinality, 制約=coverage+unavailable+max_consecutive_work | ✓最適 1 |
-| wingopt-cp-noshift-c2-consecutive | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.shift_costs=False, 制約=coverage+unavailable+max_consecutive_work | ✓最適 1 |
 | wingopt-cp-c2-consecutive | wingopt | `daily_assignment/wingopt` | wingopt.cp | 制約=coverage+unavailable+max_consecutive_work | ✓最適 1 |
+| wingopt-cp-noshift-c2-consecutive | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.shift_costs=False, 制約=coverage+unavailable+max_consecutive_work | ✓最適 1 |
 | wingopt-cp-nolns-c2-consecutive | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.lns=off, 制約=coverage+unavailable+max_consecutive_work | ✓最適 1 |
 | glpk-c2-consecutive | GLPK | `daily_assignment/glpk` | glpk | 制約=coverage+unavailable+max_consecutive_work | ✓最適 1 |
-| glpk-c3-rest-days | GLPK | `daily_assignment/glpk` | glpk | 制約=coverage+unavailable+max_consecutive_work+min_rest_days | ✓最適 1 |
+| wingopt-cp-c1-base | wingopt | `daily_assignment/wingopt` | wingopt.cp | 制約=coverage+unavailable | ✓最適 1 |
+| glpk-c4-forbidden-pair | GLPK | `daily_assignment/glpk` | glpk | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair | ✓最適 1 |
 | glpk-c7-locked | GLPK | `daily_assignment/glpk` | glpk | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
 
 ---
@@ -314,17 +314,17 @@ style: |
 ## 比べた定式化とソルバー(2/13)
 | 方式 | 系統 | 定式化 | ソルバー | 設定 | 状態 |
 | --- | --- | --- | --- | --- | --- |
-| glpk-c5-rest-interval | GLPK | `daily_assignment/glpk` | glpk | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval | ✓最適 1 |
+| glpk-c3-rest-days | GLPK | `daily_assignment/glpk` | glpk | 制約=coverage+unavailable+max_consecutive_work+min_rest_days | ✓最適 1 |
 | glpk-c6-work-range | GLPK | `daily_assignment/glpk` | glpk | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range | ✓最適 1 |
-| glpk-c4-forbidden-pair | GLPK | `daily_assignment/glpk` | glpk | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair | ✓最適 1 |
-| wingopt-c1-base | wingopt | `daily_assignment/wingopt` | wingopt.mip | 制約=coverage+unavailable | ✓最適 1 |
-| scip-c1-base | SCIP | `daily_assignment/pyscipopt` | scip | 制約=coverage+unavailable | ✓最適 1 |
+| glpk-c5-rest-interval | GLPK | `daily_assignment/glpk` | glpk | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval | ✓最適 1 |
 | wingopt-cp-lower-c1-base | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.value_selection=lower, 制約=coverage+unavailable | ✓最適 1 |
 | wingopt-cp-lower-c2-consecutive | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.value_selection=lower, 制約=coverage+unavailable+max_consecutive_work | ✓最適 1 |
+| scip-c1-base | SCIP | `daily_assignment/pyscipopt` | scip | 制約=coverage+unavailable | ✓最適 1 |
+| wingopt-c7-locked | wingopt | `daily_assignment/wingopt` | wingopt.mip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
 | wingopt-c2-consecutive | wingopt | `daily_assignment/wingopt` | wingopt.mip | 制約=coverage+unavailable+max_consecutive_work | ✓最適 1 |
+| wingopt-c1-base | wingopt | `daily_assignment/wingopt` | wingopt.mip | 制約=coverage+unavailable | ✓最適 1 |
 | highs-c1-base | HiGHS | `daily_assignment/highspy` | highs | 制約=coverage+unavailable | ✓最適 1 |
-| wingopt-c4-forbidden-pair | wingopt | `daily_assignment/wingopt` | wingopt.mip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair | ✓最適 1 |
-| wingopt-c5-rest-interval | wingopt | `daily_assignment/wingopt` | wingopt.mip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval | ✓最適 1 |
+| wingopt-c3-rest-days | wingopt | `daily_assignment/wingopt` | wingopt.mip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days | ✓最適 1 |
 | wingopt-c6-work-range | wingopt | `daily_assignment/wingopt` | wingopt.mip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range | ✓最適 1 |
 
 ---
@@ -334,18 +334,18 @@ style: |
 ## 比べた定式化とソルバー(3/13)
 | 方式 | 系統 | 定式化 | ソルバー | 設定 | 状態 |
 | --- | --- | --- | --- | --- | --- |
-| wingopt-c3-rest-days | wingopt | `daily_assignment/wingopt` | wingopt.mip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days | ✓最適 1 |
-| wingopt-c7-locked | wingopt | `daily_assignment/wingopt` | wingopt.mip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
+| wingopt-c5-rest-interval | wingopt | `daily_assignment/wingopt` | wingopt.mip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval | ✓最適 1 |
+| wingopt-c4-forbidden-pair | wingopt | `daily_assignment/wingopt` | wingopt.mip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair | ✓最適 1 |
 | cbc-c1-base | COIN-OR | `daily_assignment/pulp` | cbc | 制約=coverage+unavailable | ✓最適 1 |
-| highs-c2-consecutive | HiGHS | `daily_assignment/highspy` | highs | 制約=coverage+unavailable+max_consecutive_work | ✓最適 1 |
-| highs-c4-forbidden-pair | HiGHS | `daily_assignment/highspy` | highs | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair | ✓最適 1 |
-| scip-c4-forbidden-pair | SCIP | `daily_assignment/pyscipopt` | scip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair | ✓最適 1 |
 | glpk-o1-pattern | GLPK | `daily_assignment/glpk` | glpk | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
+| highs-c4-forbidden-pair | HiGHS | `daily_assignment/highspy` | highs | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair | ✓最適 1 |
+| cbc-c2-consecutive | COIN-OR | `daily_assignment/pulp` | cbc | 制約=coverage+unavailable+max_consecutive_work | ✓最適 1 |
+| cbc-c4-forbidden-pair | COIN-OR | `daily_assignment/pulp` | cbc | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair | ✓最適 1 |
+| scip-c4-forbidden-pair | SCIP | `daily_assignment/pyscipopt` | scip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair | ✓最適 1 |
+| highs-c2-consecutive | HiGHS | `daily_assignment/highspy` | highs | 制約=coverage+unavailable+max_consecutive_work | ✓最適 1 |
+| highs-c3-rest-days | HiGHS | `daily_assignment/highspy` | highs | 制約=coverage+unavailable+max_consecutive_work+min_rest_days | ✓最適 1 |
 | scip-c2-consecutive | SCIP | `daily_assignment/pyscipopt` | scip | 制約=coverage+unavailable+max_consecutive_work | ✓最適 1 |
 | cbc-c3-rest-days | COIN-OR | `daily_assignment/pulp` | cbc | 制約=coverage+unavailable+max_consecutive_work+min_rest_days | ✓最適 1 |
-| cbc-c2-consecutive | COIN-OR | `daily_assignment/pulp` | cbc | 制約=coverage+unavailable+max_consecutive_work | ✓最適 1 |
-| scip-c3-rest-days | SCIP | `daily_assignment/pyscipopt` | scip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days | ✓最適 1 |
-| cbc-c4-forbidden-pair | COIN-OR | `daily_assignment/pulp` | cbc | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair | ✓最適 1 |
 
 ---
 
@@ -354,18 +354,18 @@ style: |
 ## 比べた定式化とソルバー(4/13)
 | 方式 | 系統 | 定式化 | ソルバー | 設定 | 状態 |
 | --- | --- | --- | --- | --- | --- |
-| highs-c7-locked | HiGHS | `daily_assignment/highspy` | highs | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
-| highs-c3-rest-days | HiGHS | `daily_assignment/highspy` | highs | 制約=coverage+unavailable+max_consecutive_work+min_rest_days | ✓最適 1 |
-| highs-c5-rest-interval | HiGHS | `daily_assignment/highspy` | highs | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval | ✓最適 1 |
-| highs-c6-work-range | HiGHS | `daily_assignment/highspy` | highs | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range | ✓最適 1 |
-| scip-c6-work-range | SCIP | `daily_assignment/pyscipopt` | scip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range | ✓最適 1 |
-| cbc-c5-rest-interval | COIN-OR | `daily_assignment/pulp` | cbc | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval | ✓最適 1 |
 | cbc-c7-locked | COIN-OR | `daily_assignment/pulp` | cbc | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
+| highs-c5-rest-interval | HiGHS | `daily_assignment/highspy` | highs | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval | ✓最適 1 |
+| wingopt-cp-nolns-c5-rest-interval | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.lns=off, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval | ✓最適 1 |
+| cbc-c5-rest-interval | COIN-OR | `daily_assignment/pulp` | cbc | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval | ✓最適 1 |
+| scip-c6-work-range | SCIP | `daily_assignment/pyscipopt` | scip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range | ✓最適 1 |
+| highs-c7-locked | HiGHS | `daily_assignment/highspy` | highs | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
+| wingopt-cp-nolns-c4-forbidden-pair | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.lns=off, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair | ✓最適 1 |
 | cbc-c6-work-range | COIN-OR | `daily_assignment/pulp` | cbc | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range | ✓最適 1 |
 | scip-c7-locked | SCIP | `daily_assignment/pyscipopt` | scip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
-| wingopt-cp-nolns-c5-rest-interval | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.lns=off, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval | ✓最適 1 |
+| scip-c3-rest-days | SCIP | `daily_assignment/pyscipopt` | scip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days | ✓最適 1 |
+| highs-c6-work-range | HiGHS | `daily_assignment/highspy` | highs | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range | ✓最適 1 |
 | scip-c5-rest-interval | SCIP | `daily_assignment/pyscipopt` | scip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval | ✓最適 1 |
-| wingopt-cp-nolns-c4-forbidden-pair | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.lns=off, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair | ✓最適 1 |
 
 ---
 
@@ -374,18 +374,18 @@ style: |
 ## 比べた定式化とソルバー(5/13)
 | 方式 | 系統 | 定式化 | ソルバー | 設定 | 状態 |
 | --- | --- | --- | --- | --- | --- |
-| wingopt-cp-noshift-c5-rest-interval | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.shift_costs=False, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval | ✓最適 1 |
 | wingopt-cp-c4-forbidden-pair | wingopt | `daily_assignment/wingopt` | wingopt.cp | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair | ✓最適 1 |
-| wingopt-cp-cardinality-c3-rest-days | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.cost_bound=cardinality, 制約=coverage+unavailable+max_consecutive_work+min_rest_days | ✓最適 1 |
-| wingopt-cp-nolns-c3-rest-days | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.lns=off, 制約=coverage+unavailable+max_consecutive_work+min_rest_days | ✓最適 1 |
-| wingopt-cp-cardinality-c4-forbidden-pair | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.cost_bound=cardinality, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair | ✓最適 1 |
+| wingopt-cp-noshift-c4-forbidden-pair | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.shift_costs=False, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair | ✓最適 1 |
 | wingopt-cp-lower-c5-rest-interval | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.value_selection=lower, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval | ✓最適 1 |
 | wingopt-cp-c3-rest-days | wingopt | `daily_assignment/wingopt` | wingopt.cp | 制約=coverage+unavailable+max_consecutive_work+min_rest_days | ✓最適 1 |
+| wingopt-cp-noshift-c3-rest-days | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.shift_costs=False, 制約=coverage+unavailable+max_consecutive_work+min_rest_days | ✓最適 1 |
+| wingopt-cp-cardinality-c4-forbidden-pair | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.cost_bound=cardinality, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair | ✓最適 1 |
+| wingopt-cp-cardinality-c3-rest-days | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.cost_bound=cardinality, 制約=coverage+unavailable+max_consecutive_work+min_rest_days | ✓最適 1 |
+| wingopt-cp-cardinality-c5-rest-interval | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.cost_bound=cardinality, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval | ✓最適 1 |
+| wingopt-cp-noshift-c5-rest-interval | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.shift_costs=False, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval | ✓最適 1 |
 | wingopt-cp-lower-c4-forbidden-pair | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.value_selection=lower, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair | ✓最適 1 |
 | glpk-o4-deviation | GLPK | `daily_assignment/glpk` | glpk | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
-| wingopt-o1-pattern | wingopt | `daily_assignment/wingopt` | wingopt.mip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
-| wingopt-cp-noshift-c4-forbidden-pair | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.shift_costs=False, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair | ✓最適 1 |
-| wingopt-cp-cardinality-c5-rest-interval | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.cost_bound=cardinality, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval | ✓最適 1 |
+| glpk-o5-shift-fairness | GLPK | `daily_assignment/glpk` | glpk | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
 
 ---
 
@@ -394,18 +394,18 @@ style: |
 ## 比べた定式化とソルバー(6/13)
 | 方式 | 系統 | 定式化 | ソルバー | 設定 | 状態 |
 | --- | --- | --- | --- | --- | --- |
-| glpk-o5-shift-fairness | GLPK | `daily_assignment/glpk` | glpk | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
-| wingopt-cp-lower-c3-rest-days | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.value_selection=lower, 制約=coverage+unavailable+max_consecutive_work+min_rest_days | ✓最適 1 |
 | wingopt-cp-c5-rest-interval | wingopt | `daily_assignment/wingopt` | wingopt.cp | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval | ✓最適 1 |
-| wingopt-cp-noshift-c3-rest-days | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.shift_costs=False, 制約=coverage+unavailable+max_consecutive_work+min_rest_days | ✓最適 1 |
+| wingopt-cp-lower-c3-rest-days | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.value_selection=lower, 制約=coverage+unavailable+max_consecutive_work+min_rest_days | ✓最適 1 |
 | scip-o1-pattern | SCIP | `daily_assignment/pyscipopt` | scip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
+| wingopt-o1-pattern | wingopt | `daily_assignment/wingopt` | wingopt.mip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
+| wingopt-cp-nolns-c3-rest-days | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.lns=off, 制約=coverage+unavailable+max_consecutive_work+min_rest_days | ✓最適 1 |
 | highs-o1-pattern | HiGHS | `daily_assignment/highspy` | highs | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
 | highs-o5-shift-fairness | HiGHS | `daily_assignment/highspy` | highs | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
-| highs-o4-deviation | HiGHS | `daily_assignment/highspy` | highs | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
 | scip-o4-deviation | SCIP | `daily_assignment/pyscipopt` | scip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
 | scip-o5-shift-fairness | SCIP | `daily_assignment/pyscipopt` | scip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
+| glpk-o2-preferred-pair | GLPK | `daily_assignment/glpk` | glpk | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
 | cbc-o1-pattern | COIN-OR | `daily_assignment/pulp` | cbc | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
-| wingopt-o4-deviation | wingopt | `daily_assignment/wingopt` | wingopt.mip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
+| cbc-o4-deviation | COIN-OR | `daily_assignment/pulp` | cbc | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
 
 ---
 
@@ -414,18 +414,18 @@ style: |
 ## 比べた定式化とソルバー(7/13)
 | 方式 | 系統 | 定式化 | ソルバー | 設定 | 状態 |
 | --- | --- | --- | --- | --- | --- |
-| wingopt-o5-shift-fairness | wingopt | `daily_assignment/wingopt` | wingopt.mip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
-| glpk-o2-preferred-pair | GLPK | `daily_assignment/glpk` | glpk | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
-| cbc-o4-deviation | COIN-OR | `daily_assignment/pulp` | cbc | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
-| glpk-o3-overstaffing | GLPK | `daily_assignment/glpk` | glpk | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
+| highs-o4-deviation | HiGHS | `daily_assignment/highspy` | highs | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
 | cbc-o5-shift-fairness | COIN-OR | `daily_assignment/pulp` | cbc | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
-| highs-o2-preferred-pair | HiGHS | `daily_assignment/highspy` | highs | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
+| glpk-o3-overstaffing | GLPK | `daily_assignment/glpk` | glpk | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
+| wingopt-o4-deviation | wingopt | `daily_assignment/wingopt` | wingopt.mip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
 | highs-o3-overstaffing | HiGHS | `daily_assignment/highspy` | highs | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
+| highs-o2-preferred-pair | HiGHS | `daily_assignment/highspy` | highs | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
+| wingopt-o5-shift-fairness | wingopt | `daily_assignment/wingopt` | wingopt.mip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
 | scip-o2-preferred-pair | SCIP | `daily_assignment/pyscipopt` | scip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
 | scip-o3-overstaffing | SCIP | `daily_assignment/pyscipopt` | scip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
-| wingopt-o3-overstaffing | wingopt | `daily_assignment/wingopt` | wingopt.mip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
-| wingopt-o2-preferred-pair | wingopt | `daily_assignment/wingopt` | wingopt.mip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
 | cbc-o3-overstaffing | COIN-OR | `daily_assignment/pulp` | cbc | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
+| cbc-o2-preferred-pair | COIN-OR | `daily_assignment/pulp` | cbc | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
+| wingopt-cp-c7-locked | wingopt | `daily_assignment/wingopt` | wingopt.cp | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
 
 ---
 
@@ -434,18 +434,18 @@ style: |
 ## 比べた定式化とソルバー(8/13)
 | 方式 | 系統 | 定式化 | ソルバー | 設定 | 状態 |
 | --- | --- | --- | --- | --- | --- |
-| cbc-o2-preferred-pair | COIN-OR | `daily_assignment/pulp` | cbc | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
+| wingopt-o2-preferred-pair | wingopt | `daily_assignment/wingopt` | wingopt.mip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
+| wingopt-o3-overstaffing | wingopt | `daily_assignment/wingopt` | wingopt.mip | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
+| wingopt-cp-lower-c7-locked | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.value_selection=lower, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
 | cpsat-c1-base | Google | `daily_assignment/cpsat` | cpsat | 制約=coverage+unavailable | ✓最適 1 |
 | cpsat-c4-forbidden-pair | Google | `daily_assignment/cpsat` | cpsat | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair | ✓最適 1 |
-| cpsat-c3-rest-days | Google | `daily_assignment/cpsat` | cpsat | 制約=coverage+unavailable+max_consecutive_work+min_rest_days | ✓最適 1 |
 | cpsat-c2-consecutive | Google | `daily_assignment/cpsat` | cpsat | 制約=coverage+unavailable+max_consecutive_work | ✓最適 1 |
-| wingopt-cp-lower-c7-locked | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.value_selection=lower, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
-| wingopt-cp-c7-locked | wingopt | `daily_assignment/wingopt` | wingopt.cp | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
-| cpsat-c7-locked | Google | `daily_assignment/cpsat` | cpsat | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
-| cpsat-c5-rest-interval | Google | `daily_assignment/cpsat` | cpsat | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval | ✓最適 1 |
 | wingopt-cp-noshift-c7-locked | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.shift_costs=False, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
-| wingopt-cp-linear-bound-c1-base | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.cost_bound=linear, 制約=coverage+unavailable | △実行可能(最適と未証明) 1 |
-| wingopt-cp-linear-bound-c2-consecutive | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.cost_bound=linear, 制約=coverage+unavailable+max_consecutive_work | △実行可能(最適と未証明) 1 |
+| cpsat-c3-rest-days | Google | `daily_assignment/cpsat` | cpsat | 制約=coverage+unavailable+max_consecutive_work+min_rest_days | ✓最適 1 |
+| cpsat-c7-locked | Google | `daily_assignment/cpsat` | cpsat | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | ✓最適 1 |
+| wingopt-cp-c6-work-range | wingopt | `daily_assignment/wingopt` | wingopt.cp | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range | ✓最適 1 |
+| wingopt-cp-noshift-c6-work-range | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.shift_costs=False, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range | ✓最適 1 |
+| wingopt-cp-nolns-c6-work-range | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.lns=off, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range | ✓最適 1 |
 
 ---
 
@@ -454,15 +454,15 @@ style: |
 ## 比べた定式化とソルバー(9/13)
 | 方式 | 系統 | 定式化 | ソルバー | 設定 | 状態 |
 | --- | --- | --- | --- | --- | --- |
+| wingopt-cp-lower-c6-work-range | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.value_selection=lower, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range | ✓最適 1 |
+| cpsat-c5-rest-interval | Google | `daily_assignment/cpsat` | cpsat | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval | ✓最適 1 |
+| wingopt-cp-linear-bound-c1-base | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.cost_bound=linear, 制約=coverage+unavailable | △実行可能(最適と未証明) 1 |
+| wingopt-cp-linear-bound-c2-consecutive | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.cost_bound=linear, 制約=coverage+unavailable+max_consecutive_work | △実行可能(最適と未証明) 1 |
 | wingopt-cp-linear-bound-c3-rest-days | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.cost_bound=linear, 制約=coverage+unavailable+max_consecutive_work+min_rest_days | △実行可能(最適と未証明) 1 |
 | wingopt-cp-linear-bound-c4-forbidden-pair | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.cost_bound=linear, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair | △実行可能(最適と未証明) 1 |
 | wingopt-cp-linear-bound-c5-rest-interval | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.cost_bound=linear, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval | △実行可能(最適と未証明) 1 |
-| wingopt-cp-c6-work-range | wingopt | `daily_assignment/wingopt` | wingopt.cp | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range | △実行可能(最適と未証明) 1 |
 | wingopt-cp-cardinality-c6-work-range | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.cost_bound=cardinality, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range | △実行可能(最適と未証明) 1 |
 | wingopt-cp-linear-bound-c6-work-range | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.cost_bound=linear, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range | △実行可能(最適と未証明) 1 |
-| wingopt-cp-noshift-c6-work-range | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.shift_costs=False, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range | △実行可能(最適と未証明) 1 |
-| wingopt-cp-lower-c6-work-range | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.value_selection=lower, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range | △実行可能(最適と未証明) 1 |
-| wingopt-cp-nolns-c6-work-range | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.lns=off, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range | △実行可能(最適と未証明) 1 |
 | cpsat-c6-work-range | Google | `daily_assignment/cpsat` | cpsat | 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range | △実行可能(最適と未証明) 1 |
 | wingopt-cp-cardinality-c7-locked | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.cost_bound=cardinality, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | △実行可能(最適と未証明) 1 |
 | wingopt-cp-linear-bound-c7-locked | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.cost_bound=linear, 制約=coverage+unavailable+max_consecutive_work+min_rest_days+forbidden_pair+rest_interval+monthly_work_range+locked_assignment | △実行可能(最適と未証明) 1 |
@@ -580,18 +580,18 @@ style: |
 
 | 方式 | 8x14 |
 | --- | ---: |
-| wingopt-cp-cardinality-c1-base | ✓ 1.83 ms(1/1) |
-| wingopt-cp-nolns-c1-base | ✓ 1.98 ms(1/1) |
-| wingopt-cp-c1-base | ✓ 2.10 ms(1/1) |
-| wingopt-cp-noshift-c1-base | ✓ 2.13 ms(1/1) |
+| wingopt-cp-noshift-c1-base | ✓ 2.02 ms(1/1) |
+| wingopt-cp-nolns-c1-base | ✓ 2.09 ms(1/1) |
+| wingopt-cp-cardinality-c1-base | ✓ 2.44 ms(1/1) |
 | glpk-c1-base | ✓ 2.89 ms(1/1) |
-| wingopt-cp-cardinality-c2-consecutive | ✓ 3.38 ms(1/1) |
-| wingopt-cp-noshift-c2-consecutive | ✓ 3.48 ms(1/1) |
-| wingopt-cp-c2-consecutive | ✓ 3.72 ms(1/1) |
-| wingopt-cp-nolns-c2-consecutive | ✓ 4.10 ms(1/1) |
-| glpk-c2-consecutive | ✓ 4.67 ms(1/1) |
-| glpk-c3-rest-days | ✓ 4.73 ms(1/1) |
-| glpk-c7-locked | ✓ 5.77 ms(1/1) |
+| wingopt-cp-cardinality-c2-consecutive | ✓ 3.88 ms(1/1) |
+| wingopt-cp-c2-consecutive | ✓ 4.05 ms(1/1) |
+| wingopt-cp-noshift-c2-consecutive | ✓ 4.24 ms(1/1) |
+| wingopt-cp-nolns-c2-consecutive | ✓ 4.26 ms(1/1) |
+| glpk-c2-consecutive | ✓ 4.55 ms(1/1) |
+| wingopt-cp-c1-base | ✓ 5.14 ms(1/1) |
+| glpk-c4-forbidden-pair | ✓ 5.43 ms(1/1) |
+| glpk-c7-locked | ✓ 5.68 ms(1/1) |
 
 ---
 
@@ -602,18 +602,18 @@ style: |
 
 | 方式 | 8x14 |
 | --- | ---: |
-| glpk-c5-rest-interval | ✓ 5.89 ms(1/1) |
-| glpk-c6-work-range | ✓ 6.02 ms(1/1) |
-| glpk-c4-forbidden-pair | ✓ 6.13 ms(1/1) |
-| wingopt-c1-base | ✓ 0.013 s(1/1) |
-| scip-c1-base | ✓ 0.014 s(1/1) |
+| glpk-c3-rest-days | ✓ 5.88 ms(1/1) |
+| glpk-c6-work-range | ✓ 6.89 ms(1/1) |
+| glpk-c5-rest-interval | ✓ 7.83 ms(1/1) |
 | wingopt-cp-lower-c1-base | ✓ 0.014 s(1/1) |
 | wingopt-cp-lower-c2-consecutive | ✓ 0.014 s(1/1) |
-| wingopt-c2-consecutive | ✓ 0.019 s(1/1) |
-| highs-c1-base | ✓ 0.020 s(1/1) |
-| wingopt-c4-forbidden-pair | ✓ 0.021 s(1/1) |
-| wingopt-c5-rest-interval | ✓ 0.022 s(1/1) |
-| wingopt-c6-work-range | ✓ 0.023 s(1/1) |
+| scip-c1-base | ✓ 0.015 s(1/1) |
+| wingopt-c7-locked | ✓ 0.020 s(1/1) |
+| wingopt-c2-consecutive | ✓ 0.020 s(1/1) |
+| wingopt-c1-base | ✓ 0.022 s(1/1) |
+| highs-c1-base | ✓ 0.022 s(1/1) |
+| wingopt-c3-rest-days | ✓ 0.023 s(1/1) |
+| wingopt-c6-work-range | ✓ 0.024 s(1/1) |
 
 ---
 
@@ -624,18 +624,18 @@ style: |
 
 | 方式 | 8x14 |
 | --- | ---: |
-| wingopt-c3-rest-days | ✓ 0.023 s(1/1) |
-| wingopt-c7-locked | ✓ 0.026 s(1/1) |
-| cbc-c1-base | ✓ 0.031 s(1/1) |
-| highs-c2-consecutive | ✓ 0.033 s(1/1) |
-| highs-c4-forbidden-pair | ✓ 0.035 s(1/1) |
-| scip-c4-forbidden-pair | ✓ 0.035 s(1/1) |
-| glpk-o1-pattern | ✓ 0.035 s(1/1) |
-| scip-c2-consecutive | ✓ 0.036 s(1/1) |
-| cbc-c3-rest-days | ✓ 0.039 s(1/1) |
+| wingopt-c5-rest-interval | ✓ 0.024 s(1/1) |
+| wingopt-c4-forbidden-pair | ✓ 0.029 s(1/1) |
+| cbc-c1-base | ✓ 0.030 s(1/1) |
+| glpk-o1-pattern | ✓ 0.033 s(1/1) |
+| highs-c4-forbidden-pair | ✓ 0.036 s(1/1) |
 | cbc-c2-consecutive | ✓ 0.039 s(1/1) |
-| scip-c3-rest-days | ✓ 0.040 s(1/1) |
-| cbc-c4-forbidden-pair | ✓ 0.040 s(1/1) |
+| cbc-c4-forbidden-pair | ✓ 0.042 s(1/1) |
+| scip-c4-forbidden-pair | ✓ 0.042 s(1/1) |
+| highs-c2-consecutive | ✓ 0.042 s(1/1) |
+| highs-c3-rest-days | ✓ 0.043 s(1/1) |
+| scip-c2-consecutive | ✓ 0.049 s(1/1) |
+| cbc-c3-rest-days | ✓ 0.051 s(1/1) |
 
 ---
 
@@ -646,18 +646,18 @@ style: |
 
 | 方式 | 8x14 |
 | --- | ---: |
-| highs-c7-locked | ✓ 0.042 s(1/1) |
-| highs-c3-rest-days | ✓ 0.047 s(1/1) |
-| highs-c5-rest-interval | ✓ 0.052 s(1/1) |
-| highs-c6-work-range | ✓ 0.056 s(1/1) |
-| scip-c6-work-range | ✓ 0.056 s(1/1) |
-| cbc-c5-rest-interval | ✓ 0.057 s(1/1) |
-| cbc-c7-locked | ✓ 0.057 s(1/1) |
-| cbc-c6-work-range | ✓ 0.061 s(1/1) |
-| scip-c7-locked | ✓ 0.061 s(1/1) |
-| wingopt-cp-nolns-c5-rest-interval | ✓ 0.067 s(1/1) |
-| scip-c5-rest-interval | ✓ 0.068 s(1/1) |
-| wingopt-cp-nolns-c4-forbidden-pair | ✓ 0.071 s(1/1) |
+| cbc-c7-locked | ✓ 0.052 s(1/1) |
+| highs-c5-rest-interval | ✓ 0.054 s(1/1) |
+| wingopt-cp-nolns-c5-rest-interval | ✓ 0.055 s(1/1) |
+| cbc-c5-rest-interval | ✓ 0.056 s(1/1) |
+| scip-c6-work-range | ✓ 0.057 s(1/1) |
+| highs-c7-locked | ✓ 0.060 s(1/1) |
+| wingopt-cp-nolns-c4-forbidden-pair | ✓ 0.062 s(1/1) |
+| cbc-c6-work-range | ✓ 0.063 s(1/1) |
+| scip-c7-locked | ✓ 0.063 s(1/1) |
+| scip-c3-rest-days | ✓ 0.066 s(1/1) |
+| highs-c6-work-range | ✓ 0.066 s(1/1) |
+| scip-c5-rest-interval | ✓ 0.069 s(1/1) |
 
 ---
 
@@ -668,18 +668,18 @@ style: |
 
 | 方式 | 8x14 |
 | --- | ---: |
-| wingopt-cp-noshift-c5-rest-interval | ✓ 0.083 s(1/1) |
-| wingopt-cp-c4-forbidden-pair | ✓ 0.084 s(1/1) |
-| wingopt-cp-cardinality-c3-rest-days | ✓ 0.085 s(1/1) |
-| wingopt-cp-nolns-c3-rest-days | ✓ 0.086 s(1/1) |
-| wingopt-cp-cardinality-c4-forbidden-pair | ✓ 0.088 s(1/1) |
-| wingopt-cp-lower-c5-rest-interval | ✓ 0.098 s(1/1) |
-| wingopt-cp-c3-rest-days | ✓ 0.099 s(1/1) |
-| wingopt-cp-lower-c4-forbidden-pair | ✓ 0.105 s(1/1) |
-| glpk-o4-deviation | ✓ 0.107 s(1/1) |
-| wingopt-o1-pattern | ✓ 0.108 s(1/1) |
-| wingopt-cp-noshift-c4-forbidden-pair | ✓ 0.110 s(1/1) |
-| wingopt-cp-cardinality-c5-rest-interval | ✓ 0.110 s(1/1) |
+| wingopt-cp-c4-forbidden-pair | ✓ 0.070 s(1/1) |
+| wingopt-cp-noshift-c4-forbidden-pair | ✓ 0.071 s(1/1) |
+| wingopt-cp-lower-c5-rest-interval | ✓ 0.084 s(1/1) |
+| wingopt-cp-c3-rest-days | ✓ 0.085 s(1/1) |
+| wingopt-cp-noshift-c3-rest-days | ✓ 0.088 s(1/1) |
+| wingopt-cp-cardinality-c4-forbidden-pair | ✓ 0.091 s(1/1) |
+| wingopt-cp-cardinality-c3-rest-days | ✓ 0.091 s(1/1) |
+| wingopt-cp-cardinality-c5-rest-interval | ✓ 0.092 s(1/1) |
+| wingopt-cp-noshift-c5-rest-interval | ✓ 0.093 s(1/1) |
+| wingopt-cp-lower-c4-forbidden-pair | ✓ 0.094 s(1/1) |
+| glpk-o4-deviation | ✓ 0.105 s(1/1) |
+| glpk-o5-shift-fairness | ✓ 0.107 s(1/1) |
 
 ---
 
@@ -690,18 +690,18 @@ style: |
 
 | 方式 | 8x14 |
 | --- | ---: |
-| glpk-o5-shift-fairness | ✓ 0.121 s(1/1) |
-| wingopt-cp-lower-c3-rest-days | ✓ 0.131 s(1/1) |
-| wingopt-cp-c5-rest-interval | ✓ 0.136 s(1/1) |
-| wingopt-cp-noshift-c3-rest-days | ✓ 0.155 s(1/1) |
-| scip-o1-pattern | ✓ 0.174 s(1/1) |
-| highs-o1-pattern | ✓ 0.181 s(1/1) |
-| highs-o5-shift-fairness | ✓ 0.254 s(1/1) |
-| highs-o4-deviation | ✓ 0.293 s(1/1) |
-| scip-o4-deviation | ✓ 0.308 s(1/1) |
-| scip-o5-shift-fairness | ✓ 0.355 s(1/1) |
-| cbc-o1-pattern | ✓ 0.374 s(1/1) |
-| wingopt-o4-deviation | ✓ 0.406 s(1/1) |
+| wingopt-cp-c5-rest-interval | ✓ 0.116 s(1/1) |
+| wingopt-cp-lower-c3-rest-days | ✓ 0.139 s(1/1) |
+| scip-o1-pattern | ✓ 0.180 s(1/1) |
+| wingopt-o1-pattern | ✓ 0.184 s(1/1) |
+| wingopt-cp-nolns-c3-rest-days | ✓ 0.186 s(1/1) |
+| highs-o1-pattern | ✓ 0.208 s(1/1) |
+| highs-o5-shift-fairness | ✓ 0.234 s(1/1) |
+| scip-o4-deviation | ✓ 0.336 s(1/1) |
+| scip-o5-shift-fairness | ✓ 0.352 s(1/1) |
+| glpk-o2-preferred-pair | ✓ 0.507 s(1/1) |
+| cbc-o1-pattern | ✓ 0.529 s(1/1) |
+| cbc-o4-deviation | ✓ 0.592 s(1/1) |
 
 ---
 
@@ -712,18 +712,18 @@ style: |
 
 | 方式 | 8x14 |
 | --- | ---: |
-| wingopt-o5-shift-fairness | ✓ 0.470 s(1/1) |
-| glpk-o2-preferred-pair | ✓ 0.501 s(1/1) |
-| cbc-o4-deviation | ✓ 0.639 s(1/1) |
-| glpk-o3-overstaffing | ✓ 0.646 s(1/1) |
-| cbc-o5-shift-fairness | ✓ 0.654 s(1/1) |
-| highs-o2-preferred-pair | ✓ 0.741 s(1/1) |
-| highs-o3-overstaffing | ✓ 0.773 s(1/1) |
-| scip-o2-preferred-pair | ✓ 0.886 s(1/1) |
-| scip-o3-overstaffing | ✓ 0.964 s(1/1) |
-| wingopt-o3-overstaffing | ✓ 1.055 s(1/1) |
-| wingopt-o2-preferred-pair | ✓ 1.119 s(1/1) |
-| cbc-o3-overstaffing | ✓ 1.229 s(1/1) |
+| highs-o4-deviation | ✓ 0.640 s(1/1) |
+| cbc-o5-shift-fairness | ✓ 0.667 s(1/1) |
+| glpk-o3-overstaffing | ✓ 0.700 s(1/1) |
+| wingopt-o4-deviation | ✓ 0.734 s(1/1) |
+| highs-o3-overstaffing | ✓ 0.751 s(1/1) |
+| highs-o2-preferred-pair | ✓ 0.781 s(1/1) |
+| wingopt-o5-shift-fairness | ✓ 0.829 s(1/1) |
+| scip-o2-preferred-pair | ✓ 0.861 s(1/1) |
+| scip-o3-overstaffing | ✓ 0.944 s(1/1) |
+| cbc-o3-overstaffing | ✓ 1.339 s(1/1) |
+| cbc-o2-preferred-pair | ✓ 1.373 s(1/1) |
+| wingopt-cp-c7-locked | ✓ 1.430 s(1/1) |
 
 ---
 
@@ -734,18 +734,18 @@ style: |
 
 | 方式 | 8x14 |
 | --- | ---: |
-| cbc-o2-preferred-pair | ✓ 1.255 s(1/1) |
-| cpsat-c1-base | ✓ 3.468 s(1/1) |
-| cpsat-c4-forbidden-pair | ✓ 3.908 s(1/1) |
-| cpsat-c3-rest-days | ✓ 4.746 s(1/1) |
-| cpsat-c2-consecutive | ✓ 5.433 s(1/1) |
-| wingopt-cp-lower-c7-locked | ✓ 8.900 s(1/1) |
-| wingopt-cp-c7-locked | ✓ 12.4 s(1/1) |
-| cpsat-c7-locked | ✓ 13.4 s(1/1) |
-| cpsat-c5-rest-interval | ✓ 23.1 s(1/1) |
-| wingopt-cp-noshift-c7-locked | ✓ 24.4 s(1/1) |
-| wingopt-cp-linear-bound-c1-base | △実行可能(最適と未証明) |
-| wingopt-cp-linear-bound-c2-consecutive | △実行可能(最適と未証明) |
+| wingopt-o2-preferred-pair | ✓ 1.602 s(1/1) |
+| wingopt-o3-overstaffing | ✓ 2.227 s(1/1) |
+| wingopt-cp-lower-c7-locked | ✓ 3.295 s(1/1) |
+| cpsat-c1-base | ✓ 3.982 s(1/1) |
+| cpsat-c4-forbidden-pair | ✓ 5.248 s(1/1) |
+| cpsat-c2-consecutive | ✓ 5.685 s(1/1) |
+| wingopt-cp-noshift-c7-locked | ✓ 5.853 s(1/1) |
+| cpsat-c3-rest-days | ✓ 7.892 s(1/1) |
+| cpsat-c7-locked | ✓ 14.9 s(1/1) |
+| wingopt-cp-c6-work-range | ✓ 17.9 s(1/1) |
+| wingopt-cp-noshift-c6-work-range | ✓ 18.2 s(1/1) |
+| wingopt-cp-nolns-c6-work-range | ✓ 22.0 s(1/1) |
 
 ---
 
@@ -756,15 +756,15 @@ style: |
 
 | 方式 | 8x14 |
 | --- | ---: |
+| wingopt-cp-lower-c6-work-range | ✓ 22.4 s(1/1) |
+| cpsat-c5-rest-interval | ✓ 24.0 s(1/1) |
+| wingopt-cp-linear-bound-c1-base | △実行可能(最適と未証明) |
+| wingopt-cp-linear-bound-c2-consecutive | △実行可能(最適と未証明) |
 | wingopt-cp-linear-bound-c3-rest-days | △実行可能(最適と未証明) |
 | wingopt-cp-linear-bound-c4-forbidden-pair | △実行可能(最適と未証明) |
 | wingopt-cp-linear-bound-c5-rest-interval | △実行可能(最適と未証明) |
-| wingopt-cp-c6-work-range | △実行可能(最適と未証明) |
 | wingopt-cp-cardinality-c6-work-range | △実行可能(最適と未証明) |
 | wingopt-cp-linear-bound-c6-work-range | △実行可能(最適と未証明) |
-| wingopt-cp-noshift-c6-work-range | △実行可能(最適と未証明) |
-| wingopt-cp-lower-c6-work-range | △実行可能(最適と未証明) |
-| wingopt-cp-nolns-c6-work-range | △実行可能(最適と未証明) |
 | cpsat-c6-work-range | △実行可能(最適と未証明) |
 | wingopt-cp-cardinality-c7-locked | △実行可能(最適と未証明) |
 | wingopt-cp-linear-bound-c7-locked | △実行可能(最適と未証明) |
@@ -865,10 +865,10 @@ style: |
 | seed | 0(繰り返し 1 回) |
 | インスタンス | 8x14 |
 | 時間の測り方 | ソルバー自身の時間(取れなければ求解の呼び出しの壁時計)。モデルの構築・受け渡しは含めない |
-| 実行した期間 | 2026-11-04T16:33:26+00:00 〜 2026-11-05T20:14:22+00:00 |
+| 実行した期間 | 2026-11-11T05:11:33+00:00 〜 2026-11-11T05:46:22+00:00 |
 | OS | Windows-11-10.0.26300-SP0 |
 | CPU | AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD(16 論理コア) |
 | Python | 3.14.6 |
 | パッケージ | wingopt-bench 0.0.0・pulp 4.2.0・cbcbox 2.929・pyscipopt 6.3.0・ortools 9.15.6755・highspy 1.15.1・swiglpk 5.0.13・wingopt 0.0.0 |
-| 測った wingopt | 044c435023046088c547eb95ec80514d77be64fd(release)(`just wingopt-wheel` で作った wheel) |
-| commit | wingopt-bench `e65648f551f4e786ae5b1cf52b3fe88034120859+dirty`・wingopt `044c435023046088c547eb95ec80514d77be64fd(release)` |
+| 測った wingopt | aaaffe8a6da2fd19960b93966aadba5ab519a509(release)(`just wingopt-wheel` で作った wheel) |
+| commit | wingopt-bench `fba6d11f0f026651051540179d6f712c99183411+dirty`・wingopt `aaaffe8a6da2fd19960b93966aadba5ab519a509(release)` |

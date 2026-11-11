@@ -19,9 +19,9 @@ style: |
 
 ## 結論
 
-- 最も良い方式は wingopt-noscale(解けた数 8/8、時間の幾何平均 0.181 s)。
+- 最も良い方式は wingopt-noscale(解けた数 8/8、時間の幾何平均 0.218 s)。
 - wingopt の wingopt-noscale が最も良い方式。
-- 最も大きい 3000x600 で最速は clp(2.371 s)。
+- 最も大きい 3000x600 で最速は clp(2.540 s)。
 
 **正しさの食い違い**(全件は最後の「詳細:正しさの食い違い」):
 
@@ -34,41 +34,53 @@ style: |
 
 <!-- _class: dense -->
 
-## 結論:方式ごとの要約(1/2)
+## 結論:方式ごとの要約(1/3)
 | 順 | 方式 | 解けた数 | 時間(解けた回) | 時間(シフト 10 秒・未解決は制限値) | 反復回数(平均) |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 1 | wingopt-noscale | 8/8 | 0.181 s | 0.835 s | 798 |
-| 2 | wingopt | 8/8 | 0.213 s | 0.925 s | 862 |
-| 3 | wingopt-dense-inverse | 8/8 | 0.183 s | 0.931 s | 862 |
-| 4 | highs | 8/8 | 0.309 s | 1.135 s | 941 |
-| 5 | wingopt-mip | 8/8 | 0.249 s | 1.144 s | 862 |
-| 6 | wingopt-noparallel-rows | 8/8 | 0.263 s | 1.157 s | 862 |
-| 7 | wingopt-bound-flipping | 8/8 | 0.245 s | 1.205 s | 936 |
-| 8 | highs-ipm | 8/8 | 0.410 s | 1.242 s | 18 |
-| 9 | wingopt-ipm | 8/8 | 0.231 s | 1.362 s | 18 |
-| 10 | wingopt-recompute | 8/8 | 0.270 s | 1.381 s | 862 |
-| 11 | wingopt-ipm-dense | 8/8 | 0.343 s | 1.820 s | 18 |
-| 12 | glop | 8/8 | 0.429 s | 2.202 s | 2,013 |
+| 1 | wingopt-noscale | 8/8 | 0.218 s | 0.987 s | 798 |
+| 2 | wingopt-dense-inverse | 8/8 | 0.195 s | 1.015 s | 862 |
+| 3 | wingopt | 8/8 | 0.217 s | 1.075 s | 862 |
+| 4 | wingopt-noperturbation | 8/8 | 0.218 s | 1.110 s | 862 |
+| 5 | wingopt-harris | 8/8 | 0.223 s | 1.119 s | 862 |
+| 6 | highs | 8/8 | 0.339 s | 1.242 s | 941 |
+| 7 | wingopt-mip | 8/8 | 0.319 s | 1.363 s | 862 |
+| 8 | wingopt-noparallel-rows | 8/8 | 0.277 s | 1.370 s | 862 |
+| 9 | wingopt-ipm | 8/8 | 0.256 s | 1.377 s | 18 |
+| 10 | highs-ipm | 8/8 | 0.458 s | 1.385 s | 18 |
+| 11 | wingopt-bound-flipping | 8/8 | 0.290 s | 1.458 s | 936 |
+| 12 | wingopt-recompute | 8/8 | 0.303 s | 1.618 s | 862 |
 
 ---
 
 <!-- _class: dense -->
 
-## 結論:方式ごとの要約(2/2)
+## 結論:方式ごとの要約(2/3)
 | 順 | 方式 | 解けた数 | 時間(解けた回) | 時間(シフト 10 秒・未解決は制限値) | 反復回数(平均) |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 13 | wingopt-ipm-rows | 8/8 | 0.580 s | 2.843 s | 18 |
-| 14 | scip | 8/8 | 1.094 s | 4.091 s | 5,386 |
-| 15 | wingopt-ipm-noparallel-rows | 8/8 | 0.818 s | 4.341 s | 18 |
-| 16 | glpk | 8/8 | 1.195 s | 6.817 s | 2,689 |
-| 17 | wingopt-largest-infeasibility | 8/8 | 1.251 s | 7.702 s | 7,541 |
-| 18 | clp | 7/8 | 0.118 s | 3.358 s | 645 |
-| 19 | wingopt-primal | 6/8 | 0.741 s | 12.2 s | 18,008 |
-| 20 | glpk-ipm | 6/8 | 1.759 s | 15.6 s | - |
-| 21 | cbc | 4/8 | 0.046 s | 16.6 s | 298 |
-| 22 | pdlp-tight | 4/8 | 1.383 s | 24.3 s | 24,528 |
-| 23 | pdlp | 0/8 | - | 60.0 s | - |
-| 24 | cpsat | 0/8 | - | 60.0 s | - |
+| 13 | wingopt-ipm-dense | 8/8 | 0.398 s | 2.286 s | 18 |
+| 14 | glop | 8/8 | 0.451 s | 2.300 s | 2,013 |
+| 15 | wingopt-ipm-rows | 8/8 | 0.701 s | 3.095 s | 18 |
+| 16 | scip | 8/8 | 1.140 s | 4.395 s | 5,386 |
+| 17 | wingopt-ipm-noparallel-rows | 8/8 | 0.845 s | 4.566 s | 18 |
+| 18 | glpk | 8/8 | 1.297 s | 7.252 s | 2,689 |
+| 19 | wingopt-largest-infeasibility | 8/8 | 1.295 s | 8.552 s | 7,541 |
+| 20 | clp | 7/8 | 0.124 s | 3.405 s | 645 |
+| 21 | wingopt-primal | 6/8 | 0.804 s | 12.9 s | 18,008 |
+| 22 | glpk-ipm | 6/8 | 1.840 s | 16.2 s | - |
+| 23 | cbc | 4/8 | 0.046 s | 16.6 s | 298 |
+| 24 | pdlp-tight | 4/8 | 1.400 s | 24.8 s | 24,528 |
+
+---
+
+<!-- _class: dense -->
+
+## 結論:方式ごとの要約(3/3)
+| 順 | 方式 | 解けた数 | 時間(解けた回) | 時間(シフト 10 秒・未解決は制限値) | 反復回数(平均) |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 25 | wingopt-cp | 0/8 | - | 60.0 s | - |
+| 26 | wingopt-ls | 0/8 | - | 60.0 s | - |
+| 27 | pdlp | 0/8 | - | 60.0 s | - |
+| 28 | cpsat | 0/8 | - | 60.0 s | - |
 
 ---
 
@@ -83,29 +95,31 @@ style: |
 
 <!-- _class: dense -->
 
-## 比べた定式化とソルバー(1/2)
+## 比べた定式化とソルバー(1/3)
 | 方式 | 系統 | 定式化 | ソルバー | 設定 | 状態 |
 | --- | --- | --- | --- | --- | --- |
 | wingopt-noscale | wingopt | `mixture/wingopt` | wingopt.lp | lp.scaling=off | ✓最適 8 |
-| wingopt | wingopt | `mixture/wingopt` | wingopt.lp | 既定 | ✓最適 8 |
 | wingopt-dense-inverse | wingopt | `mixture/wingopt` | wingopt.lp | lp.simplex.factorization=dense_inverse | ✓最適 8 |
+| wingopt | wingopt | `mixture/wingopt` | wingopt.lp | 既定 | ✓最適 8 |
+| wingopt-noperturbation | wingopt | `mixture/wingopt` | wingopt.lp | lp.simplex.dual_perturbation=False | ✓最適 8 |
+| wingopt-harris | wingopt | `mixture/wingopt` | wingopt.lp | lp.simplex.dual_ratio=harris | ✓最適 8 |
 | highs | HiGHS | `mixture/highspy` | highs | 既定 | ✓最適 8 |
 | wingopt-mip | wingopt | `mixture/wingopt` | wingopt.mip | 既定 | ✓最適 8 |
 | wingopt-noparallel-rows | wingopt | `mixture/wingopt` | wingopt.lp | lp.presolve.parallel_rows=False | ✓最適 8 |
-| wingopt-bound-flipping | wingopt | `mixture/wingopt` | wingopt.lp | lp.simplex.dual_ratio=bound_flipping | ✓最適 8 |
-| highs-ipm | HiGHS | `mixture/highspy` | highs | solver=ipm | ✓最適 8 |
 | wingopt-ipm | wingopt | `mixture/wingopt` | wingopt.lp | lp.algorithm=ipm | ✓最適 8 |
+| highs-ipm | HiGHS | `mixture/highspy` | highs | solver=ipm | ✓最適 8 |
+| wingopt-bound-flipping | wingopt | `mixture/wingopt` | wingopt.lp | lp.simplex.dual_ratio=bound_flipping | ✓最適 8 |
 | wingopt-recompute | wingopt | `mixture/wingopt` | wingopt.lp | lp.simplex.reduced_costs=recompute | ✓最適 8 |
-| wingopt-ipm-dense | wingopt | `mixture/wingopt` | wingopt.lp | lp.algorithm=ipm, lp.ipm.linear_solver=dense | ✓最適 8 |
-| glop | Google | `mixture/ortools` | glop | 既定 | ✓最適 8 |
 
 ---
 
 <!-- _class: dense -->
 
-## 比べた定式化とソルバー(2/2)
+## 比べた定式化とソルバー(2/3)
 | 方式 | 系統 | 定式化 | ソルバー | 設定 | 状態 |
 | --- | --- | --- | --- | --- | --- |
+| wingopt-ipm-dense | wingopt | `mixture/wingopt` | wingopt.lp | lp.algorithm=ipm, lp.ipm.linear_solver=dense | ✓最適 8 |
+| glop | Google | `mixture/ortools` | glop | 既定 | ✓最適 8 |
 | wingopt-ipm-rows | wingopt | `mixture/wingopt` | wingopt.lp | lp.algorithm=ipm, lp.ipm.upper_bounds=rows | ✓最適 8 |
 | scip | SCIP | `mixture/pyscipopt` | scip | 既定 | ✓最適 8 |
 | wingopt-ipm-noparallel-rows | wingopt | `mixture/wingopt` | wingopt.lp | lp.algorithm=ipm, lp.presolve.parallel_rows=False | ✓最適 8 |
@@ -116,6 +130,16 @@ style: |
 | glpk-ipm | GLPK | `mixture/glpk` | glpk | method=interior | ✓最適 6 ✗エラー 2 |
 | cbc | COIN-OR | `mixture/pulp` | cbc | 既定 | ✓最適 4 ✗検証で違反 4 |
 | pdlp-tight | Google | `mixture/ortools` | pdlp | termination_criteria.simple_optimality_criteria.eps_optimal_absolute=1e-08, termination_criteria.simple_optimality_criteria.eps_optimal_relative=1e-08 | ✓最適 4 ✗解なし(時間切れ) 4 |
+
+---
+
+<!-- _class: dense -->
+
+## 比べた定式化とソルバー(3/3)
+| 方式 | 系統 | 定式化 | ソルバー | 設定 | 状態 |
+| --- | --- | --- | --- | --- | --- |
+| wingopt-cp | wingopt | `mixture/wingopt` | wingopt.cp | 既定 | —非対応 8 |
+| wingopt-ls | wingopt | `mixture/wingopt` | wingopt.ls | ls.iterations=1000000000000 | —非対応 8 |
 | pdlp | Google | `mixture/ortools` | pdlp | 既定 | ✗検証で違反 6 ✗解なし(時間切れ) 2 |
 | cpsat | Google | `mixture/cpsat` | cpsat | 既定 | —非対応 8 |
 
@@ -148,43 +172,57 @@ style: |
 
 <!-- _class: dense -->
 
-## 詳細:インスタンスごとの値(1/2)
+## 詳細:インスタンスごとの値(1/3)
 記号:✓ 全て解けた・△ 一部だけ解けた・✗ 解けなかった・— 非対応。時間は解けた回の幾何平均(括弧は解けた回数)。
 
 | 方式 | 200x50 | 1000x200 | 2000x400 | 3000x600 |
 | --- | ---: | ---: | ---: | ---: |
-| wingopt-noscale | ✓ 3.56 ms(2/2) | ✓ 0.141 s(2/2) | ✓ 0.852 s(2/2) | ✓ 2.510 s(2/2) |
-| wingopt | ✓ 5.59 ms(2/2) | ✓ 0.138 s(2/2) | ✓ 0.937 s(2/2) | ✓ 2.830 s(2/2) |
-| wingopt-dense-inverse | ✓ 3.30 ms(2/2) | ✓ 0.130 s(2/2) | ✓ 0.904 s(2/2) | ✓ 2.914 s(2/2) |
-| highs | ✓ 0.011 s(2/2) | ✓ 0.210 s(2/2) | ✓ 1.213 s(2/2) | ✓ 3.405 s(2/2) |
-| wingopt-mip | ✓ 5.43 ms(2/2) | ✓ 0.170 s(2/2) | ✓ 1.164 s(2/2) | ✓ 3.571 s(2/2) |
-| wingopt-noparallel-rows | ✓ 5.81 ms(2/2) | ✓ 0.196 s(2/2) | ✓ 1.171 s(2/2) | ✓ 3.581 s(2/2) |
-| wingopt-bound-flipping | ✓ 4.36 ms(2/2) | ✓ 0.179 s(2/2) | ✓ 1.242 s(2/2) | ✓ 3.740 s(2/2) |
-| highs-ipm | ✓ 0.018 s(2/2) | ✓ 0.329 s(2/2) | ✓ 1.373 s(2/2) | ✓ 3.571 s(2/2) |
-| wingopt-ipm | ✓ 3.49 ms(2/2) | ✓ 0.148 s(2/2) | ✓ 1.196 s(2/2) | ✓ 4.642 s(2/2) |
-| wingopt-recompute | ✓ 4.85 ms(2/2) | ✓ 0.182 s(2/2) | ✓ 1.341 s(2/2) | ✓ 4.511 s(2/2) |
-| wingopt-ipm-dense | ✓ 4.85 ms(2/2) | ✓ 0.261 s(2/2) | ✓ 1.784 s(2/2) | ✓ 6.120 s(2/2) |
-| glop | ✓ 7.83 ms(2/2) | ✓ 0.271 s(2/2) | ✓ 2.017 s(2/2) | ✓ 7.936 s(2/2) |
+| wingopt-noscale | ✓ 4.70 ms(2/2) | ✓ 0.164 s(2/2) | ✓ 0.944 s(2/2) | ✓ 3.079 s(2/2) |
+| wingopt-dense-inverse | ✓ 3.19 ms(2/2) | ✓ 0.143 s(2/2) | ✓ 0.993 s(2/2) | ✓ 3.196 s(2/2) |
+| wingopt | ✓ 4.31 ms(2/2) | ✓ 0.144 s(2/2) | ✓ 1.048 s(2/2) | ✓ 3.408 s(2/2) |
+| wingopt-noperturbation | ✓ 4.10 ms(2/2) | ✓ 0.144 s(2/2) | ✓ 1.083 s(2/2) | ✓ 3.544 s(2/2) |
+| wingopt-harris | ✓ 4.22 ms(2/2) | ✓ 0.149 s(2/2) | ✓ 1.118 s(2/2) | ✓ 3.525 s(2/2) |
+| highs | ✓ 0.011 s(2/2) | ✓ 0.247 s(2/2) | ✓ 1.328 s(2/2) | ✓ 3.734 s(2/2) |
+| wingopt-mip | ✓ 7.36 ms(2/2) | ✓ 0.238 s(2/2) | ✓ 1.378 s(2/2) | ✓ 4.290 s(2/2) |
+| wingopt-noparallel-rows | ✓ 5.22 ms(2/2) | ✓ 0.181 s(2/2) | ✓ 1.433 s(2/2) | ✓ 4.319 s(2/2) |
+| wingopt-ipm | ✓ 4.06 ms(2/2) | ✓ 0.182 s(2/2) | ✓ 1.274 s(2/2) | ✓ 4.580 s(2/2) |
+| highs-ipm | ✓ 0.022 s(2/2) | ✓ 0.322 s(2/2) | ✓ 1.495 s(2/2) | ✓ 4.122 s(2/2) |
+| wingopt-bound-flipping | ✓ 4.36 ms(2/2) | ✓ 0.245 s(2/2) | ✓ 1.398 s(2/2) | ✓ 4.724 s(2/2) |
+| wingopt-recompute | ✓ 5.33 ms(2/2) | ✓ 0.190 s(2/2) | ✓ 1.514 s(2/2) | ✓ 5.504 s(2/2) |
 
 ---
 
 <!-- _class: dense -->
 
-## 詳細:インスタンスごとの値(2/2)
+## 詳細:インスタンスごとの値(2/3)
 記号:✓ 全て解けた・△ 一部だけ解けた・✗ 解けなかった・— 非対応。時間は解けた回の幾何平均(括弧は解けた回数)。
 
 | 方式 | 200x50 | 1000x200 | 2000x400 | 3000x600 |
 | --- | ---: | ---: | ---: | ---: |
-| wingopt-ipm-rows | ✓ 9.26 ms(2/2) | ✓ 0.404 s(2/2) | ✓ 2.979 s(2/2) | ✓ 10.1 s(2/2) |
-| scip | ✓ 0.019 s(2/2) | ✓ 1.009 s(2/2) | ✓ 5.888 s(2/2) | ✓ 12.5 s(2/2) |
-| wingopt-ipm-noparallel-rows | ✓ 8.54 ms(2/2) | ✓ 0.657 s(2/2) | ✓ 4.722 s(2/2) | ✓ 16.9 s(2/2) |
-| glpk | ✓ 0.011 s(2/2) | ✓ 0.693 s(2/2) | ✓ 8.367 s(2/2) | ✓ 30.7 s(2/2) |
-| wingopt-largest-infeasibility | ✓ 7.15 ms(2/2) | ✓ 0.994 s(2/2) | ✓ 9.864 s(2/2) | ✓ 34.9 s(2/2) |
-| clp | ✓ 4.55 ms(2/2) | ✓ 0.116 s(2/2) | ✓ 0.691 s(2/2) | △ 2.371 s(1/2) |
-| wingopt-primal | ✓ 0.013 s(2/2) | ✓ 1.557 s(2/2) | ✓ 20.0 s(2/2) | ✗解なし(時間切れ) |
-| glpk-ipm | ✓ 0.040 s(2/2) | ✓ 4.097 s(2/2) | ✓ 33.6 s(2/2) | ✗エラー |
-| cbc | ✓ 0.012 s(2/2) | ✓ 0.186 s(2/2) | ✗検証で違反 | ✗検証で違反 |
-| pdlp-tight | ✓ 0.113 s(2/2) | ✓ 16.9 s(2/2) | ✗解なし(時間切れ) | ✗解なし(時間切れ) |
+| wingopt-ipm-dense | ✓ 5.17 ms(2/2) | ✓ 0.260 s(2/2) | ✓ 2.312 s(2/2) | ✓ 8.025 s(2/2) |
+| glop | ✓ 7.96 ms(2/2) | ✓ 0.291 s(2/2) | ✓ 2.150 s(2/2) | ✓ 8.291 s(2/2) |
+| wingopt-ipm-rows | ✓ 0.012 s(2/2) | ✓ 0.551 s(2/2) | ✓ 3.242 s(2/2) | ✓ 11.0 s(2/2) |
+| scip | ✓ 0.018 s(2/2) | ✓ 1.103 s(2/2) | ✓ 6.251 s(2/2) | ✓ 13.7 s(2/2) |
+| wingopt-ipm-noparallel-rows | ✓ 8.95 ms(2/2) | ✓ 0.621 s(2/2) | ✓ 5.081 s(2/2) | ✓ 18.1 s(2/2) |
+| glpk | ✓ 0.012 s(2/2) | ✓ 0.768 s(2/2) | ✓ 8.852 s(2/2) | ✓ 33.6 s(2/2) |
+| wingopt-largest-infeasibility | ✓ 7.59 ms(2/2) | ✓ 0.785 s(2/2) | ✓ 11.5 s(2/2) | ✓ 41.1 s(2/2) |
+| clp | ✓ 4.67 ms(2/2) | ✓ 0.119 s(2/2) | ✓ 0.765 s(2/2) | △ 2.540 s(1/2) |
+| wingopt-primal | ✓ 0.013 s(2/2) | ✓ 1.648 s(2/2) | ✓ 23.4 s(2/2) | ✗解なし(時間切れ) |
+| glpk-ipm | ✓ 0.039 s(2/2) | ✓ 4.322 s(2/2) | ✓ 36.5 s(2/2) | ✗エラー |
+| cbc | ✓ 0.011 s(2/2) | ✓ 0.195 s(2/2) | ✗検証で違反 | ✗検証で違反 |
+| pdlp-tight | ✓ 0.106 s(2/2) | ✓ 18.6 s(2/2) | ✗解なし(時間切れ) | ✗解なし(時間切れ) |
+
+---
+
+<!-- _class: dense -->
+
+## 詳細:インスタンスごとの値(3/3)
+記号:✓ 全て解けた・△ 一部だけ解けた・✗ 解けなかった・— 非対応。時間は解けた回の幾何平均(括弧は解けた回数)。
+
+| 方式 | 200x50 | 1000x200 | 2000x400 | 3000x600 |
+| --- | ---: | ---: | ---: | ---: |
+| wingopt-cp | —非対応 | —非対応 | —非対応 | —非対応 |
+| wingopt-ls | —非対応 | —非対応 | —非対応 | —非対応 |
 | pdlp | ✗検証で違反 | ✗検証で違反 | ✗検証で違反 | ✗解なし(時間切れ) |
 | cpsat | —非対応 | —非対応 | —非対応 | —非対応 |
 
@@ -224,10 +262,10 @@ style: |
 | seed | 0, 1(繰り返し 1 回) |
 | インスタンス | 200x50・1000x200・2000x400・3000x600 |
 | 時間の測り方 | ソルバー自身の時間(取れなければ求解の呼び出しの壁時計)。モデルの構築・受け渡しは含めない |
-| 実行した期間 | 2026-11-02T16:13:23+00:00 〜 2026-11-02T16:46:44+00:00 |
+| 実行した期間 | 2026-11-11T06:47:44+00:00 〜 2026-11-11T07:27:26+00:00 |
 | OS | Windows-11-10.0.26300-SP0 |
 | CPU | AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD(16 論理コア) |
 | Python | 3.14.6 |
 | パッケージ | wingopt-bench 0.0.0・pulp 4.2.0・cbcbox 2.929・pyscipopt 6.3.0・ortools 9.15.6755・highspy 1.15.1・swiglpk 5.0.13・wingopt 0.0.0 |
-| 測った wingopt | cc139c45dc61da38b77d1ec870825d89bbe2c4a9(release)(`just wingopt-wheel` で作った wheel) |
-| commit | wingopt-bench `8b9072dda396d890daf53fe44427ad0b0b63f30c+dirty`・wingopt `cc139c45dc61da38b77d1ec870825d89bbe2c4a9(release)` |
+| 測った wingopt | aaaffe8a6da2fd19960b93966aadba5ab519a509(release)(`just wingopt-wheel` で作った wheel) |
+| commit | wingopt-bench `fba6d11f0f026651051540179d6f712c99183411+dirty`・wingopt `aaaffe8a6da2fd19960b93966aadba5ab519a509(release)` |

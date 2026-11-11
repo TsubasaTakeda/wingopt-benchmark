@@ -23,3 +23,10 @@ variants:
   - { name: wingopt, formulation: binary/wingopt, solver: wingopt.mip }
   - { name: cbc, formulation: binary/pulp, solver: cbc }
   - { name: scip, formulation: binary/pyscipopt, solver: scip }
+  # 返答の比べる方式:RINS なし・根の被覆の切除平面(持ち上げあり・なし)
+  - { name: wingopt-norins, formulation: binary/wingopt, solver: wingopt.mip,
+      solver_params: { mip.rins: false } }
+  - { name: wingopt-covercuts, formulation: binary/wingopt, solver: wingopt.mip,
+      solver_params: { mip.cover_cuts: true } }
+  - { name: wingopt-covercuts-nolifting, formulation: binary/wingopt, solver: wingopt.mip,
+      solver_params: { mip.cover_cuts: true, mip.cover_lifting: false } }

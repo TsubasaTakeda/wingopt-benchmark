@@ -69,3 +69,26 @@ variants:
   - { name: glop, formulation: setup/ortools, solver: glop }
   - { name: pdlp, formulation: setup/ortools, solver: pdlp }
   - { name: clp, formulation: setup/ortools, solver: clp }
+  # bcb8c6f の返答の比べる方式:RINS・ちょうど 1 つの組の伝播・飛び込みの戻り・対称性の固定を外す、根の被覆の切除平面(持ち上げあり・なし)、混合整数丸めの切除平面を off・on(ADR 0039・0042・0045・0047)
+  - { name: wingopt-norins, formulation: setup/wingopt, solver: wingopt.mip,
+      solver_params: { mip.rins: false } }
+  - { name: wingopt-noexactlyone, formulation: setup/wingopt, solver: wingopt.mip,
+      solver_params: { mip.exactly_one: false } }
+  - { name: wingopt-nodivebacktracking, formulation: setup/wingopt, solver: wingopt.mip,
+      solver_params: { mip.dive_backtracking: false } }
+  - { name: wingopt-nosymmetry, formulation: setup/wingopt, solver: wingopt.mip,
+      solver_params: { mip.symmetry: false } }
+  - { name: wingopt-covercuts, formulation: setup/wingopt, solver: wingopt.mip,
+      solver_params: { mip.cover_cuts: true } }
+  - { name: wingopt-covercuts-nolifting, formulation: setup/wingopt, solver: wingopt.mip,
+      solver_params: { mip.cover_cuts: true, mip.cover_lifting: false } }
+  - { name: wingopt-nomircuts, formulation: setup/wingopt, solver: wingopt.mip,
+      solver_params: { mip.mir_cuts: "off" } }
+  - { name: wingopt-mircuts, formulation: setup/wingopt, solver: wingopt.mip,
+      solver_params: { mip.mir_cuts: "on" } }
+  # bcb8c6f の返答の比べる方式:在庫の経路の切除平面なし(ADR 0046)
+  - { name: wingopt-nopathcuts, formulation: setup/wingopt, solver: wingopt.mip,
+      solver_params: { mip.path_cuts: false } }
+  # aaaffe8 の返答の比べる方式:LP を解き直さない固定と伝播のヒューリスティックなし(mip.fix_propagate。ADR 0048)
+  - { name: wingopt-nofixpropagate, formulation: setup/wingopt, solver: wingopt.mip,
+      solver_params: { mip.fix_propagate: false } }

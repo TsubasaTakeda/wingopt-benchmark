@@ -68,3 +68,12 @@ variants:
   - { name: glop, formulation: binary/ortools, solver: glop }
   - { name: pdlp, formulation: binary/ortools, solver: pdlp }
   - { name: clp, formulation: binary/ortools, solver: clp }
+  # bcb8c6f の返答の比べる方式:大近傍探索なし・無作為の近傍だけ(cp.lns。ADR 0038)、再出発の間隔を Luby 列だけ・等比だけ(cp.restart_interval。ADR 0041)
+  - { name: wingopt-cp-nolns, formulation: column/wingopt, solver: wingopt.cp,
+      solver_params: { cp.lns: "off" } }
+  - { name: wingopt-cp-lns-random, formulation: column/wingopt, solver: wingopt.cp,
+      solver_params: { cp.lns: random } }
+  - { name: wingopt-cp-luby, formulation: column/wingopt, solver: wingopt.cp,
+      solver_params: { cp.restart_interval: luby } }
+  - { name: wingopt-cp-geometric, formulation: column/wingopt, solver: wingopt.cp,
+      solver_params: { cp.restart_interval: geometric } }

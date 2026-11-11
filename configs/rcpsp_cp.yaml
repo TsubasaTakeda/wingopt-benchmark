@@ -62,3 +62,22 @@ variants:
   - { name: glop, formulation: time_indexed/ortools, solver: glop }
   - { name: pdlp, formulation: time_indexed/ortools, solver: pdlp }
   - { name: clp, formulation: time_indexed/ortools, solver: clp }
+  # bcb8c6f の返答の比べる方式:大近傍探索なし・無作為の近傍だけ(cp.lns。ADR 0038)、再出発の間隔を Luby 列だけ・等比だけ(cp.restart_interval。ADR 0041)
+  - { name: wingopt-cp-nolns, formulation: interval/wingopt, solver: wingopt.cp,
+      solver_params: { cp.lns: "off" } }
+  - { name: wingopt-cp-lns-random, formulation: interval/wingopt, solver: wingopt.cp,
+      solver_params: { cp.lns: random } }
+  - { name: wingopt-cp-luby, formulation: interval/wingopt, solver: wingopt.cp,
+      solver_params: { cp.restart_interval: luby } }
+  - { name: wingopt-cp-geometric, formulation: interval/wingopt, solver: wingopt.cp,
+      solver_params: { cp.restart_interval: geometric } }
+  # 742e2f4 の返答の比べる方式:ちょうど 1 つの組の伝播なし・飛び込みの戻りなし・双対単体法の Harris の規則(ADR 0042)
+  - { name: wingopt-mip-noexactlyone, formulation: time_indexed/wingopt, solver: wingopt.mip,
+      solver_params: { mip.exactly_one: false } }
+  - { name: wingopt-mip-nodivebacktracking, formulation: time_indexed/wingopt, solver: wingopt.mip,
+      solver_params: { mip.dive_backtracking: false } }
+  - { name: wingopt-mip-harris, formulation: time_indexed/wingopt, solver: wingopt.mip,
+      solver_params: { lp.simplex.dual_ratio: harris } }
+  # aaaffe8 の返答の比べる方式:LP を解き直さない固定と伝播のヒューリスティックなし(mip.fix_propagate。ADR 0048)
+  - { name: wingopt-mip-nofixpropagate, formulation: time_indexed/wingopt, solver: wingopt.mip,
+      solver_params: { mip.fix_propagate: false } }

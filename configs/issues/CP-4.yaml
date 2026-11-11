@@ -24,3 +24,8 @@ variants:
   - { name: wingopt-cp-norestarts, formulation: color/wingopt, solver: wingopt.cp,
       solver_params: { cp.restarts: false } }
   - { name: cpsat, formulation: color/cpsat, solver: cpsat }
+  # bcb8c6f の返答の比べる方式:再出発の間隔を Luby 列だけ・等比だけにする(cp.restart_interval。ADR 0041)
+  - { name: wingopt-cp-luby, formulation: color/wingopt, solver: wingopt.cp,
+      solver_params: { cp.restart_interval: luby } }
+  - { name: wingopt-cp-geometric, formulation: color/wingopt, solver: wingopt.cp,
+      solver_params: { cp.restart_interval: geometric } }

@@ -19,9 +19,9 @@ style: |
 
 ## 結論
 
-- 最も良い方式は glpk(解けた数 6/6、時間の幾何平均 0.066 s)。
-- wingopt で最も良いのは wingopt-pseudocost(解けた数 6/6、シフト付きの時間で glpk の 3.7 倍)。
-- 最も大きい 50x28 で最速は glpk(0.195 s)。
+- 最も良い方式は glpk(解けた数 6/6、時間の幾何平均 0.074 s)。
+- wingopt で最も良いのは wingopt-pseudocost(解けた数 6/6、シフト付きの時間で glpk の 3.6 倍)。
+- 最も大きい 50x28 で最速は glpk(0.210 s)。
 
 正しさの食い違いはありません(全ての解が制約を満たし、目的値の再計算が申告と一致)。
 
@@ -32,18 +32,18 @@ style: |
 ## 結論:方式ごとの要約(1/2)
 | 順 | 方式 | 解けた数 | 時間(解けた回) | 時間(シフト 10 秒・未解決は制限値) | 反復回数(平均) |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 1 | glpk | 6/6 | 0.066 s | 0.107 s | 2,715 |
-| 2 | highs | 6/6 | 0.191 s | 0.231 s | 1,305 |
-| 3 | cbc | 6/6 | 0.212 s | 0.251 s | 0 |
-| 4 | scip | 6/6 | 0.286 s | 0.381 s | 2,008 |
-| 5 | wingopt-pseudocost | 6/6 | 0.298 s | 0.398 s | 3,226 |
-| 6 | wingopt-most-fractional | 6/6 | 0.315 s | 0.425 s | 3,226 |
-| 7 | wingopt | 6/6 | 0.333 s | 0.439 s | 3,296 |
-| 8 | wingopt-cp-nolns | 2/6 | 3.360 s | 31.5 s | 7,988,780 |
-| 9 | wingopt-cp-cardinality | 2/6 | 3.118 s | 31.8 s | 9,128,482 |
-| 10 | wingopt-cp-noshift | 2/6 | 3.153 s | 32.4 s | 9,128,482 |
-| 11 | wingopt-cp | 2/6 | 4.562 s | 32.5 s | 9,128,482 |
-| 12 | wingopt-cp-norestarts | 2/6 | 5.688 s | 32.5 s | 5,830,416 |
+| 1 | glpk | 6/6 | 0.074 s | 0.118 s | 2,715 |
+| 2 | highs | 6/6 | 0.191 s | 0.239 s | 1,305 |
+| 3 | cbc | 6/6 | 0.210 s | 0.256 s | 0 |
+| 4 | wingopt-pseudocost | 6/6 | 0.321 s | 0.425 s | 3,167 |
+| 5 | wingopt-most-fractional | 6/6 | 0.342 s | 0.430 s | 3,167 |
+| 6 | scip | 6/6 | 0.322 s | 0.440 s | 2,008 |
+| 7 | wingopt | 6/6 | 0.395 s | 0.503 s | 3,222 |
+| 8 | wingopt-cp-nolns | 2/6 | 1.000 s | 28.2 s | 3,135,298 |
+| 9 | wingopt-cp-geometric | 2/6 | 1.079 s | 28.3 s | 3,616,961 |
+| 10 | wingopt-cp-lns-random | 2/6 | 1.198 s | 28.3 s | 3,814,910 |
+| 11 | wingopt-cp | 2/6 | 1.317 s | 28.7 s | 4,167,666 |
+| 12 | wingopt-cp-noshift | 2/6 | 1.293 s | 28.7 s | 4,167,666 |
 
 ---
 
@@ -52,14 +52,17 @@ style: |
 ## 結論:方式ごとの要約(2/2)
 | 順 | 方式 | 解けた数 | 時間(解けた回) | 時間(シフト 10 秒・未解決は制限値) | 反復回数(平均) |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 13 | wingopt-cp-lower | 1/6 | 15.5 s | 49.2 s | 19,602,878 |
-| 14 | wingopt-lp | 0/6 | - | 60.0 s | - |
-| 15 | wingopt-cp-linear-bound | 0/6 | - | 60.0 s | - |
-| 16 | wingopt-ls | 0/6 | - | 60.0 s | - |
-| 17 | cpsat | 0/6 | - | 60.0 s | - |
-| 18 | glop | 0/6 | - | 60.0 s | - |
-| 19 | pdlp | 0/6 | - | 60.0 s | - |
-| 20 | clp | 0/6 | - | 60.0 s | - |
+| 13 | wingopt-cp-cardinality | 2/6 | 1.315 s | 28.7 s | 4,167,666 |
+| 14 | wingopt-cp-norestarts | 2/6 | 2.993 s | 30.0 s | 5,830,416 |
+| 15 | wingopt-cp-luby | 2/6 | 1.700 s | 30.3 s | 9,128,482 |
+| 16 | wingopt-cp-lower | 1/6 | 4.914 s | 44.1 s | 11,219,849 |
+| 17 | wingopt-lp | 0/6 | - | 60.0 s | - |
+| 18 | wingopt-cp-linear-bound | 0/6 | - | 60.0 s | - |
+| 19 | wingopt-ls | 0/6 | - | 60.0 s | - |
+| 20 | cpsat | 0/6 | - | 60.0 s | - |
+| 21 | glop | 0/6 | - | 60.0 s | - |
+| 22 | pdlp | 0/6 | - | 60.0 s | - |
+| 23 | clp | 0/6 | - | 60.0 s | - |
 
 ---
 
@@ -80,15 +83,15 @@ style: |
 | glpk | GLPK | `daily_assignment/glpk` | glpk | 既定 | ✓最適 6 |
 | highs | HiGHS | `daily_assignment/highspy` | highs | 既定 | ✓最適 6 |
 | cbc | COIN-OR | `daily_assignment/pulp` | cbc | 既定 | ✓最適 6 |
-| scip | SCIP | `daily_assignment/pyscipopt` | scip | 既定 | ✓最適 6 |
 | wingopt-pseudocost | wingopt | `daily_assignment/wingopt` | wingopt.mip | mip.branching=pseudocost | ✓最適 6 |
 | wingopt-most-fractional | wingopt | `daily_assignment/wingopt` | wingopt.mip | mip.branching=most_fractional | ✓最適 6 |
+| scip | SCIP | `daily_assignment/pyscipopt` | scip | 既定 | ✓最適 6 |
 | wingopt | wingopt | `daily_assignment/wingopt` | wingopt.mip | 既定 | ✓最適 6 |
 | wingopt-cp-nolns | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.lns=off | △実行可能(最適と未証明) 4 ✓最適 2 |
-| wingopt-cp-cardinality | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.cost_bound=cardinality | △実行可能(最適と未証明) 4 ✓最適 2 |
-| wingopt-cp-noshift | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.shift_costs=False | △実行可能(最適と未証明) 4 ✓最適 2 |
+| wingopt-cp-geometric | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.restart_interval=geometric | △実行可能(最適と未証明) 4 ✓最適 2 |
+| wingopt-cp-lns-random | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.lns=random | △実行可能(最適と未証明) 4 ✓最適 2 |
 | wingopt-cp | wingopt | `daily_assignment/wingopt` | wingopt.cp | 既定 | △実行可能(最適と未証明) 4 ✓最適 2 |
-| wingopt-cp-norestarts | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.restarts=False | △実行可能(最適と未証明) 3 ✓最適 2 ✗解なし(時間切れ) 1 |
+| wingopt-cp-noshift | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.shift_costs=False | △実行可能(最適と未証明) 4 ✓最適 2 |
 
 ---
 
@@ -97,6 +100,9 @@ style: |
 ## 比べた定式化とソルバー(2/2)
 | 方式 | 系統 | 定式化 | ソルバー | 設定 | 状態 |
 | --- | --- | --- | --- | --- | --- |
+| wingopt-cp-cardinality | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.cost_bound=cardinality | △実行可能(最適と未証明) 4 ✓最適 2 |
+| wingopt-cp-norestarts | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.restarts=False | △実行可能(最適と未証明) 3 ✓最適 2 ✗解なし(時間切れ) 1 |
+| wingopt-cp-luby | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.restart_interval=luby | △実行可能(最適と未証明) 4 ✓最適 2 |
 | wingopt-cp-lower | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.value_selection=lower | ✗解なし(時間切れ) 4 △実行可能(最適と未証明) 1 ✓最適 1 |
 | wingopt-lp | wingopt | `daily_assignment/wingopt` | wingopt.lp | 既定 | —非対応 6 |
 | wingopt-cp-linear-bound | wingopt | `daily_assignment/wingopt` | wingopt.cp | cp.cost_bound=linear | ✗解なし(時間切れ) 4 △実行可能(最適と未証明) 2 |
@@ -146,18 +152,18 @@ style: |
 
 | 方式 | 12x28 | 30x28 | 50x28 |
 | --- | ---: | ---: | ---: |
-| glpk | ✓ 0.015 s(2/2) | ✓ 0.110 s(2/2) | ✓ 0.178 s(2/2) |
-| highs | ✓ 0.081 s(2/2) | ✓ 0.216 s(2/2) | ✓ 0.395 s(2/2) |
-| cbc | ✓ 0.092 s(2/2) | ✓ 0.281 s(2/2) | ✓ 0.366 s(2/2) |
-| scip | ✓ 0.096 s(2/2) | ✓ 0.340 s(2/2) | ✓ 0.713 s(2/2) |
-| wingopt-pseudocost | ✓ 0.097 s(2/2) | ✓ 0.441 s(2/2) | ✓ 0.622 s(2/2) |
-| wingopt-most-fractional | ✓ 0.096 s(2/2) | ✓ 0.481 s(2/2) | ✓ 0.676 s(2/2) |
-| wingopt | ✓ 0.110 s(2/2) | ✓ 0.492 s(2/2) | ✓ 0.679 s(2/2) |
-| wingopt-cp-nolns | △ 8.838 s(1/2) | △ 1.277 s(1/2) | △実行可能(最適と未証明) |
-| wingopt-cp-cardinality | △ 10.2 s(1/2) | △ 0.957 s(1/2) | △実行可能(最適と未証明) |
-| wingopt-cp-noshift | △ 12.5 s(1/2) | △ 0.795 s(1/2) | △実行可能(最適と未証明) |
-| wingopt-cp | △ 10.3 s(1/2) | △ 2.025 s(1/2) | △実行可能(最適と未証明) |
-| wingopt-cp-norestarts | △ 5.272 s(1/2) | △ 6.136 s(1/2) | △実行可能(最適と未証明) ✗解なし(時間切れ) |
+| glpk | ✓ 0.016 s(2/2) | ✓ 0.129 s(2/2) | ✓ 0.190 s(2/2) |
+| highs | ✓ 0.076 s(2/2) | ✓ 0.217 s(2/2) | ✓ 0.427 s(2/2) |
+| cbc | ✓ 0.085 s(2/2) | ✓ 0.274 s(2/2) | ✓ 0.395 s(2/2) |
+| wingopt-pseudocost | ✓ 0.104 s(2/2) | ✓ 0.472 s(2/2) | ✓ 0.671 s(2/2) |
+| wingopt-most-fractional | ✓ 0.124 s(2/2) | ✓ 0.497 s(2/2) | ✓ 0.647 s(2/2) |
+| scip | ✓ 0.110 s(2/2) | ✓ 0.367 s(2/2) | ✓ 0.826 s(2/2) |
+| wingopt | ✓ 0.144 s(2/2) | ✓ 0.529 s(2/2) | ✓ 0.810 s(2/2) |
+| wingopt-cp-nolns | △ 2.389 s(1/2) | △ 0.419 s(1/2) | △実行可能(最適と未証明) |
+| wingopt-cp-geometric | △ 2.464 s(1/2) | △ 0.472 s(1/2) | △実行可能(最適と未証明) |
+| wingopt-cp-lns-random | △ 2.508 s(1/2) | △ 0.572 s(1/2) | △実行可能(最適と未証明) |
+| wingopt-cp | △ 3.162 s(1/2) | △ 0.548 s(1/2) | △実行可能(最適と未証明) |
+| wingopt-cp-noshift | △ 3.232 s(1/2) | △ 0.517 s(1/2) | △実行可能(最適と未証明) |
 
 ---
 
@@ -168,7 +174,10 @@ style: |
 
 | 方式 | 12x28 | 30x28 | 50x28 |
 | --- | ---: | ---: | ---: |
-| wingopt-cp-lower | △ 15.5 s(1/2) | ✗解なし(時間切れ) | ✗解なし(時間切れ) |
+| wingopt-cp-cardinality | △ 3.231 s(1/2) | △ 0.535 s(1/2) | △実行可能(最適と未証明) |
+| wingopt-cp-norestarts | △ 3.760 s(1/2) | △ 2.383 s(1/2) | △実行可能(最適と未証明) ✗解なし(時間切れ) |
+| wingopt-cp-luby | △ 7.018 s(1/2) | △ 0.412 s(1/2) | △実行可能(最適と未証明) |
+| wingopt-cp-lower | △ 4.914 s(1/2) | ✗解なし(時間切れ) | ✗解なし(時間切れ) |
 | wingopt-lp | —非対応 | —非対応 | —非対応 |
 | wingopt-cp-linear-bound | △実行可能(最適と未証明) | ✗解なし(時間切れ) | ✗解なし(時間切れ) |
 | wingopt-ls | △実行可能(最適と未証明) | △実行可能(最適と未証明) | △実行可能(最適と未証明) |
@@ -192,10 +201,10 @@ style: |
 | seed | 0, 1(繰り返し 1 回) |
 | インスタンス | 12x28・30x28・50x28 |
 | 時間の測り方 | ソルバー自身の時間(取れなければ求解の呼び出しの壁時計)。モデルの構築・受け渡しは含めない |
-| 実行した期間 | 2026-11-04T15:29:40+00:00 〜 2026-11-05T20:33:20+00:00 |
+| 実行した期間 | 2026-11-11T03:06:40+00:00 〜 2026-11-11T04:08:34+00:00 |
 | OS | Windows-11-10.0.26300-SP0 |
 | CPU | AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD(16 論理コア) |
 | Python | 3.14.6 |
 | パッケージ | wingopt-bench 0.0.0・pulp 4.2.0・cbcbox 2.929・pyscipopt 6.3.0・ortools 9.15.6755・highspy 1.15.1・swiglpk 5.0.13・wingopt 0.0.0 |
-| 測った wingopt | 044c435023046088c547eb95ec80514d77be64fd(release)(`just wingopt-wheel` で作った wheel) |
-| commit | wingopt-bench `e65648f551f4e786ae5b1cf52b3fe88034120859+dirty`・wingopt `044c435023046088c547eb95ec80514d77be64fd(release)` |
+| 測った wingopt | aaaffe8a6da2fd19960b93966aadba5ab519a509(release)(`just wingopt-wheel` で作った wheel) |
+| commit | wingopt-bench `fba6d11f0f026651051540179d6f712c99183411+dirty`・wingopt `aaaffe8a6da2fd19960b93966aadba5ab519a509(release)` |

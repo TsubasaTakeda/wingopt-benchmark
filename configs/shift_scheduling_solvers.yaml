@@ -91,3 +91,10 @@ variants:
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval] }
   - { name: cpsat-strict, formulation: daily_assignment/cpsat, solver: cpsat,
       constraints: [coverage, unavailable, max_consecutive_work, min_rest_days, forbidden_pair, rest_interval] }
+  # bcb8c6f の返答の比べる方式:大近傍探索なし・無作為の近傍だけ(cp.lns。ADR 0038)、再出発の間隔を Luby 列だけ・等比だけ(cp.restart_interval。ADR 0041)
+  - { name: wingopt-cp-lns-random, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      solver_params: { cp.lns: random } }
+  - { name: wingopt-cp-luby, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      solver_params: { cp.restart_interval: luby } }
+  - { name: wingopt-cp-geometric, formulation: daily_assignment/wingopt, solver: wingopt.cp,
+      solver_params: { cp.restart_interval: geometric } }

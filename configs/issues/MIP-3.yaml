@@ -1,14 +1,14 @@
-# 課題 MIP-3(../wingopt/docs/issues.md):箱詰めの 2 段目(最大の積載量)で限界が閉じない。
-# 返答の確かめ用(just bench-issue MIP-3。数分)。2 段目のノード数と限界を、CBC・HiGHS と比べる。
+# 課題 MIP-3(../wingopt/docs/issues.md):箱詰めの証明が HiGHS より 2 桁遅い(14 個は aaaffe8 で解消、17・20 個の seed 1 が残る)。
+# 返答の確かめ用(just bench-issue MIP-3。数分)。箱詰め 17・20 個の seed 1 を、wingopt.mip と HiGHS・SCIP・CBC で解く。
 name: issue_MIP-3
-description: 課題 MIP-3 の確かめ(箱詰め 10・14 個、2 段目の限界とノード数)
+description: 課題 MIP-3 の確かめ(箱詰め 17・20 個の証明とノード数)
 problem: bin_packing
 
 run:
-  timelimit: 20
+  timelimit: 60
   timelimit_scope: total
   threads: 1
-  seeds: [0, 1]
+  seeds: [1]
   repeat: 1
 
 defaults:
@@ -18,14 +18,14 @@ defaults:
     - { max_load: 1 }
 
 instances:
-  - { name: items10, loader: random, params: { num_items: 10, capacity: 50, min_size: 5, max_size: 30 } }
-  - { name: items14, loader: random, params: { num_items: 14, capacity: 50, min_size: 5, max_size: 30 } }
+  - { name: items17, loader: random, params: { num_items: 17, capacity: 50, min_size: 5, max_size: 30 } }
+  - { name: items20, loader: random, params: { num_items: 20, capacity: 50, min_size: 5, max_size: 30 } }
 
 variants:
-  - { name: wingopt, formulation: assignment/wingopt, solver: wingopt.mip,
-      solver_params: { mip.node_selection: best_first } }
-  # e414d5f の工夫:ノードの上下限の伝播(既定 on)を切ったもの
-  - { name: wingopt-nopropagation, formulation: assignment/wingopt, solver: wingopt.mip,
-      solver_params: { mip.node_selection: best_first, mip.propagation: false } }
-  - { name: cbc, formulation: assignment/pulp, solver: cbc }
+  - { name: wingopt, formulation: assignment/wingopt, solver: wingopt.mip }
   - { name: highs, formulation: assignment/highspy, solver: highs }
+  - { name: scip, formulation: assignment/pyscipopt, solver: scip }
+  - { name: cbc, formulation: assignment/pulp, solver: cbc }
+  # bcb8c6f の返答の比べる方式:割り当て型の対称性の固定なし
+  - { name: wingopt-nosymmetry, formulation: assignment/wingopt, solver: wingopt.mip,
+      solver_params: { mip.symmetry: false } }

@@ -1,26 +1,30 @@
-# 課題 MIP-10(../wingopt/docs/issues.md):グラフ彩色の限界が上がらない。
-# 返答の確かめ用(just bench-issue MIP-10。数分)。グラフ彩色の頂点 30・40 の割り当て型を、wingopt.mip と HiGHS・CBC で解く。
+# 課題 MIP-10(../wingopt/docs/issues.md):ジョブショップの選言型で wingopt.mip の限界が上がらない(彩色の部分は解消)。
+# 返答の確かめ用(just bench-issue MIP-10。数分)。ジョブショップ 10×10 を、wingopt.mip と HiGHS・SCIP で解く。
 name: issue_MIP-10
-description: 課題 MIP-10 の確かめ(グラフ彩色の限界が上がらない)
-problem: graph_coloring
+description: 課題 MIP-10 の確かめ(ジョブショップの選言型で限界が上がらない)
+problem: job_shop
 
 run:
   timelimit: 60
   timelimit_scope: total
   threads: 1
-  seeds: [0]
+  seeds: [0, 1]
   repeat: 1
 
 defaults:
-  constraints: [adjacent_differ, color_limit]
+  constraints: [precedence, no_overlap, completion]
   objective:
-    - { num_colors: 1 }
+    - { makespan: 1 }
 
 instances:
-  - { name: v30, loader: random, params: { num_vertices: 30, density: 0.5 } }
-  - { name: v40, loader: random, params: { num_vertices: 40, density: 0.5 } }
+  - { name: 10x10, loader: random, params: { num_jobs: 10, num_machines: 10 } }
 
 variants:
-  - { name: wingopt-mip, formulation: assignment/wingopt, solver: wingopt.mip }
-  - { name: highs, formulation: assignment/highspy, solver: highs }
-  - { name: cbc, formulation: assignment/pulp, solver: cbc }
+  - { name: wingopt-mip, formulation: disjunctive/wingopt, solver: wingopt.mip }
+  - { name: highs, formulation: disjunctive/highspy, solver: highs }
+  - { name: scip, formulation: disjunctive/pyscipopt, solver: scip }
+  # 返答の比べる方式:固定と伝播なし・混合整数丸めの切除平面あり(返答では 10×10 が良くなった)
+  - { name: wingopt-mip-nofixpropagate, formulation: disjunctive/wingopt, solver: wingopt.mip,
+      solver_params: { mip.fix_propagate: false } }
+  - { name: wingopt-mip-mircuts, formulation: disjunctive/wingopt, solver: wingopt.mip,
+      solver_params: { mip.mir_cuts: "on" } }
